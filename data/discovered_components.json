@@ -1,0 +1,992 @@
+{
+ "FOR-FOCUS-3": [
+  "console_lid",
+  "headrest",
+  "fog_light"
+ ],
+ "GM-GMT800-SUV": [
+  "amp",
+  "bcm"
+ ],
+ "FOR-PANTHER": [
+  "center_cap"
+ ],
+ "GM-GMT800": [
+  "jack_kit",
+  "amp"
+ ],
+ "GM-GMT325": [
+  "center_cap",
+  "sun_visor",
+  "amp"
+ ],
+ "DOD-RT": [
+  "console_lid"
+ ],
+ "BMW-E90": [
+  "headlight"
+ ],
+ "GM-GMT360": [
+  "third_brake"
+ ],
+ "FOR-FIESTA-6": [
+  "headrest",
+  "console_lid"
+ ],
+ "JEEP-WK2": [
+  "combo_switch",
+  "sun_visor",
+  "overhead_console",
+  "headlight",
+  "backup_cam",
+  "cupholder",
+  "headrest",
+  "bcm",
+  "tipm"
+ ],
+ "GM-CRUZE-1": [
+  "third_brake"
+ ],
+ "FOR-FOCUS-1": [
+  "fog_light",
+  "headrest"
+ ],
+ "FOR-EXPLORER-3": [
+  "sun_visor",
+  "console_lid",
+  "headrest",
+  "amp"
+ ],
+ "CHR-LD": [
+  "combo_switch",
+  "headlight",
+  "cluster",
+  "tail_light",
+  "amp"
+ ],
+ "GM-EQUINOX-2": [
+  "console_lid"
+ ],
+ "FOR-FUSION-2": [
+  "console_lid",
+  "cupholder"
+ ],
+ "NIS-ALTIMA-5": [
+  "console_lid",
+  "cupholder"
+ ],
+ "FOR-EXPLORER-2": [
+  "sun_visor"
+ ],
+ "TOY-PRIUS-XW20": [
+  "abs_mod",
+  "sun_visor",
+  "auto_dim_mirror"
+ ],
+ "TOY-COROLLA-E130": [
+  "headrest"
+ ],
+ "FOR-F150-10": [
+  "center_cap"
+ ],
+ "GM-IMPALA-8": [
+  "amp"
+ ],
+ "NIS-ROGUE-1": [
+  "third_brake"
+ ],
+ "FOR-ESCAPE-1": [
+  "console_lid",
+  "sun_visor"
+ ],
+ "RAM-DR": [
+  "tipm",
+  "cupholder"
+ ],
+ "TOY-CAMRY-XV30": [
+  "center_cap"
+ ],
+ "GM-LAMBDA": [
+  "amp"
+ ],
+ "HON-ACCORD-7": [
+  "headrest"
+ ],
+ "DOD-CALIBER-DART": [
+  "console_lid",
+  "headrest",
+  "amp",
+  "bcm"
+ ],
+ "FOR-RANGER-3": [
+  "amp",
+  "ecm",
+  "bcm"
+ ],
+ "TOY-CAMRY-XV20": [
+  "center_cap",
+  "console_lid"
+ ],
+ "GM-GMT400": [
+  "amp"
+ ],
+ "FOR-ESCAPE-2": [
+  "abs_mod",
+  "sun_visor",
+  "headrest"
+ ],
+ "FOR-ESCAPE-3": [
+  "headrest"
+ ],
+ "DOD-DAKOTA-2": [
+  "ecm",
+  "console_lid",
+  "bcm",
+  "sun_visor",
+  "auto_dim_mirror"
+ ],
+ "NIS-MAXIMA-7": [
+  "sun_visor",
+  "third_brake"
+ ],
+ "DOD-NS-RS": [
+  "cupholder",
+  "amp"
+ ],
+ "FOR-FUSION-1": [
+  "abs_mod",
+  "sun_visor"
+ ],
+ "CHR-JS": [
+  "nav_radio"
+ ],
+ "HON-CIVIC-7": [
+  "console_lid"
+ ],
+ "NIS-MURANO-Z51": [
+  "console_lid"
+ ],
+ "VW-MK5": [
+  "abs_mod",
+  "ecm",
+  "bcm"
+ ],
+ "HON-ACCORD-6": [
+  "fog_light"
+ ],
+ "BMW-E39-E60": [
+  "ext_door_handle",
+  "console_lid",
+  "sun_visor"
+ ],
+ "JEEP-WK": [
+  "clockspring",
+  "cupholder"
+ ],
+ "HON-ACCORD-8": [
+  "fog_light"
+ ],
+ "BMW-E46": [
+  "headlight_switch"
+ ],
+ "VW-MK4": [
+  "ecm"
+ ],
+ "FOR-EDGE-1": [
+  "cupholder"
+ ],
+ "FOR-F150-9": [
+  "ecm"
+ ],
+ "FOR-FUSION-0": [
+  "bcm",
+  "cupholder"
+ ],
+ "GM-JBODY": [
+  "sun_visor"
+ ],
+ "NIS-SENTRA-B15": [
+  "ecm"
+ ],
+ "GM-GMT900": [
+  "jack_kit",
+  "bcm",
+  "amp"
+ ],
+ "KIA-OPTIMA-3": [
+  "amp",
+  "console_lid"
+ ],
+ "VOL-P2": [
+  "shift_knob",
+  "sun_visor",
+  "combo_switch",
+  "amp"
+ ],
+ "HYU-ELANTRA-5": [
+  "sun_visor",
+  "console_lid"
+ ],
+ "GM-WBODY-OTHER": [
+  "console_lid"
+ ],
+ "LIN-TOWNCAR": [
+  "console_lid"
+ ],
+ "MINI-R50-R56": [
+  "bcm",
+  "ecm"
+ ],
+ "TOY-SIENNA-XL20": [
+  "headrest",
+  "console_lid",
+  "amp"
+ ],
+ "GM-VAN": [
+  "sun_visor",
+  "amp"
+ ],
+ "FOR-ESERIES": [
+  "cupholder",
+  "sun_visor",
+  "ecm",
+  "amp"
+ ],
+ "HYU-ACCENT": [
+  "ecm",
+  "sun_visor"
+ ],
+ "FOR-F150-11": [
+  "cluster",
+  "cupholder",
+  "bcm"
+ ],
+ "FOR-RANGER-2": [
+  "cupholder",
+  "ecm",
+  "fourwd_switch"
+ ],
+ "CHR-PT": [
+  "ecm",
+  "sun_visor"
+ ],
+ "RAM-BR": [
+  "cupholder",
+  "console_lid"
+ ],
+ "FOR-SD-1": [
+  "abs_mod",
+  "cluster",
+  "cupholder",
+  "ecm"
+ ],
+ "HON-CIVIC-6": [
+  "cupholder"
+ ],
+ "MAZ-3-BK": [
+  "third_brake",
+  "fog_light",
+  "tcm"
+ ],
+ "JEEP-MK": [
+  "tipm",
+  "sun_visor",
+  "amp"
+ ],
+ "GM-GMT900-SUV": [
+  "bcm"
+ ],
+ "GM-MALIBU-5": [
+  "bcm",
+  "combo_switch"
+ ],
+ "FOR-TAURUS-6": [
+  "headlight",
+  "amp",
+  "console_lid"
+ ],
+ "HYU-SONATA-7": [
+  "backup_cam",
+  "console_lid",
+  "cupholder",
+  "combo_switch",
+  "key_fob"
+ ],
+ "MAZ-3-BL": [
+  "tcm",
+  "abs_mod"
+ ],
+ "TOY-COROLLA-E110": [
+  "sun_visor"
+ ],
+ "FOR-FOCUS-2": [
+  "abs_mod",
+  "console_lid"
+ ],
+ "JEEP-KL": [
+  "sun_visor",
+  "headrest",
+  "console_lid",
+  "tipm"
+ ],
+ "TOY-COROLLA-E140": [
+  "abs_mod",
+  "amp"
+ ],
+ "TOY-HIGHLANDER-XU20": [
+  "nav_radio",
+  "sun_visor"
+ ],
+ "HON-CIVIC-9": [
+  "abs_mod",
+  "console_lid",
+  "fog_light"
+ ],
+ "HON-CRV-3": [
+  "cluster",
+  "headrest"
+ ],
+ "TOY-CAMRY-XV10": [
+  "sun_visor",
+  "amp"
+ ],
+ "GM-MALIBU-8": [
+  "console_lid",
+  "cupholder"
+ ],
+ "JEEP-KJ": [
+  "tcm"
+ ],
+ "FOR-EXPLORER-4": [
+  "ecm",
+  "auto_dim_mirror",
+  "console_lid",
+  "bcm",
+  "sun_visor",
+  "amp"
+ ],
+ "HON-ODYSSEY-2": [
+  "overhead_console"
+ ],
+ "HON-PILOT-1": [
+  "sun_visor"
+ ],
+ "KIA-FORTE-SOUL": [
+  "console_lid"
+ ],
+ "FOR-EXPEDITION-2": [
+  "sun_visor",
+  "amp"
+ ],
+ "HYU-ELANTRA-4": [
+  "sun_visor",
+  "jack_kit"
+ ],
+ "HYU-SONATA-5": [
+  "cupholder",
+  "console_lid"
+ ],
+ "NIS-MAXIMA-5": [
+  "console_lid"
+ ],
+ "VW-PASSAT-NMS": [
+  "cupholder",
+  "amp"
+ ],
+ "TOY-CAMRY-XV50": [
+  "amp",
+  "hvac_control",
+  "overhead_console",
+  "key_fob"
+ ],
+ "FOR-EXPLORER-5": [
+  "abs_mod",
+  "headrest",
+  "cupholder",
+  "bcm"
+ ],
+ "INF-G37-V36": [
+  "headlight",
+  "backup_cam",
+  "ecm",
+  "bcm",
+  "amp",
+  "console_lid"
+ ],
+ "NIS-ROGUE-2": [
+  "headrest",
+  "console_lid"
+ ],
+ "TOY-HIGHLANDER-XU40": [
+  "amp",
+  "headrest",
+  "cupholder",
+  "overhead_console",
+  "key_fob"
+ ],
+ "TOY-RAV4-XA30": [
+  "amp",
+  "headrest"
+ ],
+ "HYU-TUCSON-SPORTAGE": [
+  "amp",
+  "headrest",
+  "console_lid"
+ ],
+ "JEEP-XJ": [
+  "ecm"
+ ],
+ "MAZ-6-1": [
+  "bcm"
+ ],
+ "TOY-AVALON-3": [
+  "side_mirror",
+  "overhead_console",
+  "console_lid"
+ ],
+ "VOL-XC90-1": [
+  "combo_switch",
+  "clockspring",
+  "auto_dim_mirror",
+  "amp",
+  "shift_knob"
+ ],
+ "FOR-TAURUS-5": [
+  "third_brake",
+  "amp"
+ ],
+ "ACU-TL-2": [
+  "sun_visor",
+  "overhead_console"
+ ],
+ "INF-G35-V35": [
+  "cluster",
+  "console_lid",
+  "amp"
+ ],
+ "LEX-ES-XV30": [
+  "door_lock_act",
+  "headlight"
+ ],
+ "MAZ-CX9-1": [
+  "third_brake",
+  "headlight",
+  "tcm",
+  "bcm",
+  "console_lid"
+ ],
+ "NIS-SENTRA-OLD": [
+  "cupholder",
+  "ecm"
+ ],
+ "CAD-CTS-1": [
+  "third_brake",
+  "overhead_console"
+ ],
+ "HON-ACCORD-9": [
+  "console_lid",
+  "abs_mod",
+  "backup_cam",
+  "amp"
+ ],
+ "LEX-RX-XU30": [
+  "hvac_control",
+  "cupholder",
+  "amp"
+ ],
+ "TOY-COROLLA-E170": [
+  "headrest",
+  "sun_visor",
+  "console_lid",
+  "overhead_console",
+  "amp"
+ ],
+ "TOY-SIENNA-XL30": [
+  "side_mirror",
+  "headrest",
+  "console_lid",
+  "overhead_console",
+  "amp",
+  "cupholder",
+  "tcm"
+ ],
+ "GM-HBODY": [
+  "combo_switch",
+  "console_lid",
+  "sun_visor",
+  "center_cap",
+  "headrest"
+ ],
+ "CHR-200-2": [
+  "console_lid"
+ ],
+ "FOR-MUSTANG-S197": [
+  "fog_light",
+  "ecm",
+  "bcm",
+  "cluster"
+ ],
+ "NIS-PATHFINDER-R52": [
+  "headrest",
+  "backup_cam",
+  "console_lid",
+  "cupholder",
+  "mfd",
+  "amp"
+ ],
+ "KIA-SORENTO": [
+  "backup_cam",
+  "side_mirror"
+ ],
+ "LEX-ES-XV40": [
+  "console_lid",
+  "headlight",
+  "overhead_console",
+  "headrest",
+  "amp",
+  "key_fob",
+  "tcm"
+ ],
+ "NIS-TITAN-ARMADA": [
+  "ecm",
+  "cluster"
+ ],
+ "TOY-AVALON-2": [
+  "console_lid",
+  "fog_light",
+  "center_cap"
+ ],
+ "TOY-COROLLA-OLD": [
+  "tail_light",
+  "combo_switch"
+ ],
+ "MAZ-3-BM": [
+  "console_lid",
+  "cupholder",
+  "headrest"
+ ],
+ "GM-SMALL": [
+  "sun_visor",
+  "bcm"
+ ],
+ "DOD-DURANGO-2": [
+  "console_lid",
+  "sun_visor"
+ ],
+ "NIS-MAXIMA-6": [
+  "console_lid"
+ ],
+ "JEEP-ZJ": [
+  "ecm",
+  "console_lid",
+  "amp"
+ ],
+ "TOY-AVALON-1": [
+  "ecm",
+  "combo_switch"
+ ],
+ "TOY-TACOMA-N140": [
+  "ecm",
+  "nav_radio",
+  "amp",
+  "sun_visor"
+ ],
+ "TOY-PRIUS-XW30": [
+  "abs_mod",
+  "headrest",
+  "amp",
+  "console_lid",
+  "sun_visor",
+  "fog_light"
+ ],
+ "SCI-TC-XB": [
+  "amp"
+ ],
+ "GM-K2XX": [
+  "headlight",
+  "tail_light",
+  "fog_light",
+  "third_brake"
+ ],
+ "FOR-F150-12": [
+  "bcm",
+  "cluster",
+  "headrest",
+  "fog_light"
+ ],
+ "FOR-SD-2": [
+  "bcm",
+  "side_mirror",
+  "ecm",
+  "hvac_control",
+  "nav_radio",
+  "cluster",
+  "abs_mod",
+  "headrest",
+  "amp"
+ ],
+ "NIS-FRONTIER-D40": [
+  "abs_mod",
+  "ecm",
+  "console_lid",
+  "third_brake",
+  "headrest",
+  "fog_light",
+  "sun_visor",
+  "bcm"
+ ],
+ "TOY-4RUNNER-N210": [
+  "tail_light",
+  "cluster",
+  "abs_mod",
+  "amp",
+  "ecm",
+  "seat_switch",
+  "headrest"
+ ],
+ "GM-MALIBU-9": [
+  "sun_visor",
+  "headlight"
+ ],
+ "FOR-MUSTANG-SN95": [
+  "sun_visor",
+  "cupholder",
+  "headrest"
+ ],
+ "HON-ACCORD-5": [
+  "ecm",
+  "sun_visor"
+ ],
+ "HON-CRV-2": [
+  "cluster",
+  "sun_visor"
+ ],
+ "HON-PILOT-2": [
+  "backup_cam",
+  "abs_mod",
+  "cupholder",
+  "cluster",
+  "headrest"
+ ],
+ "NIS-PATHFINDER-R51": [
+  "bcm",
+  "amp"
+ ],
+ "VW-MK7": [
+  "abs_mod",
+  "amp",
+  "bcm"
+ ],
+ "CAD-DEVILLE": [
+  "bcm"
+ ],
+ "FOR-WINDSTAR": [
+  "auto_dim_mirror"
+ ],
+ "HON-FIT-1": [
+  "headrest"
+ ],
+ "AUD-A4-B8": [
+  "headlight",
+  "amp",
+  "auto_dim_mirror"
+ ],
+ "LIN-MKZ-MKS-MKX": [
+  "fog_light",
+  "abs_mod",
+  "headlight"
+ ],
+ "MB-W203": [
+  "side_mirror",
+  "console_lid",
+  "headrest"
+ ],
+ "VW-PASSAT-B6": [
+  "console_lid"
+ ],
+ "GM-UPLANDER": [
+  "abs_mod",
+  "amp"
+ ],
+ "TOY-SIENNA-XL10": [
+  "headrest"
+ ],
+ "ACU-TSX": [
+  "headlight",
+  "sun_visor",
+  "console_lid",
+  "cluster",
+  "side_mirror",
+  "fog_light",
+  "ecm"
+ ],
+ "ACU-TL-4": [
+  "headlight",
+  "console_lid",
+  "fog_light",
+  "cupholder",
+  "sun_visor"
+ ],
+ "VW-BEETLE-1": [
+  "ecm",
+  "glove_box",
+  "sun_visor",
+  "amp"
+ ],
+ "BUI-PARKAVE": [
+  "master_switch",
+  "sun_visor",
+  "console_lid"
+ ],
+ "HYU-AZERA-GENESIS": [
+  "headlight",
+  "fog_light"
+ ],
+ "AUD-A4-B67": [
+  "headrest",
+  "sun_visor"
+ ],
+ "GM-ASTRO": [
+  "console_lid"
+ ],
+ "FOR-EXPEDITION-3": [
+  "abs_mod",
+  "headrest",
+  "jack_kit",
+  "amp"
+ ],
+ "NIS-PATHFINDER-R50": [
+  "third_brake"
+ ],
+ "NIS-XTERRA-1": [
+  "sun_visor",
+  "console_lid"
+ ],
+ "SUB-IMPREZA-4": [
+  "cluster",
+  "console_lid"
+ ],
+ "TOY-YARIS-ECHO": [
+  "console_lid",
+  "combo_switch",
+  "amp",
+  "third_brake"
+ ],
+ "TOY-TUNDRA-1": [
+  "door_lock_act",
+  "headrest",
+  "sun_visor",
+  "amp"
+ ],
+ "MAZ-5": [
+  "tcm"
+ ],
+ "BUI-LACROSSE-1": [
+  "console_lid"
+ ],
+ "FOR-EXPEDITION-1": [
+  "cupholder",
+  "sun_visor"
+ ],
+ "TOY-TACOMA-N200": [
+  "cluster",
+  "headrest",
+  "ecm",
+  "abs_mod",
+  "fog_light",
+  "tail_light",
+  "sun_visor"
+ ],
+ "BUI-ENCORE-1": [
+  "headrest"
+ ],
+ "HYU-SANTAFE-1": [
+  "sun_visor"
+ ],
+ "KIA-SOUL-1": [
+  "amp"
+ ],
+ "SUB-FORESTER-3": [
+  "console_lid"
+ ],
+ "BMW-E65": [
+  "abs_mod"
+ ],
+ "VOL-850": [
+  "mirror_switch",
+  "overhead_console"
+ ],
+ "BUI-LUCERNE": [
+  "console_lid",
+  "headrest",
+  "fog_light"
+ ],
+ "PON-AZTEK": [
+  "sun_visor",
+  "bcm"
+ ],
+ "FOR-SPORTTRAC-1": [
+  "console_lid",
+  "sun_visor"
+ ],
+ "FOR-TRANSITCONNECT-1": [
+  "jack_kit",
+  "sun_visor",
+  "cupholder"
+ ],
+ "LEX-GS-3": [
+  "console_lid",
+  "key_fob",
+  "fog_light",
+  "overhead_console"
+ ],
+ "NIS-QUEST-1": [
+  "tcm"
+ ],
+ "MIT-ECLIPSE-4": [
+  "tail_light",
+  "third_brake"
+ ],
+ "ACU-MDX-2": [
+  "headlight",
+  "side_mirror",
+  "headrest",
+  "console_lid",
+  "sun_visor",
+  "fog_light",
+  "amp"
+ ],
+ "BMW-E53-E70": [
+  "headlight",
+  "sun_visor",
+  "amp"
+ ],
+ "GM-COLORADO-1": [
+  "bcm"
+ ],
+ "DOD-DAKOTA-1": [
+  "ecm",
+  "throttle_body",
+  "console_lid",
+  "cupholder"
+ ],
+ "FOR-EXPLORER-1": [
+  "cluster",
+  "fourwd_switch",
+  "combo_switch"
+ ],
+ "HON-ACCORD-4": [
+  "master_switch",
+  "door_lock_act",
+  "fog_light",
+  "tcm",
+  "sun_visor"
+ ],
+ "HON-ELEMENT": [
+  "cluster",
+  "abs_mod",
+  "headrest"
+ ],
+ "LEX-IS-2": [
+  "amp",
+  "auto_dim_mirror",
+  "headlight",
+  "sun_visor",
+  "overhead_console",
+  "key_fob"
+ ],
+ "TOY-4RUNNER-N180": [
+  "nav_radio",
+  "headrest",
+  "fog_light",
+  "amp"
+ ],
+ "AUD-A6-C5C6": [
+  "amp"
+ ],
+ "HYU-VERACRUZ": [
+  "tcm",
+  "abs_mod"
+ ],
+ "NIS-350Z": [
+  "headlight",
+  "tail_light",
+  "cupholder",
+  "bcm",
+  "cluster",
+  "ecm",
+  "amp"
+ ],
+ "TOY-RAV4-OLD": [
+  "cluster",
+  "cupholder",
+  "sun_visor"
+ ],
+ "GM-CAMARO-4": [
+  "tail_light",
+  "bcm"
+ ],
+ "SUB-IMPREZA-2": [
+  "fog_light",
+  "tail_light",
+  "cupholder"
+ ],
+ "SUB-IMPREZA-3": [
+  "sun_visor"
+ ],
+ "SUB-LEGACY-6": [
+  "amp",
+  "console_lid"
+ ],
+ "BMW-E53": [
+  "abs_mod"
+ ],
+ "CHE-CAPTIVA": [
+  "abs_mod",
+  "sun_visor"
+ ],
+ "LEX-LS": [
+  "glove_box",
+  "cluster",
+  "side_mirror",
+  "headrest",
+  "headlight",
+  "overhead_console",
+  "fog_light",
+  "combo_switch",
+  "console_lid"
+ ],
+ "SUB-FORESTER-1": [
+  "headlight",
+  "cupholder",
+  "console_lid"
+ ],
+ "SUB-LEGACY-OLD": [
+  "master_switch",
+  "sun_visor",
+  "ecm"
+ ],
+ "VW-TOUAREG-1": [
+  "headlight",
+  "tcm",
+  "headrest",
+  "amp"
+ ],
+ "MB-W163": [
+  "abs_mod",
+  "door_lock_act",
+  "hvac_control",
+  "tcm",
+  "fog_light"
+ ],
+ "MB-W164": [
+  "console_lid",
+  "bcm",
+  "overhead_console",
+  "amp"
+ ],
+ "SUB-IMPREZA-1": [
+  "side_mirror",
+  "cupholder"
+ ]
+}

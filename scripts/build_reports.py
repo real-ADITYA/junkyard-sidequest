@@ -33,16 +33,16 @@ s += ("Ranking blends (a) realistic net profit available per donor from CONDITIO
 ga = [g for g in gens if int(g["chesterfield_count_2026_12_07"] or 0) > 0 or int(g["components_tested"]) > 0]
 s += f"All {len(ga)} generations that are in the yard today or have market data. Generations with nothing tested yet show their research status instead of a rating.\n\n"
 s += table(ga, ["gen_id", lambda r: f'{r["make"]} {r["model"]}', "years", "segment", "why", lambda r: f'{r["components_tested"]}/{r["components_planned"]}', "conditional_buys", "best_components",
-                       lambda r: f2(r["net_per_donor_real"]), "chesterfield_count_2026_12_07", lambda r: r["opportunity_rating"] if int(r["components_tested"]) else "not yet researched", "research_status"],
+                       lambda r: f2(r["net_per_donor_real"]), "chesterfield_count_2026_12_07", lambda r: r["opportunity_rating"] if int(r["components_tested"]) else ("none: all parts screened out (loss in discovery sample)" if r["research_status"].startswith("RESEARCHED") else "not yet researched"), "research_status"],
            ["Gen", "Vehicle", "Years", "Segment", "Why it matters / failure patterns", "Parts tested/planned", "Cond. buys", "Best parts (realistic net each)", "Net/donor", "In yard now", "Rating", "Research status"])
 COV = json.load(open("data/coverage_summary.json"))
 LFL = COV["segment_like_for_like"]
 s += f"""
-## Patterns across vehicles (read with the coverage caveat)
-> **Coverage caveat:** the first pass researched {COV['legacy_generations_defined']} hand-picked generations against a fixed list of 28 mostly-interior components. Only **{COV['vehicles_in_researched_generations']} of {COV['vehicles']} yard vehicles ({COV['pct_vehicles_researched']}%)** fell inside a researched generation. The expanded plan covers {COV['defined_generations_present']} generations and {COV['candidates_planned']} candidates, of which {COV['candidates_tested']} have market data today. See **Report J** for the full coverage audit.
+## Patterns across vehicles
+> **Coverage:** the first pass covered {COV['legacy_generations_defined']} hand-picked generations, and only {COV['vehicles_in_researched_generations']} of {COV['vehicles']} yard vehicles ({COV['pct_vehicles_researched']}%). The expanded research has market data for {COV['candidates_tested']} candidates on {COV['defined_generations_present']} generations, covering **{COV['vehicles_by_status_now'].get('RESEARCHED', 0) + COV['vehicles_by_status_now'].get('PARTIAL', 0)} of {COV['vehicles']} yard vehicles** (the rest: {COV['vehicles_by_status_now'].get('QUEUED', 0)} queued, {COV['vehicles_by_status_now'].get('LONG TAIL', 0)} long-tail). See **Report J** for the full audit.
 
-1. **Within the components tested, trucks and body-on-frame SUVs do better like-for-like.** On the {len(COV['common_components'])} component types tested on both trucks/SUVs and cars/CUVs/vans, trucks/SUVs had a {LFL['truck/SUV']['buy_rate_common']*100:.0f}% conditional-buy rate (median realistic net {f2(LFL['truck/SUV']['median_net_common'])}) against {LFL['car/CUV/van']['buy_rate_common']*100:.0f}% ({f2(LFL['car/CUV/van']['median_net_common'])}) for cars/CUVs/vans. So the pattern is not only a component-mix artifact.
-2. **That does NOT yet show trucks/SUVs are the best overall.** The tested set left out the module and electronics categories where cars have known failure patterns: Ford DPS6 TCMs (Focus/Fiesta, {sum(int(r['yard_total']) for r in COVM if r['gen_id'] in ('FOR-FOCUS-3','FOR-FIESTA-6'))} in the yard), Prius displays, Nissan steering locks, clusters, factory amps and touchscreens. Those are queued (Report J) and the conclusion stays provisional until they are measured.
+1. **Per vehicle, trucks and body-on-frame SUVs yield more, but by less than the first pass implied.** Across {COV['candidates_tested']} tested candidates on {COV['defined_generations_present']} generations, trucks/SUVs convert {COV['segment_verdict']['truck_buy_rate_like_for_like']*100:.0f}% of candidates to conditional buys versus {COV['segment_verdict']['car_buy_rate_at_truck_mix']*100:.0f}% for cars/CUVs/vans on the same component mix. A truck/SUV on the lot carries about ${COV['segment_verdict']['per_vehicle']['truck/SUV']['buy_net_per_yard_vehicle']:.0f} of buy-grade realistic net, against ${COV['segment_verdict']['per_vehicle']['car/CUV/van']['buy_net_per_yard_vehicle']:.0f} for a car.
+2. **Cars hold the larger total pool and several of the best electronics.** They are {COV['segment_verdict']['per_vehicle']['car/CUV/van']['yard_vehicles']} of the yard vehicles with data (trucks/SUVs {COV['segment_verdict']['per_vehicle']['truck/SUV']['yard_vehicles']}). Uconnect radios, Prius displays, minivan sliding-door motors, factory amps and HID headlights are car/minivan wins. See Report J section 4.
 3. **Flat yard pricing is your edge.** Chesterfield charges the same $7 for any sun visor and $8 for any console lid, so color- and trim-specific interior parts from vehicles whose owners pay up are the most profitable pulls *among those tested*.
 4. **The yard mix doesn't match the researched mix.** The yard is mostly {', '.join(f'{k[1]} ({v})' for k, v in collections.Counter((i['make'], i['model']) for i in inv).most_common(6))}. Sentra, Focus, Cruze, Fusion 2013+, the Panther cars and GM S-10/Blazer had no research at all in the first pass. Report J ranks what to research next.
 """
@@ -242,7 +242,8 @@ s += f"""
 ## Coverage
 - First pass: 99 hand-picked generations × 28 predetermined component types = **357 generation-component candidates** plus 14 cross-make searches. 371 evaluated, 76k+ active listings analyzed, 678 listings probed for lifetime sold quantity. Those 99 generations held only {COV['vehicles_in_researched_generations']} of {COV['vehicles']:,} yard vehicles ({COV['pct_vehicles_researched']}%).
 - 2,300 Chesterfield vehicles scraped (all 3 yards).
-- Expanded plan (Report J): every yard vehicle mapped to a generation or long-tail bucket; market-led discovery queued for every defined generation. `python3 scripts/discover.py --plan` lists every request and whether the cache already answers it (`data/research_queue.csv`).
+- Expanded research (Report J): every yard vehicle mapped to a generation or long-tail bucket; market-led discovery ran for every defined generation, and every planned candidate is either tested or screened out. `python3 scripts/discover.py --plan` lists every request and whether the cache already answers it (`data/research_queue.csv`).
+- Fitment noise: eBay's compatibility filter returns many listings for other vehicles (sellers attach broad fitment tables). `scripts/relevance.py` drops titles that name only a different model or only out-of-range years. Some noise remains where a title names no model.
 """
 s += """
 ## Inaccessible / missing data
@@ -300,6 +301,7 @@ def mixadj():
     return rows
 MA = mixadj()
 eq_t = sum(r["bt"] for r in MA) / len(MA); eq_c = sum(r["bc"] for r in MA) / len(MA)
+SV = COV["segment_verdict"]; PV = SV["per_vehicle"]
 s = "# Report J — Research Coverage Audit\n\n"
 s += f"""Audit date 2026-12-07. Built by `scripts/coverage_audit.py` and `scripts/discover.py --plan` from cached data only (0 API calls).
 Full machine-readable versions: `data/coverage_matrix.csv` (one row per generation), `data/coverage_by_vehicle.csv` (one row per yard vehicle), `data/research_queue.csv` (every planned request).
@@ -328,37 +330,71 @@ s += "\nManufacturers with **zero** first-pass coverage: " + ", ".join(r["make"]
      ", ".join(f'{r["make"].title()} ({r["pct"]}%)' for r in COV["by_make"] if 0 < r["pct"] < 25) + ".\n"
 s += f"""
 ## 4. Is "trucks and SUVs are the best opportunity" supported?
-Like-for-like test on the first-pass data, restricted to component types tested on **both** truck/SUV and car/CUV/van generations (removes the component-mix effect):
+Like-for-like test on **all {sum(1 for r in D("data/opportunity_scores.csv") if r["gen_id"] in __import__("taxonomy").BY_ID)} tested candidates** (first pass + expansion), restricted to component types tested on **both** truck/SUV and car/CUV/van generations (removes the component-mix effect):
 
 """
 s += table(MA, ["component", "nt", lambda r: f2(r["mt"]), lambda r: pct(r["bt"]), "nc", lambda r: f2(r["mc"]), lambda r: pct(r["bc"])],
            ["Component", "Truck/SUV gens", "Truck/SUV net (gen-weighted avg of segment medians)", "Truck/SUV buy rate", "Car/CUV/van gens", "Car/CUV/van net (same)", "Car/CUV/van buy rate"])
 s += f"""
-Equal-weighted across these {len(MA)} components: truck/SUV buy rate **{eq_t*100:.0f}%** vs car/CUV/van **{eq_c*100:.0f}%**.
+Equal-weighted across these {len(MA)} components (a component tested on one generation counts as much as one tested on thirty, so this overstates the gap; the mix-adjusted figure below is the better measure): truck/SUV buy rate **{eq_t*100:.0f}%** vs car/CUV/van **{eq_c*100:.0f}%**.
 
-**Verdict:** for interior trim and switches, trucks/SUVs do outperform like-for-like, so the earlier finding is not purely selection bias. But the claim that trucks/SUVs are *the* best opportunity overall is **not supported yet**: {COV['vehicles_by_status_now'].get('QUEUED', 0)} yard vehicles sit in generations with no market data, and the module/electronics categories with documented car failure patterns (DPS6 TCM, Nissan ESCL, Prius MFD, GM/Volvo/VW clusters, BMW/MINI FRM, Uconnect screens) are untested. Treat it as a hypothesis until the queue in section 6 runs.
+Mix-adjusted: on the truck/SUV component mix, trucks/SUVs convert **{SV['truck_buy_rate_like_for_like']*100:.0f}%** of candidates to conditional buys; cars/CUVs/vans with the *same* mix would convert **{SV['car_buy_rate_at_truck_mix']*100:.0f}%**. Of {SV['components_compared']} component types with ≥3 tested generations in each class, trucks/SUVs lead on {SV['leader_counts'].get('truck/SUV', 0)}, cars/CUVs/vans on {SV['leader_counts'].get('car/CUV/van', 0)}, tie on {SV['leader_counts'].get('tie', 0)} (`data/segment_comparison.csv`).
+
+| Per yard vehicle | Truck/SUV | Car/CUV/van |
+|---|---|---|
+| Generations with market data | {PV['truck/SUV']['generations']} | {PV['car/CUV/van']['generations']} |
+| Yard vehicles in those generations | {PV['truck/SUV']['yard_vehicles']} | {PV['car/CUV/van']['yard_vehicles']} |
+| Conditional-buy candidates | {PV['truck/SUV']['buy_candidates']} | {PV['car/CUV/van']['buy_candidates']} |
+| Conditional buys per generation | {PV['truck/SUV']['buys_per_generation']} | {PV['car/CUV/van']['buys_per_generation']} |
+| Realistic net of buy-grade parts per yard vehicle | ${PV['truck/SUV']['buy_net_per_yard_vehicle']:.0f} | ${PV['car/CUV/van']['buy_net_per_yard_vehicle']:.0f} |
+| Theoretical pool (net × vehicles on the lot, ignores demand limits) | ${PV['truck/SUV']['buy_net_pool']:,} | ${PV['car/CUV/van']['buy_net_pool']:,} |
+
+**Verdict (now based on {COV['defined_generations_present']} generations and {COV['candidates_tested']} tested candidates, not the 99-generation shortlist):**
+- **Per vehicle, trucks/SUVs are still better**: a truck/SUV on the lot carries about {PV['truck/SUV']['buy_net_per_yard_vehicle']/PV['car/CUV/van']['buy_net_per_yard_vehicle']:.1f}× the buy-grade net of a car, mostly because more of its interior parts (console lids, cupholders, visors, headrests, overhead consoles) clear the bar.
+- **Per candidate, the edge is small**: {SV['truck_buy_rate_like_for_like']*100:.0f}% vs {SV['car_buy_rate_at_truck_mix']*100:.0f}% like-for-like, far narrower than the first pass suggested. The first pass's wider gap was partly selection bias: a truck-heavy, trim-heavy shortlist.
+- **"Trucks/SUVs are *the* best opportunity" is not supported as stated.** Cars/CUVs/vans are about {PV['car/CUV/van']['yard_vehicles']/PV['truck/SUV']['yard_vehicles']:.0f}× as numerous in the yard, so they hold the larger total pool, and several of the highest-value finds are car/minivan parts: Uconnect 8.4 radios (Charger/300), Prius displays, Sienna/Odyssey sliding-door motors, factory amps and HID headlights.
+- **Practical rule:** pull trucks/SUVs first for interior trim; pull cars and minivans for specific electronics and lighting that have their own demand.
+- Caveat: every figure is active-listing asks, not sold prices (Report I). Module categories (ECM, ABS, BCM, TCM) mostly fail on programming risk and aftermarket pressure in both classes.
 
 ## 5. How the expanded research selects vehicles and components
 1. **Every yard vehicle gets a generation** (`scripts/generations_all.py`, most-specific match; anything unmatched becomes an explicit long-tail bucket). Nothing is dropped silently.
 2. **Priority score (0–100)**, no profitability prior: 35% yard availability (log of units), 20% estimated US installed-base tier (A >2M units sold … D <0.3M, order-of-magnitude estimate), 15% documented failure pattern, 15% neutral value prior (same for all, so no segment is favoured), 15% shared-platform parts.
-3. **Components come from three sources, labelled in `origin`:** (a) the first-pass list, (b) **vehicle-specific failure-pattern hypotheses** per generation (e.g. Focus 2012-18 DPS6 TCM, Maxima/Murano/Rogue steering lock, Prius MFD, GMT800 cluster, Panther auto-climate, Uconnect 8.4), (c) **market-discovered components**: stage A pulls every used listing category and up to 800 used-listing titles per generation *with no keyword*, classifies them into {len(__import__('discover').TAXO)} part types, and auto-queues any type with ≥3 listings and a median ask ≥ $40. Types without a spec are reported as "discovered, needs spec".
+3. **Components come from three sources, labelled in `origin`:** (a) the first-pass list, (b) **vehicle-specific failure-pattern hypotheses** per generation (e.g. Focus 2012-18 DPS6 TCM, Maxima/Murano/Rogue steering lock, Prius MFD, GMT800 cluster, Panther auto-climate, Uconnect 8.4), (c) **market-discovered components**: stage A pulls every used listing category and up to 800 used-listing titles per generation *with no keyword*, classifies them into {len(__import__('discover').TAXO)} part types, and auto-queues any type with ≥5 listings, ≥3 sellers and a realistic net ≥ $15 after fees, shipping and yard price. Types without a spec are reported as "discovered, needs spec".
 4. **Shared parts** are queried once per platform group ({len(__import__('generations_all').SHARED)} groups, e.g. DPS6 TCM Focus+Fiesta, Nissan ESCL across 5 generations, GM 2003-06 truck/SUV clusters).
 
+"""
+DM = D("data/discovered_market.csv") if os.path.exists("data/discovered_market.csv") else []
+SO = D("data/screened_out_by_discovery.csv") if os.path.exists("data/screened_out_by_discovery.csv") else []
+if DM:
+    agg = collections.defaultdict(lambda: dict(n=0, g=set(), meds=[], q=0, ns=0))
+    for r in DM:
+        a = agg[r["component"]]; a["n"] += int(r["listings_in_sample"]); a["g"].add(r["gen_id"]); a["meds"].append(float(r["median_ask"]))
+        a["q"] += r["status"] == "NEW - auto-queued"; a["ns"] += r["status"] == "discovered, needs spec"
+    rows = sorted(({"c": k, **v} for k, v in agg.items()), key=lambda r: -r["n"])
+    name = lambda k: C.COMPONENTS[k]["name"] if k in C.COMPONENTS else k.replace("_", " ") + (" (no spec)" if k not in ("heavy", "mechanical", "unclassified") else "")
+    s += f"""
+## 5b. What discovery found (market-led, no keyword)
+{len({r['gen_id'] for r in DM})} generations scanned: every used-listing category for each vehicle plus up to 800 used listings from its interior, ECU/wiring, lighting and A/C-heating categories. Titles were sorted into part types; **{sum(r['status'] == 'NEW - auto-queued' for r in DM)} new generation × part pairs passed the economic screen** (≥5 listings, ≥3 sellers, realistic net ≥ $15 at 85% of median ask after fees, shipping and yard price) and were queued for validation. {len(SO)} queued pairs were dropped because the discovery sample already showed a loss. Per-vehicle detail: `data/discovered_market.csv`; category counts: `data/discovered_categories.csv`.
+
+"""
+    s += table(rows[:40], [lambda r: name(r["c"]), "n", lambda r: len(r["g"]), lambda r: f2(statistics.median(r["meds"])), "q", "ns"],
+               ["Part type (from titles)", "Used listings in sample", "Generations", "Median of gen medians", "New pairs queued", "Pairs needing a spec"])
+    s += "\nTypes with no spec yet (fuse boxes, blower motors, other modules, storage trays, corner lamps, shifters) are recorded but not auto-validated; add a spec in `scripts/components_ext.py` to include them.\n"
+s += """
 ## 6. Request plan (cache first)
 """
 if QS:
     s += table([dict(stage=k, **v) for k, v in QS["stages"].items()], ["stage", "requests", "cached", "new_calls"], ["Stage", "Requests", "Already cached", "New eBay calls"])
     s += f"\n**Total new eBay calls: {QS['new_calls_total']}** plus {QS['sold_probe_estimate_calls']}. eBay Browse default quota is {QS['ebay_browse_default_daily_quota']:,}/day, so the whole plan fits in one day. Existing cache answers every first-pass request (0 calls).\n"
-s += """
-**Blocker:** `.env` (eBay keys) is not present in this checkout, so no new requests were made. Once it is restored:
-```
-python3 scripts/discover.py --run --max-calls 1100   # stages A + B, then mines discovered components
-python3 scripts/validate.py                          # stage C, priority order, cache first
-python3 scripts/sold_probe.py 300 3                  # stage D
-python3 scripts/analyze.py && python3 scripts/coverage_audit.py && python3 scripts/match_yard.py && python3 scripts/build_datasets.py && python3 scripts/build_reports.py && python3 scripts/build_field_guide.py
-```
+_log = [x for x in D("data/api_request_log.csv") if x["from_cache"] == "False"]
+_lc = collections.Counter((x["endpoint"], x["http_status"]) for x in _log)
+s += f"""
+**Calls actually made (all live requests in `data/api_request_log.csv`, first pass + expansion):** Browse search {_lc[('browse/item_summary/search', '200')]:,} OK and {_lc[('browse/item_summary/search', '400')]} rejected (HTTP 400: {len({x['params'] for x in _log if x['http_status'] == '400'})} distinct queries using an unsupported filter, all from first-pass testing before 10:47; none from the expansion); single getItem {_lc[('browse/getItem', '200')]}; bulk getItems {_lc[('browse/getItems', '403')]} refused (HTTP 403: this keyset lacks the bulk-item scope). Every response is cached, so re-running the pipeline costs 0 calls.
 
-## 7. Coverage matrix: every generation in the yard
+**Still open:** sold-quantity probes for the new candidates. The bulk endpoint is refused, and single getItem calls share the 5,000/day Browse quota, so `python3 scripts/sold_probe.py 300 3` should run after the daily reset. `python3 scripts/sold_probe.py cached` rebuilds the probe file from cache at no cost.
+
+"""
+s += """## 7. Coverage matrix: every generation in the yard
 Sorted by research priority. *Tested/planned* counts components with market data against components queued for that generation.
 
 """

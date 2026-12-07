@@ -6,36 +6,36 @@ Built from 76k+ active used listings returned across all candidate searches (202
 
 | Seller | Feedback | Listings (sample) | Candidates | Median price | Free ship | Median age (d) | Titles w/ part # | Titles 'OEM' | Titles w/ color | Top components | Top makes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| oemusedautoparts | 111838 | 2173 | 206 | $37.42 | 100% | 4 | 10% | 7% | 21% | master_switch:799; hvac_control:719; sun_visor:493; console_lid:105 | TOY:505; HON:291; GM:287; FOR:260 |
-| partshunter203 | 95987 | 1037 | 171 | $45.97 | 100% | 36 | 6% | 69% | 4% | master_switch:429; sun_visor:259; hvac_control:182; console_lid:109 | HON:205; GM:136; FOR:135; NIS:100 |
-| mta-auto-parts | 38092 | 612 | 127 | $58.49 | 100% | 349 | 0% | 17% | 66% | hvac_control:194; overhead_console:162; master_switch:98; console_lid:95 | GM:163; FOR:107; HON:99; RAM:66 |
-| okautopartsms | 85436 | 545 | 79 | $35.00 | 0% | 35 | 10% | 8% | 46% | sun_visor:223; master_switch:176; overhead_console:74; hvac_control:34 | GM:241; FOR:146; TOY:54; RAM:33 |
-| carpartmall | 42175 | 503 | 132 | $21.73 | 100% | 50 | 20% | 63% | 5% | int_door_handle:228; master_switch:75; sun_visor:57; hvac_control:43 | HON:125; FOR:73; TOY:73; GM:60 |
+| oemusedautoparts | 111854 | 4372 | 562 | $42.54 | 100% | 4 | 7% | 10% | 27% | master_switch:1124; hvac_control:1009; sun_visor:774; headrest:436 | TOY:793; FOR:595; HON:498; GM:482 |
+| partshunter203 | 96005 | 2204 | 434 | $49.97 | 100% | 36 | 5% | 68% | 5% | sun_visor:687; master_switch:677; console_lid:295; hvac_control:230 | FOR:314; HON:256; NIS:238; GM:207 |
+| mta-auto-parts | 38100 | 1245 | 346 | $62.99 | 100% | 449 | 0% | 25% | 59% | hvac_control:359; master_switch:202; overhead_console:171; console_lid:149 | GM:300; FOR:228; HON:117; RAM:109 |
+| fix-a-part | 16337 | 1215 | 104 | $66.45 | 100% | 184 | 0% | 0% | 83% | sun_visor:1058; master_switch:62; cupholder:46; overhead_console:44 | TOY:241; FOR:172; NIS:140; HYU:134 |
+| carpartmall | 42181 | 984 | 319 | $23.23 | 100% | 50 | 25% | 61% | 5% | int_door_handle:370; master_switch:105; sun_visor:101; console_lid:63 | HON:184; FOR:182; TOY:154; GM:97 |
+| godhasblessed3 | 73269 | 949 | 248 | $58.00 | 0% | 95 | 34% | 2% | 11% | cluster:332; hvac_control:286; master_switch:152; console_lid:47 | HON:224; FOR:215; GM:194; TOY:126 |
+| bandrauto | 80146 | 810 | 180 | $91.00 | 100% | 40 | 96% | 0% | 0% | master_switch:219; sun_visor:199; cluster:148; ecm:40 | TOY:169; FOR:143; HON:109; ACU:79 |
+| okautopartsms | 85436 | 780 | 148 | $38.00 | 0% | 35 | 12% | 12% | 38% | sun_visor:261; master_switch:152; overhead_console:75; fog_light:64 | GM:309; FOR:226; TOY:95; RAM:33 |
+| butlerautorecycling | 101978 | 729 | 191 | $99.99 | 100% | 22 | 0% | 77% | 37% | hvac_control:94; console_lid:72; sun_visor:69; tail_light:56 | TOY:237; GM:209; FOR:132; JEEP:73 |
+| seabreezeautopartsllc | 71286 | 704 | 176 | $25.82 | 5% | 3479 | 20% | 66% | 5% | master_switch:500; hvac_control:89; sun_visor:70; tcm:13 | TOY:106; NIS:90; FOR:86; GM:66 |
+| abcrecycling.inc | 9320 | 683 | 221 | $79.40 | 100% | 531 | 7% | 45% | 1% | hvac_control:262; master_switch:124; sun_visor:108; overhead_console:51 | FOR:114; HON:79; GM:70; TOY:69 |
+| aaaautoparts | 83796 | 658 | 160 | $68.40 | 100% | 112 | 0% | 60% | 49% | sun_visor:216; master_switch:165; headrest:126; hvac_control:76 | TOY:152; GM:124; FOR:106; HON:95 |
+| seymourauto | 3295 | 628 | 125 | $50.00 | 100% | 104 | 0% | 0% | 0% | sun_visor:480; fog_light:44; headlight:22; master_switch:20 | HON:89; FOR:85; TOY:84; ACU:59 |
+| parts4less-43 | 181038 | 565 | 103 | $54.90 | 100% | 34 | 0% | 25% | 0% | hvac_control:323; headlight:79; slide_motor:38; cluster:31 | FOR:138; HON:68; TOY:60; HYU:49 |
+| 717autoparts | 8721 | 507 | 160 | $54.95 | 0% | 51 | 0% | 60% | 32% | console_lid:113; hvac_control:98; sun_visor:88; headrest:69 | FOR:109; GM:101; HON:93; TOY:64 |
+| powered_by_bandr | 9237 | 505 | 129 | $98.40 | 100% | 98 | 0% | 0% | 0% | sun_visor:145; bcm:83; ecm:50; tccm:46 | GM:89; FOR:86; VW:58; TOY:49 |
 | baseline4x4 | 65887 | 503 | 10 | $49.99 | 100% | 80 | 2% | 74% | 66% | master_switch:140; glove_box:118; console_lid:113; sun_visor:104 | JEEP:503 |
-| seabreezeautopartsllc | 71286 | 489 | 102 | $27.47 | 2% | 3371 | 19% | 78% | 1% | master_switch:404; hvac_control:69; sun_visor:15; overhead_console:1 | TOY:101; NIS:67; HON:52; FOR:44 |
-| butlerautorecycling | 101978 | 465 | 93 | $94.04 | 100% | 22 | 0% | 77% | 48% | hvac_control:74; console_lid:61; master_switch:61; sun_visor:57 | GM:149; TOY:134; FOR:92; JEEP:57 |
-| aaaautoparts | 83793 | 412 | 96 | $66.60 | 100% | 110 | 0% | 42% | 36% | sun_visor:162; master_switch:148; hvac_control:91; third_brake:11 | TOY:132; GM:113; HON:46; FOR:35 |
-| abcrecycling.inc | 9320 | 327 | 86 | $75.00 | 100% | 453 | 8% | 43% | 1% | hvac_control:165; master_switch:85; overhead_console:30; sun_visor:29 | GM:59; HON:59; JEEP:35; FOR:27 |
-| godhasblessed3 | 73264 | 307 | 58 | $36.00 | 0% | 54 | 40% | 0% | 17% | hvac_control:198; master_switch:90; console_lid:18; tipm:1 | GM:101; HON:86; FOR:63; TOY:22 |
-| premier_parts_warehouse | 35615 | 270 | 104 | $25.00 | 100% | 51 | 0% | 94% | 0% | master_switch:115; hvac_control:55; overhead_console:29; headlight_switch:25 | GM:87; FOR:45; TOY:31; NIS:17 |
-| dmw_resale | 10398 | 267 | 64 | $21.00 | 92% | 31 | 20% | 100% | 0% | master_switch:224; sun_visor:39; fourwd_switch:3; hvac_control:1 | FOR:61; GM:57; NIS:42; TOY:32 |
-| parts4less-43 | 181038 | 259 | 45 | $39.39 | 100% | 32 | 0% | 13% | 0% | hvac_control:254; master_switch:2; glove_box:2; cupholder:1 | FOR:61; JEEP:43; HON:29; NIS:24 |
-| zrw_wholesale | 12048 | 242 | 65 | $21.00 | 100% | 39 | 16% | 100% | 0% | master_switch:191; sun_visor:47; hvac_control:2; fourwd_switch:2 | FOR:53; GM:36; TOY:34; HYU:29 |
-| foreignaut | 72361 | 227 | 41 | $24.00 | 0% | 465 | 0% | 0% | 0% | hvac_control:184; sun_visor:43 | HON:51; SUB:46; JEEP:38; GM:18 |
-| fix-a-part | 16337 | 227 | 25 | $56.95 | 100% | 184 | 0% | 0% | 89% | sun_visor:209; overhead_console:14; master_switch:3; console_lid:1 | NIS:59; HON:53; TOY:38; FOR:29 |
-| northverdeautosalvage | 2609 | 213 | 61 | $55.41 | 100% | 5 | 0% | 0% | 1% | sun_visor:111; master_switch:69; glove_box:12; overhead_console:9 | GM:55; FOR:52; TOY:37; HON:19 |
-| bandrauto | 80142 | 205 | 32 | $91.00 | 100% | 38 | 99% | 0% | 0% | master_switch:142; sun_visor:41; int_door_handle:14; overhead_console:6 | HON:58; ACU:33; TOY:23; DOD:21 |
-| alphahwy80 | 5107 | 200 | 94 | $58.50 | 100% | 44 | 3% | 0% | 0% | master_switch:84; hvac_control:61; sun_visor:28; overhead_console:11 | GM:37; HON:25; FOR:21; TOY:20 |
-| 717autoparts | 8721 | 197 | 57 | $53.95 | 0% | 43 | 1% | 57% | 26% | hvac_control:67; console_lid:43; sun_visor:32; master_switch:25 | HON:56; GM:54; FOR:33; NIS:26 |
-| autocomputerwholesalers | 10319 | 191 | 74 | $59.99 | 100% | 33 | 38% | 82% | 0% | hvac_control:110; master_switch:81 | HON:32; TOY:24; FOR:22; AUD:19 |
-| blacktopautoparts | 25429 | 183 | 51 | $29.19 | 100% | 12 | 1% | 97% | 34% | master_switch:104; sun_visor:63; hvac_control:15; XM-CAP-FORD:1 | FOR:71; JEEP:28; NIS:20; GM:20 |
-| seymourauto | 3292 | 182 | 30 | $50.00 | 100% | 174 | 0% | 0% | 0% | sun_visor:159; master_switch:10; ext_door_handle:10; fourwd_switch:2 | HON:64; TOY:31; SUB:27; GM:17 |
-| estelavariety | 3799 | 174 | 31 | $80.74 | 100% | 207 | 0% | 89% | 94% | console_lid:150; overhead_console:22; cupholder:2 | HON:58; FOR:36; TOY:31; GM:28 |
-| jsmithautorecycling | 34126 | 159 | 55 | $39.95 | 100% | 46 | 40% | 83% | 40% | fourwd_switch:35; master_switch:33; hvac_control:17; console_lid:15 | GM:66; FOR:66; XM:14; NIS:4 |
-| discountautoparts1inc | 23483 | 158 | 53 | $23.99 | 100% | 144 | 0% | 0% | 0% | master_switch:86; hvac_control:71; fourwd_switch:1 | DOD:23; TOY:22; FOR:21; HON:17 |
-| transwestauto_ut | 4131 | 156 | 70 | $86.15 | 100% | 143 | 3% | 76% | 28% | hvac_control:76; overhead_console:27; sun_visor:26; master_switch:26 | GM:36; TOY:30; HON:19; JEEP:15 |
-| a1autopa814 | 33473 | 156 | 90 | $62.29 | 100% | 173 | 1% | 37% | 5% | hvac_control:75; master_switch:29; overhead_console:17; sun_visor:16 | GM:41; HON:29; FOR:17; DOD:10 |
-| centercapsnet | 103268 | 156 | 13 | $17.77 | 1% | 262 | 38% | 99% | 22% | center_cap:59; XM-CAP-HON:25; XM-CAP-TOY:24; XM-CAP-FORD:17 | XM:97; FOR:18; TOY:18; GM:14 |
+| lkqonline | 535228 | 486 | 179 | $82.15 | 100% | 45 | 0% | 83% | 1% | hvac_control:118; escl:77; cluster:56; master_switch:45 | NIS:88; HON:75; TOY:56; GM:49 |
+| premier_parts_warehouse | 35617 | 475 | 229 | $28.00 | 98% | 52 | 0% | 95% | 0% | master_switch:151; hvac_control:76; fourwd_switch:62; overhead_console:38 | GM:107; FOR:98; TOY:58; NIS:48 |
+| northverdeautosalvage | 2610 | 474 | 153 | $58.95 | 100% | 52 | 1% | 0% | 0% | sun_visor:229; master_switch:94; ext_door_handle:37; glove_box:20 | FOR:132; TOY:94; GM:68; HON:32 |
+| estelavariety | 3799 | 375 | 90 | $84.99 | 100% | 133 | 0% | 90% | 94% | console_lid:321; headrest:30; overhead_console:23; cupholder:1 | HON:73; FOR:58; NIS:56; TOY:53 |
+| alphahwy80 | 5107 | 335 | 155 | $63.00 | 100% | 38 | 2% | 0% | 0% | master_switch:137; sun_visor:64; hvac_control:57; headlight:35 | GM:36; FOR:30; TOY:30; HON:30 |
+| aesopautoparts | 8155 | 333 | 91 | $120 | 100% | 78 | 7% | 0% | 5% | bcm:115; ecm:35; sun_visor:35; headrest:24 | TOY:76; FOR:74; JEEP:43; GM:26 |
+| brushautollc | 21909 | 310 | 191 | $88.78 | 100% | 39 | 8% | 82% | 34% | sun_visor:70; hvac_control:32; cluster:30; console_lid:29 | GM:94; FOR:70; TOY:27; HON:16 |
+| counselmanauto | 17307 | 309 | 126 | $52.70 | 100% | 32 | 1% | 0% | 0% | master_switch:108; sun_visor:103; overhead_console:55; ext_door_handle:16 | GM:55; TOY:52; JEEP:38; HON:37 |
+| jsmithautorecycling | 34126 | 308 | 107 | $39.95 | 100% | 42 | 37% | 77% | 39% | fourwd_switch:95; master_switch:37; headrest:30; hvac_control:16 | FOR:142; GM:99; XM:14; DOD:13 |
+| autocomputerwholesalers | 10319 | 306 | 133 | $59.99 | 100% | 33 | 39% | 84% | 0% | hvac_control:172; master_switch:127; amp:3; bcm:2 | TOY:49; HON:43; HYU:31; NIS:30 |
+| prestigeautorecycling | 10249 | 305 | 129 | $79.00 | 22% | 279 | 97% | 29% | 16% | headrest:84; sun_visor:50; overhead_console:27; master_switch:27 | TOY:168; LEX:60; HON:36; ACU:16 |
+| norbsautosalvage | 14401 | 302 | 121 | $42.00 | 1% | 236 | 1% | 0% | 1% | hvac_control:62; master_switch:50; headrest:48; ext_door_handle:38 | FOR:62; TOY:52; HON:34; GM:26 |
+| qu_8632 | 28662 | 299 | 155 | $59.99 | 100% | 97 | 9% | 97% | 39% | master_switch:51; sun_visor:51; headrest:47; hvac_control:39 | FOR:87; TOY:71; HON:33; GM:16 |
 
 ## What the data says about strategies
 - **Volume recyclers** (oemusedautoparts, partshunter203, carpartmall, premier_parts_warehouse, dmw_resale) list thousands of switches and visors at $20–45 with free shipping and young listings (median age 4–50 days). They're dismantlers running inventory software. Don't try to beat them on commodity switches for common sedans.

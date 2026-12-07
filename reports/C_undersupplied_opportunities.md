@@ -6,24 +6,31 @@ Screen: at most 45 EXACT-fit used listings nationwide, realistic net of $20 or m
 
 | Vehicle | Component | Active (exact fit) | Sellers | Median ask | Net (real) | AM pressure | AM units sold | Confidence |
 |---|---|---|---|---|---|---|---|---|
-| Toyota Camry 2012-2014 | Center console lid / armrest | 30 | 20 | $99.99 | $45.56 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
-| Honda Element 2003-2011 | Sun visor | 19 | 15 | $86.10 | $38.37 | LOW/UNKNOWN | 0 | LOW (thin active market; no sold data) |
+| Chevrolet/GMC Silverado/Sierra 1500 2014-2018 | Center console lid / armrest | 17 | 12 | $150 | $80.66 | LOW/UNKNOWN | 15 | LOW (thin active market; no sold data) |
+| Ford F-250/F-350 Super Duty 2008-2016 | Center console lid / armrest | 4 | 3 | $240 | $144 | MODERATE | 198 | VERY LOW (insufficient listings) |
+| Toyota Camry 2012-2014 | Center console lid / armrest | 28 | 18 | $103 | $47.75 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Honda Element 2003-2011 | Sun visor | 16 | 12 | $88.05 | $39.74 | LOW/UNKNOWN | 0 | LOW (thin active market; no sold data) |
+| Lexus GX470 2003-2009 | Master power window switch (driver) | 20 | 16 | $106 | $44.30 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
 | Toyota Sienna 2011-2020 | Sliding door handle (minivan) | 36 | 25 | $100 | $49.69 | LOW/UNKNOWN | 3 | MEDIUM-LOW (active-market only; no sold data) |
-| Ford F-250/F-350 Super Duty 2008-2016 | Center console lid / armrest | 11 | 9 | $150 | $80.66 | MODERATE | 198 | LOW (thin active market; no sold data) |
+| Toyota Tundra 2007-2013 | Center console lid / armrest | 16 | 12 | $100 | $45.57 | LOW/UNKNOWN | 2 | LOW (thin active market; no sold data) |
+| Honda Accord 2013-2017 | Center console lid / armrest | 22 | 15 | $98.50 | $44.51 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Hyundai Sonata 2015-2019 | Center console lid / armrest | 28 | 19 | $84.81 | $34.90 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Ford F-250/F-350 Super Duty 1999-2007 | Overhead console | 40 | 31 | $99.50 | $42.90 | LOW/UNKNOWN | 21 | MEDIUM-LOW (active-market only; no sold data) |
+| Buick LeSabre 1997-2005 | Center console lid / armrest | 24 | 19 | $83.97 | $34.31 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Dodge Ram 1500/2500/3500 1994-2001 | Center console lid / armrest | 24 | 13 | $89.99 | $38.54 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
 | Dodge Challenger 2008-2014 | Center console lid / armrest | 2 | 2 | $140 | $73.55 | LOW/UNKNOWN | 10 | VERY LOW (insufficient listings) |
-| Toyota Tundra 2007-2013 | Center console lid / armrest | 18 | 14 | $85.71 | $35.54 | LOW/UNKNOWN | 2 | LOW (thin active market; no sold data) |
+| Toyota Avalon 2000-2004 | Center console lid / armrest | 13 | 12 | $89.99 | $38.54 | LOW/UNKNOWN | 0 | LOW (thin active market; no sold data) |
+| Buick Century/Regal 1997-2005 | Center console lid / armrest | 29 | 14 | $92.96 | $40.62 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Toyota Avalon 2005-2012 | Center console lid / armrest | 24 | 19 | $81.79 | $32.78 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Jeep Grand Cherokee 2011-2021 | Cup holder | 31 | 24 | $66.99 | $33.19 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Volkswagen Passat NMS 2012-2019 | Cup holder | 33 | 22 | $70.00 | $35.31 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Acura MDX 2007-2013 | Center console lid / armrest | 32 | 29 | $78.62 | $30.56 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
 | Jeep Wrangler 1997-2006 | Center console lid / armrest | 13 | 7 | $170 | $94.70 | LOW/UNKNOWN | 2 | LOW (thin active market; no sold data) |
-| Lexus GX470 2003-2009 | Master power window switch (driver) | 24 | 18 | $89.99 | $33.34 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
-| Toyota Tacoma 2005-2015 | OEM jack / tool kit | 29 | 10 | $171 | $86.41 | LOW/UNKNOWN | 43 | MEDIUM-LOW (active-market only; no sold data) |
-| Volkswagen Jetta/Golf/GTI Mk4 1999-2005 | Cup holder | 4 | 4 | $101 | $57.18 | LOW/UNKNOWN | 41 | VERY LOW (insufficient listings) |
-| Toyota RAV4 2006-2012 | Spare tire cover | 10 | 9 | $223 | $68.12 | LOW/UNKNOWN | 12 | LOW (thin active market; no sold data) |
-| Ford Mustang 2005-2009 | Center console lid / armrest | 26 | 21 | $75.74 | $28.54 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
-| Chevrolet Camaro 2010-2015 | Center console lid / armrest | 31 | 20 | $70.99 | $25.20 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
-| Honda Accord 2008-2012 | Center console lid / armrest | 37 | 24 | $70.00 | $24.51 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
-| Mercedes-Benz ML W163 1998-2005 | Cup holder | 16 | 6 | $65.99 | $32.49 | LOW/UNKNOWN | 5 | LOW (thin active market; no sold data) |
-| Mazda MX-5 Miata 2006-2015 | Climate/heater control panel | 28 | 19 | $101 | $22.50 | LOW/UNKNOWN | 0 | MEDIUM (active market + some used transaction counts) |
-| Honda CR-V 2002-2006 | Cargo floor / picnic table | 8 | 6 | $140 | $31.27 | LOW/UNKNOWN | 0 | LOW (thin active market; no sold data) |
-| Mazda MX-5 Miata 2006-2015 | Master power window switch (driver) | 25 | 11 | $94.89 | $36.70 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Toyota Tacoma 2005-2015 | Headrest | 44 | 24 | $152 | $75.95 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Lexus ES350 2007-2012 | Center console lid / armrest | 5 | 5 | $99.99 | $45.56 | LOW/UNKNOWN | 0 | LOW (thin active market; no sold data) |
+| Chevrolet/GMC Trailblazer/Envoy 2002-2009 | Third brake light (CHMSL) | 34 | 19 | $129 | $63.00 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Chevrolet/GMC C/K 1500-3500, Suburban, Tahoe, Yukon (OBS) 1988-1999 | Sun visor | 36 | 19 | $83.24 | $36.36 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
+| Acura TL 2009-2014 | Master power window switch (driver) | 37 | 27 | $89.99 | $33.34 | LOW/UNKNOWN | 0 | MEDIUM-LOW (active-market only; no sold data) |
 
 ## Narratives for the strongest gaps
 

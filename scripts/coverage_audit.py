@@ -3,6 +3,7 @@ Writes:
   data/coverage_matrix.csv         one row per generation (or long-tail bucket) present in the yard
   data/coverage_by_vehicle.csv     one row per yard vehicle with its generation and research status
   data/coverage_segment_bias.csv   like-for-like component comparison across segments (legacy data)
+  data/segment_comparison.csv      per-component truck/SUV vs car comparison on every tested candidate
   data/coverage_summary.json       headline numbers for reports
 """
 import sys, os, csv, json, math, collections, statistics, re
@@ -35,6 +36,9 @@ def main():
     gens = T.GENS
     tested_now = collections.defaultdict(set)
     for o in obs: tested_now[o["gen_id"]].add(o["component"])
+    # pairs dropped because the discovery sample already showed a loss count as answered (not re-queried)
+    if os.path.exists("data/screened_out_by_discovery.csv"):
+        for o in csv.DictReader(open("data/screened_out_by_discovery.csv")): tested_now[o["gen_id"]].add(o["component"])
     legacy_tested = collections.defaultdict(list)
     for o in obs:
         if o["gen_id"] in C.LEGACY_GENERATIONS and o["component"] in C.LEGACY_GENERATIONS[o["gen_id"]][5]: legacy_tested[o["gen_id"]].append(o["component"])
@@ -71,8 +75,8 @@ def main():
         now = sorted(tested_now.get(gid, set()))
         if not g: status_now = "LONG TAIL: no generation defined (model with <3 yard units or outside defined years)"
         elif not now: status_now = f"QUEUED: 0/{len(planned)} components tested (needs API run)"
-        elif len(now) < len(planned): status_now = f"PARTIAL: {len(now)}/{len(planned)} components tested, {len(planned) - len(now)} queued"
-        else: status_now = f"RESEARCHED: {len(now)}/{len(planned)} components tested"
+        elif len(now) < len(planned): status_now = f"PARTIAL: {len(now)}/{len(planned)} components answered (tested or screened out), {len(planned) - len(now)} queued"
+        else: status_now = f"RESEARCHED: {len(now)}/{len(planned)} components answered (tested or screened out)"
         # ---- priority (the 5 criteria the audit asked for; no profitability prior) ----
         n = len(vs)
         p_avail = min(1, math.log1p(n) / math.log1p(60))
@@ -133,6 +137,37 @@ def main():
                          cands_common=len(rr), buy_rate_common=round(sum(r["classification"] == "CONDITIONAL BUY" for r in rr) / max(1, len(rr)), 3),
                          median_net_common=round(statistics.median(float(r["net_real"]) for r in rr), 2) if rr else None)
 
+    # ---------------- segment verdict on ALL tested candidates (expanded research) ----------------
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    scored = [r for r in srows if r["net_real"] not in ("", "None")]
+    for r in scored: by[r["component"]][segclass(seg_of[r["gen_id"]])].append(r)
+    buy = lambda rr: sum(r["classification"] == "CONDITIONAL BUY" for r in rr) / len(rr)
+    comp_cmp = []
+    for c, d in sorted(by.items()):
+        if len(d) < 2 or min(len(v) for v in d.values()) < 3: continue
+        t, k = d["truck/SUV"], d["car/CUV/van"]
+        comp_cmp.append(dict(component=c, truck_n=len(t), truck_buy_rate=round(buy(t), 2), truck_median_net=round(statistics.median(float(r["net_real"]) for r in t), 2),
+                             car_n=len(k), car_buy_rate=round(buy(k), 2), car_median_net=round(statistics.median(float(r["net_real"]) for r in k), 2),
+                             leader="truck/SUV" if buy(t) > buy(k) else "car/CUV/van" if buy(t) < buy(k) else "tie"))
+    ok = {c["component"] for c in comp_cmp}
+    tmix = collections.Counter(r["component"] for r in scored if segclass(seg_of[r["gen_id"]]) == "truck/SUV" and r["component"] in ok)
+    car_at_truck_mix = sum(n * buy(by[c]["car/CUV/van"]) for c, n in tmix.items()) / max(1, sum(tmix.values()))
+    trk = [r for r in scored if segclass(seg_of[r["gen_id"]]) == "truck/SUV" and r["component"] in ok]
+    yard_of = {r["gen_id"]: r["yard_total"] for r in matrix}
+    per_vehicle = {}
+    for cls in ("truck/SUV", "car/CUV/van"):
+        gs = {r["gen_id"] for r in scored if segclass(seg_of[r["gen_id"]]) == cls}
+        bs = [r for r in scored if segclass(seg_of[r["gen_id"]]) == cls and r["classification"] == "CONDITIONAL BUY"]
+        yv = sum(yard_of.get(g, 0) for g in gs)
+        pool = sum(float(r["net_real"]) * yard_of.get(r["gen_id"], 0) for r in bs)
+        per_vehicle[cls] = dict(generations=len(gs), yard_vehicles=yv, buy_candidates=len(bs), buys_per_generation=round(len(bs) / max(1, len(gs)), 2),
+                                buy_net_per_yard_vehicle=round(pool / max(1, yv), 1), buy_net_pool=round(pool))
+    verdict = dict(components_compared=len(comp_cmp), leader_counts=dict(collections.Counter(c["leader"] for c in comp_cmp)),
+                   truck_buy_rate_like_for_like=round(sum(r["classification"] == "CONDITIONAL BUY" for r in trk) / max(1, len(trk)), 3),
+                   car_buy_rate_at_truck_mix=round(car_at_truck_mix, 3), per_vehicle=per_vehicle)
+    with open("data/segment_comparison.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(comp_cmp[0].keys())); w.writeheader(); w.writerows(comp_cmp)
+
     # ---------------- summary ----------------
     nv = len(inv)
     mm = {(v["make"], v["model"]) for v in inv}
@@ -157,11 +192,11 @@ def main():
                    long_tail_vehicles=sum(r["yard_total"] for r in lt),
                    legacy_generations_defined=len(C.LEGACY_GENERATIONS), legacy_generations_with_yard_vehicles=len(legacy_in_yard),
                    legacy_generations_without_yard_vehicles=len(C.LEGACY_GENERATIONS) - len(legacy_in_yard),
-                   legacy_component_types=28, legacy_candidates=len(obs), legacy_cross_make=len(C.CROSS),
+                   legacy_component_types=28, legacy_candidates=sum(1 for o in obs if o.get("origin") in ("legacy", "")), legacy_cross_make=len(C.CROSS),
                    vehicles_in_researched_generations=leg_v, pct_vehicles_researched=round(100 * leg_v / nv, 1),
                    first_pass_generations_by_status=dict(status_ct), first_pass_vehicles_by_status=dict(status_v), vehicles_by_status_now=dict(now_v),
                    candidates_planned=sum(len(g[5]) for g in C.GENERATIONS.values()), candidates_tested=len([o for o in obs if o['gen_id'] in C.GENERATIONS]), by_make=make_rows,
-                   segment_like_for_like=like, truck_only_components=sorted(truck_only), common_components=sorted(common),
+                   segment_like_for_like=like, segment_verdict=verdict, truck_only_components=sorted(truck_only), common_components=sorted(common),
                    expanded_component_types=len(C.COMPONENTS))
     json.dump(summary, open("data/coverage_summary.json", "w"), indent=1)
     print(json.dumps({k: v for k, v in summary.items() if k != "by_make"}, indent=1))

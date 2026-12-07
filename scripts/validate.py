@@ -3,6 +3,7 @@ All responses cached, so re-running costs 0 calls. Writes:
  data/active_market_observations.csv  (one row per candidate; ACTIVE/asking data only)
  data/active_listings_items.csv       (item-level evidence, deduped by itemId)
  data/oem_part_numbers_from_listings.csv (part-number tokens mined from listing titles, with frequency)"""
+import relevance as REL
 import sys, os, csv, re, json, datetime, statistics, collections
 sys.path.insert(0, os.path.dirname(__file__))
 import api, candidates as C
@@ -27,11 +28,12 @@ def age_days(s):
     try: return (TODAY - datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))).days
     except Exception: return None
 
-def analyse(resp, comp, exact_only=True):
+def analyse(resp, comp, exact_only=True, gid=None):
     spec = C.COMPONENTS[comp]
     items = []
     for it in resp.get("itemSummaries", []) or []:
         if exact_only and it.get("compatibilityMatch") not in (None, "EXACT"): continue
+        if gid and not REL.relevant(gid, it.get("title", "")): continue
         t = it.get("title", "").lower()
         if any(m.lower() not in t for m in spec["must"]): continue
         if any(x.lower() in t for x in spec["excl"]): continue
@@ -71,11 +73,24 @@ def run():
     budget = int(sys.argv[sys.argv.index("--max-calls") + 1]) if "--max-calls" in sys.argv else 10**9
     jobs = sorted([(gid, g, comp) for gid, g in C.GENERATIONS.items() for comp in g[5]], key=lambda j: pri.get(j[0], 9999))
     queued = 0
+    # Pairs whose discovery sample (>=5 used listings) already shows a loss at 85% of median ask are not re-queried.
+    dm = {(r["gen_id"], r["component"]): r for r in csv.DictReader(open("data/discovered_market.csv"))} if os.path.exists("data/discovered_market.csv") else {}
+    screened = []
     for k, (gid, g, comp) in enumerate(jobs):
         make, model, years, compat, why, _ = g
         spec = C.COMPONENTS[comp]
         try:
             qs = spec["q"] if isinstance(spec["q"], list) else [spec["q"]]
+            origin = C.ORIGIN.get((gid, comp), "hypothesis")
+            if origin != "legacy":
+                qs = qs[:1]  # expansion candidates: one query string (USED + NEW) to conserve calls
+                d = dm.get((gid, comp))
+                if d and int(d["listings_in_sample"]) >= 5 and d["screen_net_real"] not in ("", "None") and float(d["screen_net_real"]) < 0 \
+                        and any(api.ebay_search(qq, condition="USED", compat=compat, cache_only=True) is None for qq in qs):
+                    screened.append(dict(cid=f"{gid}|{comp}", gen_id=gid, component=comp, origin=origin, discovery_listings=d["listings_in_sample"],
+                                         discovery_median_ask=d["median_ask"], screen_net_real=d["screen_net_real"],
+                                         reason="discovery sample shows a loss at 85% of median ask; not re-queried"))
+                    continue
             used, new = {"total": 0, "itemSummaries": []}, {"total": 0, "itemSummaries": []}
             need = sum(api.ebay_search(qq, condition=c, compat=compat, cache_only=True) is None for qq in qs for c in ("USED", "NEW"))
             if online and need and api.LIVE["browse_search"] + need > budget:
@@ -90,7 +105,7 @@ def run():
                 new["itemSummaries"] += [i for i in n.get("itemSummaries", []) or [] if i["itemId"] not in seen]; new["total"] += n.get("total", 0)
         except Exception as e:
             print("ERR", gid, comp, e); continue
-        ui, ni = analyse(used, comp), analyse(new, comp)
+        ui, ni = analyse(used, comp, gid=gid), analyse(new, comp, gid=gid)
         su, sn = stats(ui), stats(ni)
         new_oem = [i for i in ni if any(w in i["title"].lower() for w in OEM_WORDS)]
         new_am = [i for i in ni if i not in new_oem]
@@ -110,7 +125,8 @@ def run():
                          new_am_median=round(statistics.median([i["price"] for i in new_am]), 2) if new_am else None,
                          new_am_min=min([i["price"] for i in new_am]) if new_am else None,
                          new_oem_median=round(statistics.median([i["price"] for i in new_oem]), 2) if new_oem else None,
-                         retrieved=datetime.date.today().isoformat(), evidence="eBay Browse API active listings (asking prices); not sold data"))
+                         retrieved=datetime.date.today().isoformat(), evidence="eBay Browse API active listings (asking prices); not sold data",
+                         origin=C.ORIGIN.get((gid, comp), "")))
         if k % 25 == 0: print(k, len(jobs), gid, comp, su.get("n"), su.get("median"), flush=True)
     # cross-make
     for xid, (brand, comp, q) in C.CROSS.items():
@@ -133,7 +149,10 @@ def run():
         w = csv.writer(f); w.writerow(["gen_id", "component", "part_number_token", "listing_title_mentions", "provenance"])
         for (gid, comp, pn), n in sorted(pns.items(), key=lambda x: (x[0][0], x[0][1], -x[1])):
             w.writerow([gid, comp, pn, n, "regex-mined from active eBay titles 2026-12-07; seller-supplied, verify against OEM catalog"])
-    print("rows", len(rows), "items", len(allitems), "pn tokens", len(pns), "queued (not cached, offline)", queued)
+    with open("data/screened_out_by_discovery.csv", "w", newline="") as f:
+        fl = ["cid", "gen_id", "component", "origin", "discovery_listings", "discovery_median_ask", "screen_net_real", "reason"]
+        w = csv.DictWriter(f, fieldnames=fl); w.writeheader(); w.writerows(screened)
+    print("rows", len(rows), "items", len(allitems), "pn tokens", len(pns), "queued (not cached / over budget)", queued, "screened", len(screened), "live calls", api.LIVE["browse_search"])
 
 if __name__ == "__main__":
     run()

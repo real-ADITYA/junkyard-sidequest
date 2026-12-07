@@ -3,7 +3,7 @@
 > **Evidence status (read first):** every eBay price here is from **active listings (asking prices)** via the eBay Browse API on 2026-12-07. **Sold history (30/60/90-day units, sold prices) was not retrievable**: your eBay keyset has no Marketplace Insights access, and CompsAPI (sold data) is blocked by a Fortinet firewall on the network this research ran on. Transaction evidence is limited to lifetime `estimatedSoldQuantity` on multi-quantity listings. No item is rated BUY until sold data confirms it — see Report I for the exact searches that will.
 
 ## Unit economics (median CONDITIONAL BUY part)
-Median realistic net per sold unit across the 50 conditional buys is **$33.61**. Yard cost per part is usually $7–$15 (+6% tax), so **capital is not the constraint. Time and sell-through are.**
+Median realistic net per sold unit across the 328 conditional buys is **$32.35**. Yard cost per part is usually $7–$15 (+6% tax), so **capital is not the constraint. Time and sell-through are.**
 
 ## Startup costs (one-time, estimates)
 | Item | Est. cost |
@@ -23,14 +23,14 @@ Median realistic net per sold unit across the 50 conditional buys is **$33.61**.
 | Scenario | Parts pulled / mo | Sell-through within 60 days | Avg net per sale | Monthly net (realized) | Hours / mo |
 |---|---|---|---|---|---|
 | Conservative | 20 | 40% | $25 | **$200** | ~16 |
-| Realistic | 32 (4 visits × 8) | 60% | $34 | **$645** | ~29 |
+| Realistic | 32 (4 visits × 8) | 60% | $32 | **$621** | ~29 |
 | Optimistic | 40 | 75% | $45 | **$1,350** | ~35 |
 
 Hours = (removal ~8 min + processing 20 min + walking 5 min) per part, plus ~2.5 h per visit for travel and check-in. Unsold parts aren't profit: they're inventory at cost.
 
 ## Break-even and targets
 - Tool and supply payback at the realistic net: **~14 sales**.
-- To net $500 / $1,000 / $2,000 a month you need ~**15 / 30 / 60** sales a month at $33.61 net each. At 60% sell-through that means pulling ~25 / 50 / 100 parts a month.
+- To net $500 / $1,000 / $2,000 a month you need ~**16 / 31 / 62** sales a month at $32.35 net each. At 60% sell-through that means pulling ~26 / 52 / 104 parts a month.
 - Estimated weekly time: **5–9 hours** at the realistic scenario.
 
 ## First 15–20 components to target (start here)
@@ -38,24 +38,24 @@ Hours = (removal ~8 min + processing 20 min + walking 5 min) per part, plus ~2.5
 |---|---|---|---|---|---|
 | Honda Pilot 2009-2015 | Center console lid / armrest | $93.50 | $52.59 | 5 | HIGH |
 | Mazda MX-5 Miata 2006-2015 | Sun visor | $93.42 | $55.08 | 4 | MODERATE |
-| Toyota 4Runner 2003-2009 | Center console lid / armrest | $69.99 | $33.17 | 5 | HIGH |
-| Ford F-150 2015-2020 | Center console lid / armrest | $128 | $80.66 | 5 | LOW/UNKNOWN |
-| Toyota Camry 2012-2014 | Center console lid / armrest | $84.99 | $45.56 | 5 | LOW/UNKNOWN |
-| Honda Element 2003-2011 | Sun visor | $73.18 | $38.37 | 4 | LOW/UNKNOWN |
+| Toyota 4Runner 2003-2009 | Center console lid / armrest | $73.99 | $36.47 | 5 | HIGH |
+| Ford Explorer 2011-2019 | Center console lid / armrest | $80.75 | $42.06 | 5 | LOW/UNKNOWN |
+| Chevrolet/GMC Silverado/Sierra 1500 2014-2018 | Center console lid / armrest | $127 | $80.66 | 5 | LOW/UNKNOWN |
+| Toyota Camry 2012-2014 | Center console lid / armrest | $87.64 | $47.75 | 5 | LOW/UNKNOWN |
+| Honda Element 2003-2011 | Sun visor | $74.84 | $39.74 | 4 | LOW/UNKNOWN |
+| Dodge Challenger 2008-2014 | Sun visor | $76.64 | $41.23 | 4 | LOW/UNKNOWN |
+| Lexus GX470 2003-2009 | Master power window switch (driver) | $90.09 | $44.30 | 6 | LOW/UNKNOWN |
 | Toyota Sienna 2011-2020 | Sliding door handle (minivan) | $85.00 | $49.69 | 12 | LOW/UNKNOWN |
-| Ford Explorer 2011-2019 | Center console lid / armrest | $80.31 | $41.69 | 5 | LOW/UNKNOWN |
-| Ford F-250/F-350 Super Duty 2008-2016 | Center console lid / armrest | $127 | $80.66 | 5 | MODERATE |
 | Honda CR-V 2012-2016 | Sun visor | $72.24 | $37.59 | 4 | LOW/UNKNOWN |
+| Toyota Tundra 2007-2013 | Center console lid / armrest | $85.00 | $45.57 | 5 | LOW/UNKNOWN |
+| Toyota Tacoma 2005-2015 | Overhead console | $98.92 | $54.47 | 6 | LOW/UNKNOWN |
+| Ford F-150 2015-2020 | Center console lid / armrest | $152 | $101 | 5 | LOW/UNKNOWN |
+| Honda Accord 2013-2017 | Center console lid / armrest | $83.72 | $44.51 | 5 | LOW/UNKNOWN |
+| Chrysler/Dodge 300/Charger 2011-2023 | Center console lid / armrest | $96.19 | $54.81 | 5 | LOW/UNKNOWN |
+| Chevrolet/GMC Tahoe/Suburban/Yukon 2007-2014 | Center console lid / armrest | $69.99 | $33.17 | 5 | HIGH |
 | Jeep Grand Cherokee 2011-2021 | Center console lid / armrest | $76.49 | $38.54 | 5 | LOW/UNKNOWN |
-| Toyota Tacoma 2005-2015 | Overhead console | $84.12 | $42.54 | 6 | LOW/UNKNOWN |
-| Ram 1500 2009-2018 | Center console lid / armrest | $115 | $70.14 | 5 | LOW/UNKNOWN |
-| Dodge Challenger 2008-2014 | Sun visor | $76.63 | $41.21 | 4 | LOW/UNKNOWN |
-| Toyota Tundra 2007-2013 | Center console lid / armrest | $72.85 | $35.54 | 5 | LOW/UNKNOWN |
-| Dodge Ram 1500 2002-2008 | Center console lid / armrest | $72.22 | $35.02 | 5 | LOW/UNKNOWN |
-| Jeep Wrangler 1997-2006 | Center console lid / armrest | $144 | $94.70 | 5 | LOW/UNKNOWN |
-| Lexus GX470 2003-2009 | Sun visor | $67.75 | $33.88 | 4 | LOW/UNKNOWN |
-| Lexus GX470 2003-2009 | Master power window switch (driver) | $76.49 | $33.34 | 6 | LOW/UNKNOWN |
-| Toyota Tacoma 2005-2015 | Glove box assembly/door | $124 | $46.84 | 8 | LOW/UNKNOWN |
+| Ford Explorer 2011-2019 | Cup holder | $73.95 | $47.24 | 6 | LOW/UNKNOWN |
+| Hyundai Sonata 2015-2019 | Center console lid / armrest | $72.09 | $34.90 | 5 | LOW/UNKNOWN |
 
 ## Inventory & capital rules
 - **Test-then-scale:** first unit is a market test. If it sells within 30 days at ≥ realistic price, pull the next 2. If unsold at 45 days, cut the price 10%. At 60 days cut another 10% and turn on 2–4% Promoted Listings. At 90 days, price to the 25th-percentile active price or bundle/lot it. At 120 days, liquidate (lot sale or local).

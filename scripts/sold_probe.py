@@ -23,22 +23,29 @@ def prefetch(ids):
         for it in d.get("items",[]) or []: BULK[it.get("itemId")]=it
 def get_item_any(iid):
     return _single_cached(iid) or BULK.get(iid) or {}
-top=int(sys.argv[1]) if len(sys.argv)>1 else 40
+# Usage: sold_probe.py TOP PER   -> probe the best-match listings of the top candidates (uses API for uncached ids)
+#        sold_probe.py cached    -> rebuild from every listing whose getItem response is already cached (no API calls)
+CACHED=len(sys.argv)>1 and sys.argv[1]=="cached"
+top=int(sys.argv[1]) if len(sys.argv)>1 and not CACHED else 40
 per=int(sys.argv[2]) if len(sys.argv)>2 else 3
-scores=[r for r in csv.DictReader(open("data/opportunity_scores.csv")) if r["classification"] in ("CONDITIONAL BUY","RESEARCH REQUIRED")][:top]
+scores=[r for r in csv.DictReader(open("data/opportunity_scores.csv")) if CACHED or r["classification"] in ("CONDITIONAL BUY","RESEARCH REQUIRED")]
+if not CACHED: scores=scores[:top]
 items=collections.defaultdict(list)
 for r in csv.DictReader(open("data/active_listings_items.csv")): items[(r["cid"],r["cond_class"])].append(r)
+pick=lambda cid,cls: [it for it in items[(cid,cls)] if _single_cached(it["itemId"])] if CACHED else items[(cid,cls)][:(per if cls=="NEW" else max(2,per-1))]
 out=[]
-plan=[(s,cls,it) for s in scores for cls in ("USED","NEW") for it in items[(s["cid"],cls)][:(per if cls=="NEW" else max(2,per-1))]]
-prefetch([it["itemId"] for _,_,it in plan])
+if not CACHED: prefetch([it["itemId"] for s in scores for cls in ("USED","NEW") for it in pick(s["cid"],cls)])
 for s in scores:
     for cls in ("USED","NEW"):
-        for it in items[(s["cid"],cls)][:(per if cls=="NEW" else max(2,per-1))]:   # file order == eBay best-match order
-            d=get_item_any(it["itemId"]); ea=(d.get("estimatedAvailabilities") or [{}])[0]
+        for it in pick(s["cid"],cls):   # file order == eBay best-match order
+            d=get_item_any(it["itemId"])
+            if not d or "error" in d: continue
+            ea=(d.get("estimatedAvailabilities") or [{}])[0]
             out.append(dict(cid=s["cid"],cond_class=cls,itemId=it["itemId"],title=it["title"],price=it["price"],seller=it["seller"],
               est_available=ea.get("estimatedAvailableQuantity"),est_sold=ea.get("estimatedSoldQuantity"),created=d.get("itemCreationDate","")[:10],
               returns=json.dumps(d.get("returnTerms",{}).get("returnsAccepted")),return_period=(d.get("returnTerms",{}).get("returnPeriod") or {}).get("value"),
               brand=d.get("brand"),mpn=next((a.get("value") for a in d.get("localizedAspects",[]) or [] if a.get("name") in ("Manufacturer Part Number","OE/OEM Part Number")),None)))
+if not out: sys.exit("nothing probed; data/sold_quantity_probe.csv left unchanged")
 with open("data/sold_quantity_probe.csv","w",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
 n=len(out); pos=[o for o in out if (o["est_sold"] or 0)>0]

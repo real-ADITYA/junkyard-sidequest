@@ -2,27 +2,27 @@
  "stages": {
   "A1 discovery": {
    "requests": 255,
-   "cached": 0,
-   "new_calls": 255
+   "cached": 255,
+   "new_calls": 0
   },
   "A2 sub-category discovery": {
-   "requests": 765,
-   "cached": 0,
-   "new_calls": 765
+   "requests": 1019,
+   "cached": 1019,
+   "new_calls": 0
   },
   "B shared-platform": {
    "requests": 24,
-   "cached": 0,
-   "new_calls": 24
+   "cached": 24,
+   "new_calls": 0
   },
   "C validation": {
-   "requests": 3322,
-   "cached": 918,
-   "new_calls": 2404
+   "requests": 2996,
+   "cached": 2996,
+   "new_calls": 0
   }
  },
- "new_calls_total": 3448,
- "validation_new_calls_yard_gens": 2362,
+ "new_calls_total": 0,
+ "validation_new_calls_yard_gens": 0,
  "sold_probe_estimate_calls": "~1 getItems call per 20 listings; ~150-300 calls for the top 300-600 candidates",
  "ebay_browse_default_daily_quota": 5000
 }

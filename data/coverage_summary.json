@@ -26,13 +26,11 @@
   "PARTIAL (some years outside researched range)": 208
  },
  "vehicles_by_status_now": {
-  "QUEUED": 1287,
-  "PARTIAL": 725,
-  "RESEARCHED": 124,
+  "RESEARCHED": 2136,
   "LONG TAIL": 138
  },
- "candidates_planned": 1079,
- "candidates_tested": 357,
+ "candidates_planned": 1643,
+ "candidates_tested": 1396,
  "by_make": [
   {
    "make": "FORD",
@@ -223,39 +221,93 @@
  ],
  "segment_like_for_like": {
   "truck/SUV": {
-   "cands_all": 161,
-   "buy_rate_all": 0.199,
-   "median_net_all": 7.97,
-   "cands_common": 148,
-   "buy_rate_common": 0.203,
-   "median_net_common": 7.83
+   "cands_all": 465,
+   "buy_rate_all": 0.275,
+   "median_net_all": 15.84,
+   "cands_common": 443,
+   "buy_rate_common": 0.289,
+   "median_net_common": 16.93
   },
   "car/CUV/van": {
-   "cands_all": 184,
-   "buy_rate_all": 0.087,
-   "median_net_all": 3.6,
-   "cands_common": 172,
-   "buy_rate_common": 0.076,
-   "median_net_common": 2.29
+   "cands_all": 843,
+   "buy_rate_all": 0.235,
+   "median_net_all": 13.24,
+   "cands_common": 795,
+   "buy_rate_common": 0.233,
+   "median_net_common": 13.24
+  }
+ },
+ "segment_verdict": {
+  "components_compared": 27,
+  "leader_counts": {
+   "tie": 8,
+   "car/CUV/van": 7,
+   "truck/SUV": 12
+  },
+  "truck_buy_rate_like_for_like": 0.28,
+  "car_buy_rate_at_truck_mix": 0.241,
+  "per_vehicle": {
+   "truck/SUV": {
+    "generations": 66,
+    "yard_vehicles": 425,
+    "buy_candidates": 128,
+    "buys_per_generation": 1.94,
+    "buy_net_per_yard_vehicle": 68.0,
+    "buy_net_pool": 28882
+   },
+   "car/CUV/van": {
+    "generations": 189,
+    "yard_vehicles": 1603,
+    "buy_candidates": 198,
+    "buys_per_generation": 1.05,
+    "buy_net_per_yard_vehicle": 31.1,
+    "buy_net_pool": 49927
+   }
   }
  },
  "truck_only_components": [
   "fourwd_switch",
-  "headlight_switch",
-  "jack_kit",
-  "third_brake"
+  "tccm"
  ],
  "common_components": [
+  "abs_mod",
+  "amp",
+  "apim",
+  "auto_dim_mirror",
+  "backup_cam",
+  "bcm",
   "cargo_cover",
   "center_cap",
+  "clockspring",
+  "cluster",
+  "combo_switch",
   "console_lid",
   "cupholder",
+  "door_lock_act",
+  "ecm",
+  "fog_light",
   "glove_box",
+  "headlight",
+  "headlight_switch",
+  "headrest",
   "hvac_control",
   "int_door_handle",
+  "jack_kit",
+  "keypad",
+  "liftgate_mod",
   "master_switch",
+  "mfd",
+  "nav_radio",
   "overhead_console",
-  "sun_visor"
+  "seat_switch",
+  "shift_knob",
+  "side_mirror",
+  "sun_visor",
+  "tail_light",
+  "tcm",
+  "third_brake",
+  "throttle_body",
+  "tipm"
  ],
- "expanded_component_types": 52
+ "expanded_component_types": 55
 }

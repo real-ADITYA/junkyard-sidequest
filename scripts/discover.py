@@ -22,6 +22,7 @@ Titles are mapped to component types by TAXO below (first match wins). Types wit
 import sys, os, csv, json, re, statistics, collections, argparse, urllib.parse, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
 import api, candidates as C, generations_all as GA
+import analyze as AN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SMALL_CAT_WORDS = ("interior", "switch", "gauge", "computer", "module", "lighting", "lamp", "air conditioning", "heating", "climate",
@@ -46,7 +47,8 @@ TAXO = [
  ("mfd", r"multi.?function display|\bmfd\b|info display"),
  ("nav_radio", r"\bradio\b|receiver|head unit|navigation|\bnav\b|cd player|stereo|touch ?screen|uconnect|mylink|entune|display screen|\bscreen\b"),
  ("cluster", r"instrument cluster|gauge cluster|speedometer|\bcluster\b"),
- ("hvac_control", r"climate control|heater control|a/?c control|hvac control|temperature control|ac heater control"),
+ ("hvac_control", r"climate control|heater control|a/?c control|hvac control|temp(erature)? control|ac heater control"),
+ ("mechanical", r"compressor|alternator|starter|wiper motor|\bhose\b|a/?c line|\bpedal\b|condenser|\bpump\b|solenoid|brochure|manual|weather ?strip|run channel"),
  ("master_switch", r"master (power )?window switch|window master|driver (side )?(power )?window switch|power window master"),
  ("mirror_switch", r"mirror switch|mirror control switch"),
  ("headlight_switch", r"headlight switch|head light switch|headlamp switch|headlights? switch"),
@@ -68,6 +70,10 @@ TAXO = [
  ("tail_light", r"tail ?light|tail ?lamp"),
  ("third_brake", r"third brake|3rd brake|high mount|\bchmsl\b"),
  ("fog_light", r"fog (light|lamp)"),
+ ("corner_light", r"corner|park(ing)? (light|lamp)|turn signal|side marker|marker (light|lamp)|back ?up (light|lamp)|daytime running|\bdrl\b"),
+ ("jack_kit", r"\bjack\b"),
+ ("storage_tray", r"cubby|storage|ash ?tray|\btray\b|coin holder|pocket"),
+ ("relay", r"\brelay\b"),
  ("slide_motor", r"sliding door motor|slide door motor|power slide.*motor"),
  ("slide_door_handle", r"sliding door handle|slide door handle"),
  ("int_door_handle", r"(interior|inside|inner) door handle"),
@@ -135,10 +141,15 @@ def a2(gid, cat_id, cache_only):
 def validation_jobs():
     """Every (gen, comp, condition, query) validate.py would request, with cache status."""
     jobs = []
+    so_path = os.path.join(ROOT, "data", "screened_out_by_discovery.csv")
+    screened = {(r["gen_id"], r["component"]) for r in csv.DictReader(open(so_path))} if os.path.exists(so_path) else set()
     for gid, g in C.GENERATIONS.items():
         for comp in g[5]:
+            if (gid, comp) in screened: continue  # validate.py skips these (discovery sample already shows a loss)
             spec = C.COMPONENTS[comp]
-            for q in (spec["q"] if isinstance(spec["q"], list) else [spec["q"]]):
+            qs = spec["q"] if isinstance(spec["q"], list) else [spec["q"]]
+            if C.ORIGIN.get((gid, comp), "hypothesis") != "legacy": qs = qs[:1]  # same rule as validate.py
+            for q in qs:
                 for cond in ("USED", "NEW"):
                     hit = api.ebay_search(q, condition=cond, compat=g[3], cache_only=True) is not None
                     jobs.append((gid, comp, cond, q, hit))
@@ -225,12 +236,17 @@ def mine():
             pr = sorted(p for p, _ in L)
             med = statistics.median(pr)
             spec = comp in C.COMPONENTS
-            status = ("already tested" if comp in tested else "hypothesis" if comp in C.GENERATIONS[gid][5] else
-                      "NEW - auto-queued" if spec and len(L) >= 3 and med >= 40 else
-                      "discovered, needs spec" if not spec and comp not in ("heavy", "unclassified", "trim_panel", "sensor", "other_switch", "harness", "steering_wheel", "air_vent") and len(L) >= 5 and med >= 40 else "below threshold")
+            sellers = len({s for _, s in L})
+            net = None
+            if spec:
+                e = AN.econ(AN.ASSUME["sold_discount"] * med, C.COMPONENTS[comp], AN.yard_price(C.COMPONENTS[comp]["yard_item"]))
+                net = e and e["net"]
+            status = ("already tested" if comp in tested else "hypothesis" if comp in GA_by.get(gid, {}).get("hyp", []) else
+                      "NEW - auto-queued" if spec and len(L) >= 5 and sellers >= 3 and net is not None and net >= 15 else
+                      "discovered, needs spec" if not spec and comp not in ("heavy", "mechanical", "unclassified", "trim_panel", "sensor", "other_switch", "harness", "steering_wheel", "air_vent", "relay") and len(L) >= 5 and med >= 40 else "below threshold")
             if status == "NEW - auto-queued": new.append(comp)
             out.append(dict(gen_id=gid, component=comp, listings_in_sample=len(L), median_ask=round(med, 2), p75_ask=pr[int(.75 * (len(pr) - 1))],
-                            sellers=len({s for _, s in L}), has_spec=spec, status=status))
+                            sellers=sellers, has_spec=spec, screen_net_real=net, status=status))
         if new: disc[gid] = new
     if out:
         with open(os.path.join(ROOT, "data", "discovered_market.csv"), "w", newline="") as f:
