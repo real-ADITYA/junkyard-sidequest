@@ -1,0 +1,100 @@
+gen_id,make,model,years,ebay_compat,why,components_tested,conditional_buys,research_required,best_components,net_per_donor_real,max_component_score,total_used_listings,chesterfield_count_2026_12_07,opportunity_rating
+TOY-TACOMA-N200,Toyota,Tacoma,2005-2015,Year:2010;Make:Toyota;Model:Tacoma,"Cult truck, high used values, owners repair",8,4,1,OEM jack / tool kit ($86.41); Climate/heater control panel ($61.09); Glove box assembly/door ($46.84); Overhead console ($42.54),236.88,82.0,692,1,66.1
+JEEP-TJ,Jeep,Wrangler,1997-2006,Year:2002;Make:Jeep;Model:Wrangler,Huge enthusiast market,4,2,0,Center console lid / armrest ($94.7); Sun visor ($23.69),118.39,80.5,305,0,63.6
+HON-ACCORD-7,Honda,Accord,2003-2007,Year:2005;Make:Honda;Model:Accord,Huge volume; climate display failures,5,1,3,Climate/heater control panel ($35.29),35.29,69.6,666,32,62.6
+FOR-F150-13,Ford,F-150,2015-2020,Year:2017;Make:Ford;Model:F-150,Best-selling vehicle in US,3,2,0,Center console lid / armrest ($80.66); Third brake light (CHMSL) ($29.54),110.2,86.1,358,0,62.6
+FOR-SD-2,Ford,F-250/F-350 Super Duty,2008-2016,Year:2012;Make:Ford;Model:F-250 Super Duty,Work trucks kept forever,4,2,0,Center console lid / armrest ($80.66); Overhead console ($24.06),104.72,83.9,358,1,61.6
+GM-GMT800-SUV,Chevrolet/GMC,Tahoe/Suburban/Yukon,2000-2006,Year:2004;Make:Chevrolet;Model:Tahoe,Full-size SUVs,4,1,1,Sun visor ($26.37),26.37,74.8,433,21,61.2
+RAM-DR,Dodge,Ram 1500,2002-2008,Year:2005;Make:Dodge;Model:Ram 1500,Very common truck,6,2,0,Center console lid / armrest ($35.02); Overhead console ($22.01),57.03,80.7,556,12,61.2
+HON-ACCORD-8,Honda,Accord,2008-2012,Year:2010;Make:Honda;Model:Accord,Huge volume; master switch failures,5,1,1,Center console lid / armrest ($24.51),24.51,75.1,558,21,60.7
+HON-PILOT-2,Honda,Pilot,2009-2015,Year:2012;Make:Honda;Model:Pilot,3-row SUV,4,2,1,Center console lid / armrest ($52.59); Master power window switch (driver) ($29.61),82.2,95.3,349,3,60.5
+RAM-DS,Ram,1500,2009-2018,Year:2013;Make:Ram;Model:1500,Very common truck,4,2,1,Center console lid / armrest ($70.14); Overhead console ($29.54),99.68,82.0,318,0,57.8
+MAZ-MX5-NC,Mazda,MX-5 Miata,2006-2015,Year:2009;Make:Mazda;Model:MX-5 Miata,Enthusiast,4,2,1,Sun visor ($55.08); Master power window switch (driver) ($36.7),91.78,89.5,156,0,57.4
+NIS-ALTIMA-4,Nissan,Altima,2007-2012,Year:2009;Make:Nissan;Model:Altima,Huge fleet/rental volume,4,0,2,,0,72.1,532,27,51.6
+HON-CIVIC-8,Honda,Civic,2006-2011,Year:2008;Make:Honda;Model:Civic,Huge volume; enthusiast + commuters,5,0,1,,0,71.1,688,21,51.3
+DOD-RT,Dodge/Chrysler,Grand Caravan/Town & Country,2008-2016,Year:2012;Make:Dodge;Model:Grand Caravan,Minivan volume,5,0,1,,0,70.3,554,23,51.1
+NIS-ALTIMA-5,Nissan,Altima,2013-2018,Year:2015;Make:Nissan;Model:Altima,Huge volume,2,0,0,,0,68.5,297,28,50.5
+CHR-LX,Chrysler/Dodge,300/Charger/Magnum,2005-2010,Year:2007;Make:Chrysler;Model:300,Common,3,0,1,,0,67.2,323,24,50.2
+TOY-RAV4-XA30,Toyota,RAV4,2006-2012,Year:2009;Make:Toyota;Model:RAV4,Popular CUV; visor hinge complaints,5,1,2,Spare tire cover ($68.12),68.12,76.1,438,3,50.0
+GM-IMPALA-9,Chevrolet,Impala,2006-2013,Year:2009;Make:Chevrolet;Model:Impala,Fleet volume,3,0,0,,0,64.9,562,21,49.5
+GM-GMT800,Chevrolet/GMC,Silverado/Sierra 1500,1999-2006,Year:2004;Make:Chevrolet;Model:Silverado 1500,Massive fleet still on road,11,1,2,Sun visor ($23.28),23.28,76.6,1608,12,48.7
+JEEP-WK2,Jeep,Grand Cherokee,2011-2021,Year:2014;Make:Jeep;Model:Grand Cherokee,Common,3,1,1,Center console lid / armrest ($38.54),38.54,82.5,310,7,48.1
+FOR-FUSION-1,Ford,Fusion,2010-2012,Year:2011;Make:Ford;Model:Fusion,Very common,3,0,1,,0,58.6,414,21,47.6
+GM-LAMBDA,Chevrolet/GMC/Buick,Traverse/Acadia/Enclave,2007-2017,Year:2012;Make:GMC;Model:Acadia,3-row CUV,4,0,1,,0,57.2,386,35,47.2
+LEX-GX470,Lexus,GX470,2003-2009,Year:2006;Make:Lexus;Model:GX470,Enthusiast overlanders,3,2,0,Sun visor ($33.88); Master power window switch (driver) ($33.34),67.22,80.3,252,0,46.5
+FOR-EXPLORER-3,Ford,Explorer,2002-2005,Year:2004;Make:Ford;Model:Explorer,Very common,4,0,1,,0,59.7,571,19,46.4
+HON-CIVIC-7,Honda,Civic,2001-2005,Year:2003;Make:Honda;Model:Civic,Old but numerous,2,0,0,,0,54.1,226,21,46.2
+GM-GMT360,Chevrolet/GMC,Trailblazer/Envoy,2002-2009,Year:2005;Make:Chevrolet;Model:Trailblazer,Known master switch & HVAC failures,4,0,0,,0,64.1,459,18,46.2
+GM-EQUINOX-2,Chevrolet/GMC,Equinox/Terrain,2010-2017,Year:2013;Make:Chevrolet;Model:Equinox,Very common CUV,3,0,2,,0,53.5,265,34,46.0
+VW-MK5,Volkswagen,Jetta/Golf/GTI Mk5-6,2005-2014,Year:2009;Make:Volkswagen;Model:Jetta,Common,3,0,0,,0,49.9,388,23,45.0
+TOY-SIENNA-XL30,Toyota,Sienna,2011-2020,Year:2014;Make:Toyota;Model:Sienna,Minivan,2,1,0,Sliding door handle (minivan) ($49.69),49.69,84.0,154,2,44.8
+HON-CRV-4,Honda,CR-V,2012-2016,Year:2014;Make:Honda;Model:CR-V,Very common,4,2,1,Sun visor ($37.59); Master power window switch (driver) ($21.1),58.69,83.7,545,0,44.7
+FOR-EXPLORER-5,Ford,Explorer,2011-2019,Year:2015;Make:Ford;Model:Explorer,Very common,3,1,1,Center console lid / armrest ($41.69),41.69,83.9,236,3,43.6
+TOY-CAMRY-XV40,Toyota,Camry,2007-2011,Year:2009;Make:Toyota;Model:Camry,#1 US car for years; huge salvage supply,5,0,1,,0,68.4,761,15,43.0
+TOY-CAMRY-XV50,Toyota,Camry,2012-2014,Year:2013;Make:Toyota;Model:Camry,Very high volume,3,1,1,Center console lid / armrest ($45.56),45.56,86.0,333,1,42.5
+BMW-E46,BMW,3 Series E46,1999-2006,Year:2003;Make:BMW;Model:325i,Enthusiast; cupholders & door pulls break,5,0,0,,0,50.8,532,18,42.2
+GM-MALIBU-7,Chevrolet,Malibu,2008-2012,Year:2010;Make:Chevrolet;Model:Malibu,Common,2,0,0,,0,50.0,344,18,42.0
+HON-ELEMENT,Honda,Element,2003-2011,Year:2007;Make:Honda;Model:Element,"Cult following, discontinued",3,1,1,Sun visor ($38.37),38.37,85.0,284,2,41.3
+HYU-SONATA-6,Hyundai,Sonata,2011-2014,Year:2012;Make:Hyundai;Model:Sonata,High volume,2,0,0,,0,56.1,371,16,40.8
+FOR-MUSTANG-S197,Ford,Mustang,2005-2009,Year:2007;Make:Ford;Model:Mustang,Enthusiast,5,1,1,Center console lid / armrest ($28.54),28.54,75.5,729,5,39.7
+FOR-SD-1,Ford,F-250/F-350 Super Duty,1999-2007,Year:2004;Make:Ford;Model:F-250 Super Duty,Work trucks kept forever,5,1,2,Sun visor ($20.05),20.05,74.3,683,7,39.5
+GM-GMT900-SUV,Chevrolet/GMC,Tahoe/Suburban/Yukon,2007-2014,Year:2010;Make:Chevrolet;Model:Tahoe,Full-size SUVs,5,1,1,Center console lid / armrest ($21.74),21.74,74.9,760,6,38.7
+TOY-4RUNNER-N210,Toyota,4Runner,2003-2009,Year:2006;Make:Toyota;Model:4Runner,"Enthusiast SUV, long-lived",4,1,2,Center console lid / armrest ($33.17),33.17,86.6,475,1,38.5
+FOR-RANGER-3,Ford,Ranger,1998-2011,Year:2005;Make:Ford;Model:Ranger,"Cult small truck, discontinued",4,0,0,,0,57.5,474,14,38.2
+DOD-CHALLENGER-3,Dodge,Challenger,2008-2014,Year:2011;Make:Dodge;Model:Challenger,Enthusiast,3,1,2,Sun visor ($41.21),41.21,81.7,384,0,38.2
+JEEP-MK,Jeep,Patriot/Compass,2007-2017,Year:2012;Make:Jeep;Model:Patriot,Common,2,0,0,,0,51.8,386,15,38.0
+FOR-ESCAPE-2,Ford,Escape,2008-2012,Year:2010;Make:Ford;Model:Escape,Very common,3,0,0,,0,56.3,405,13,36.4
+TOY-TUNDRA-XK50,Toyota,Tundra,2007-2013,Year:2010;Make:Toyota;Model:Tundra,Full-size truck,4,1,2,Center console lid / armrest ($35.54),35.54,80.8,387,0,36.1
+BMW-E90,BMW,3 Series E90,2006-2011,Year:2008;Make:BMW;Model:328i,Door pull trim breaks,3,0,0,,0,50.1,471,14,36.0
+SUB-OUTBACK-4,Subaru,Outback/Legacy,2010-2014,Year:2012;Make:Subaru;Model:Outback,"Loyal owners, high miles",4,0,2,,0,69.1,399,10,35.7
+HON-CRV-2,Honda,CR-V,2002-2006,Year:2004;Make:Honda;Model:CR-V,Very common; picnic table,4,1,1,Cargo floor / picnic table ($31.27),31.27,68.6,201,3,35.5
+TOY-HIGHLANDER-XU40,Toyota,Highlander,2008-2013,Year:2010;Make:Toyota;Model:Highlander,Popular 3-row,4,1,1,Sun visor ($23.62),23.62,76.5,472,3,35.3
+FOR-ESCAPE-3,Ford,Escape,2013-2019,Year:2015;Make:Ford;Model:Escape,Very common,2,0,1,,0,47.5,165,14,35.2
+MB-W163,Mercedes-Benz,ML W163,1998-2005,Year:2002;Make:Mercedes-Benz;Model:ML320,Cupholder/handle failures,3,1,0,Cup holder ($32.49),32.49,75.1,181,1,34.9
+HYU-SANTAFE-2,Hyundai,Santa Fe,2007-2012,Year:2009;Make:Hyundai;Model:Santa Fe,Common,2,0,1,,0,65.1,124,10,34.5
+HON-ODYSSEY-3,Honda,Odyssey,2005-2010,Year:2007;Make:Honda;Model:Odyssey,Minivan; sliding door handle failures,4,0,0,,0,58.7,439,11,34.1
+ACU-MDX-2,Acura,MDX,2007-2013,Year:2010;Make:Acura;Model:MDX,Luxury 3-row,2,1,1,Master power window switch (driver) ($25.12),25.12,70.1,166,2,32.4
+HYU-ELANTRA-5,Hyundai,Elantra,2011-2016,Year:2013;Make:Hyundai;Model:Elantra,High volume,2,0,0,,0,57.9,280,10,32.4
+TOY-SIENNA-XL20,Toyota,Sienna,2004-2010,Year:2007;Make:Toyota;Model:Sienna,Minivan; sliding door handle breakage,4,0,1,,0,62.7,445,9,32.3
+JEEP-WJ,Jeep,Grand Cherokee,1999-2004,Year:2002;Make:Jeep;Model:Grand Cherokee,Known master switch failures,4,0,1,,0,56.9,503,10,32.1
+FOR-EXPEDITION-2,Ford,Expedition,2003-2006,Year:2005;Make:Ford;Model:Expedition,Full-size SUV,2,0,1,,0,66.8,233,8,32.0
+FOR-F150-11,Ford,F-150,2004-2008,Year:2006;Make:Ford;Model:F-150,Best-selling vehicle in US,9,0,1,,0,64.2,1217,8,31.3
+FOR-EDGE-1,Ford,Edge,2007-2014,Year:2010;Make:Ford;Model:Edge,Common CUV,2,0,1,,0,49.1,128,11,31.2
+GM-CAMARO-5,Chevrolet,Camaro,2010-2015,Year:2012;Make:Chevrolet;Model:Camaro,Enthusiast,3,1,2,Center console lid / armrest ($25.2),25.2,75.4,386,0,31.0
+VW-MK4,Volkswagen,Jetta/Golf/GTI Mk4,1999-2005,Year:2003;Make:Volkswagen;Model:Jetta,Famous cupholder/handle failures; enthusiasts,4,0,1,,0,77.9,445,5,30.9
+TOY-RAV4-XA40,Toyota,RAV4,2013-2018,Year:2015;Make:Toyota;Model:RAV4,Popular CUV; visor breakage widely reported,3,1,1,Sun visor ($24.68),24.68,75.4,272,0,30.8
+GM-K2XX,Chevrolet/GMC,Silverado/Sierra 1500,2014-2018,Year:2016;Make:Chevrolet;Model:Silverado 1500,Massive fleet,3,1,1,Center console lid / armrest ($22.4),22.4,72.7,422,1,30.8
+TOY-PRIUS-XW20,Toyota,Prius,2004-2009,Year:2007;Make:Toyota;Model:Prius,High mileage fleet; hybrid owners keep cars,3,0,0,,0,56.5,153,9,30.4
+NIS-FRONTIER-D40,Nissan,Frontier/Xterra,2005-2015,Year:2010;Make:Nissan;Model:Frontier,Long-running truck,4,1,2,Overhead console ($22.66),22.66,69.4,418,1,29.9
+HON-PILOT-1,Honda,Pilot,2003-2008,Year:2006;Make:Honda;Model:Pilot,3-row SUV,4,0,1,,0,54.4,307,9,29.8
+MB-W164,Mercedes-Benz,ML W164,2006-2011,Year:2008;Make:Mercedes-Benz;Model:ML350,Common,2,1,0,Cup holder ($20.98),20.98,71.1,283,1,29.8
+VOL-XC90-1,Volvo,XC90,2003-2014,Year:2008;Make:Volvo;Model:XC90,Long-lived,3,0,3,,0,62.6,162,7,29.3
+MAZ-3-BK,Mazda,Mazda3,2004-2009,Year:2007;Make:Mazda;Model:3,Common; HVAC knob issues,3,0,0,,0,57.4,183,8,29.2
+NIS-ROGUE-1,Nissan,Rogue,2008-2013,Year:2010;Make:Nissan;Model:Rogue,Popular CUV,2,0,1,,0,51.7,113,9,29.0
+JEEP-JK,Jeep,Wrangler,2007-2018,Year:2012;Make:Jeep;Model:Wrangler,Huge enthusiast market,7,1,2,Center console lid / armrest ($24.5),24.5,67.7,1026,0,28.5
+DOD-DURANGO-2,Dodge,Durango/Dakota,2004-2009,Year:2006;Make:Dodge;Model:Durango,Common,2,0,0,,0,49.1,285,9,28.2
+HON-CRV-3,Honda,CR-V,2007-2011,Year:2009;Make:Honda;Model:CR-V,Very common,5,0,5,,0,72.9,451,4,27.9
+TOY-PRIUS-XW30,Toyota,Prius,2010-2015,Year:2012;Make:Toyota;Model:Prius,Hybrid volume,3,0,1,,0,77.6,136,3,27.8
+GM-GMT900,Chevrolet/GMC,Silverado/Sierra 1500,2007-2013,Year:2010;Make:Chevrolet;Model:Silverado 1500,Massive fleet still on road,10,0,4,,0,71.0,1422,4,27.3
+SUB-IMPREZA-3,Subaru,Impreza/WRX,2008-2014,Year:2011;Make:Subaru;Model:Impreza,Enthusiast,3,0,0,,0,70.4,338,4,27.1
+JEEP-WK,Jeep,Grand Cherokee,2005-2010,Year:2007;Make:Jeep;Model:Grand Cherokee,Common,3,0,1,,0,63.5,261,5,26.6
+ACU-TL-3,Acura,TL,2004-2008,Year:2006;Make:Acura;Model:TL,Enthusiast; climate display failures,3,0,1,,0,58.4,415,6,26.5
+LEX-ES-XV40,Lexus,ES350,2007-2012,Year:2009;Make:Lexus;Model:ES350,Luxury sedan,2,0,0,,0,60.3,318,5,25.6
+SUB-FORESTER-3,Subaru,Forester,2009-2013,Year:2011;Make:Subaru;Model:Forester,Loyal owners,3,0,3,,0,70.3,281,3,25.6
+JEEP-KJ,Jeep,Liberty,2002-2007,Year:2005;Make:Jeep;Model:Liberty,Known window switch failures,3,0,0,,0,49.0,307,7,25.2
+LEX-RX-XU30,Lexus,RX330/RX350,2004-2009,Year:2007;Make:Lexus;Model:RX350,"Luxury CUV, dealer parts expensive",4,0,3,,0,73.1,311,2,24.9
+VW-BEETLE-1,Volkswagen,New Beetle,1998-2010,Year:2004;Make:Volkswagen;Model:Beetle,Cult,2,0,0,,0,51.9,179,6,24.6
+KIA-OPTIMA-3,Kia,Optima,2011-2015,Year:2013;Make:Kia;Model:Optima,High volume,1,0,0,,0,55.7,149,5,24.2
+NIS-PATHFINDER-R51,Nissan,Pathfinder,2005-2012,Year:2008;Make:Nissan;Model:Pathfinder,SUV,2,0,0,,0,60.0,213,3,22.5
+MB-W203,Mercedes-Benz,C-Class W203,2001-2007,Year:2004;Make:Mercedes-Benz;Model:C230,Common,3,0,1,,0,59.9,197,3,22.5
+KIA-SOUL-1,Kia,Soul,2010-2013,Year:2011;Make:Kia;Model:Soul,Common,2,0,0,,0,58.8,277,3,22.1
+NIS-MURANO-Z50,Nissan,Murano,2003-2007,Year:2005;Make:Nissan;Model:Murano,CUV,2,0,0,,0,52.9,265,4,21.9
+BMW-E53,BMW,X5 E53,2000-2006,Year:2003;Make:BMW;Model:X5,Enthusiast,2,0,1,,0,62.5,252,2,21.8
+FOR-F150-12,Ford,F-150,2009-2014,Year:2011;Make:Ford;Model:F-150,Best-selling vehicle in US,8,0,3,,0,66.9,1041,1,21.6
+AUD-A4-B67,Audi,A4,2002-2008,Year:2005;Make:Audi;Model:A4,Enthusiast; HVAC display failures,3,0,0,,0,50.2,303,4,21.1
+GM-COLORADO-1,Chevrolet/GMC,Colorado/Canyon,2004-2012,Year:2008;Make:Chevrolet;Model:Colorado,Small truck,3,0,0,,0,59.9,375,2,21.0
+TOY-COROLLA-E140,Toyota,Corolla,2009-2013,Year:2011;Make:Toyota;Model:Corolla,Very high volume,3,0,0,,0,53.9,444,3,20.7
+INF-G37-V36,Infiniti,G37/G25,2008-2013,Year:2010;Make:Infiniti;Model:G37,Enthusiast; interior handle chrome peeling,2,0,2,,0,42.7,0,3,17.3
+INF-G35-V35,Infiniti,G35,2003-2006,Year:2005;Make:Infiniti;Model:G35,Enthusiast,3,0,3,,0,42.7,0,2,15.8
+HON-ODYSSEY-4,Honda,Odyssey,2011-2017,Year:2013;Make:Honda;Model:Odyssey,Minivan,2,0,1,,0,50.7,142,0,15.2
+MAZ-MX5-NB,Mazda,MX-5 Miata,1999-2005,Year:2001;Make:Mazda;Model:MX-5 Miata,"Enthusiast, aging interiors",4,0,4,,0,43.7,0,0,13.1

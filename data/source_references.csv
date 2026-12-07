@@ -1,0 +1,11 @@
+source,url,used_for,retrieved
+eBay Browse API item_summary/search,https://developer.ebay.com/api-docs/buy/browse/resources/item_summary/methods/search,"active listings, asking prices, fitment-filtered",2026-12-07
+eBay Browse API getItem (estimatedSoldQuantity),https://developer.ebay.com/api-docs/buy/browse/resources/item/methods/getItem,lifetime units sold on multi-quantity listings,2026-12-07
+eBay Developer Analytics rate_limit,https://developer.ebay.com/api-docs/developer/analytics/resources/rate_limit/methods/getRateLimits,quota per API for this keyset,2026-12-07
+Chesterfield Auto Parts inventory search,https://chesterfieldauto.com/search-our-inventory-by-location,"yard vehicles, rows, set dates, VINs",2026-12-07
+Chesterfield Auto Parts price list,https://chesterfieldauto.com/price-list,fixed menu prices + core charges,2026-12-07
+Chesterfield Auto Parts FAQ / Visitors guide,https://chesterfieldauto.com/FAQ,"$1 admission, 30-day cash-back guarantee (60/90-day optional), no jacks/torches",2026-12-07
+seodata.dev keyword API,https://www.seodata.dev/docs,US monthly search volume,2026-12-07
+eBay US per-order fee,https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364,$0.40 per order over $10 (verify),2026-12-07
+USPS Ground Advantage commercial sample rates,https://www.ship.com/post/usps-commercial-rates-explained,"1 lb zone 5 ~$8.74, 5 lb ~$13.48 (Apr 2026 list)",2026-12-07
+eBay community: Ground Advantage update Jul 25 2026,https://community.ebay.com/forum/announcements-57928/topic/usps-ground-advantage-rate-update-effective-july-25-2026-470919/,eBay label rate change,2026-12-07

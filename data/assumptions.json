@@ -1,0 +1,24 @@
+{
+ "aftermarket_cap_note": "If a new aftermarket substitute has >=50 lifetime units sold (Browse getItem estimatedSoldQuantity), realistic used OEM price is capped at max(1.5x that price, used p25).",
+ "fvf_rate": 0.136,
+ "fvf_note": "eBay US final value fee assumed 13.6% of total (item + shipping + sales tax). Verify current Parts & Accessories rate in Seller Hub.",
+ "per_order_fee": 0.4,
+ "buyer_sales_tax": 0.06,
+ "yard_sales_tax": 0.06,
+ "overhead_per_part": 2.5,
+ "overhead_note": "$1 admission + ~25 mi round trip @ $0.70/mi ~ $18.50 per visit, spread over ~8 parts",
+ "process_minutes": 20,
+ "process_note": "clean 5 + photo 5 + list 5 + pack/ship 5 min per unit (excludes removal)",
+ "walk_minutes": 5,
+ "sold_discount": 0.85,
+ "sold_note": "Realistic sale price = 85% of median ACTIVE asking price (sold data unavailable on this network). Conservative = min(p25, 70% of median). Optimistic = median.",
+ "return_reserve": {
+  "low": 0.03,
+  "low-med": 0.05,
+  "med": 0.08,
+  "med-high": 0.12,
+  "high": 0.18
+ },
+ "ship_free": true,
+ "ship_note": "Free shipping modeled (most competitors offer it). Label cost from USPS Ground Advantage commercial, avg zone ~5, Dec 2026 estimates; dimensional weight applied above 1 cu ft (divisor 166)."
+}
