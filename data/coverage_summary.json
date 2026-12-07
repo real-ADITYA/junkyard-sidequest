@@ -1,0 +1,261 @@
+{
+ "vehicles": 2274,
+ "makes": 31,
+ "make_model_strings": 355,
+ "make_model_normalised": 354,
+ "generations_present": 369,
+ "defined_generations_present": 255,
+ "long_tail_buckets": 114,
+ "long_tail_vehicles": 138,
+ "legacy_generations_defined": 99,
+ "legacy_generations_with_yard_vehicles": 86,
+ "legacy_generations_without_yard_vehicles": 13,
+ "legacy_component_types": 28,
+ "legacy_candidates": 371,
+ "legacy_cross_make": 14,
+ "vehicles_in_researched_generations": 818,
+ "pct_vehicles_researched": 36.0,
+ "first_pass_generations_by_status": {
+  "NOT RESEARCHED": 282,
+  "RESEARCHED": 70,
+  "PARTIAL (some years outside researched range)": 17
+ },
+ "first_pass_vehicles_by_status": {
+  "NOT RESEARCHED": 1421,
+  "RESEARCHED": 645,
+  "PARTIAL (some years outside researched range)": 208
+ },
+ "vehicles_by_status_now": {
+  "QUEUED": 1287,
+  "PARTIAL": 725,
+  "RESEARCHED": 124,
+  "LONG TAIL": 138
+ },
+ "candidates_planned": 1079,
+ "candidates_tested": 357,
+ "by_make": [
+  {
+   "make": "FORD",
+   "yard": 383,
+   "researched": 117,
+   "pct": 31
+  },
+  {
+   "make": "CHEVROLET",
+   "yard": 312,
+   "researched": 115,
+   "pct": 37
+  },
+  {
+   "make": "NISSAN",
+   "yard": 212,
+   "researched": 70,
+   "pct": 33
+  },
+  {
+   "make": "HONDA",
+   "yard": 190,
+   "researched": 126,
+   "pct": 66
+  },
+  {
+   "make": "TOYOTA",
+   "yard": 158,
+   "researched": 49,
+   "pct": 31
+  },
+  {
+   "make": "DODGE",
+   "yard": 130,
+   "researched": 38,
+   "pct": 29
+  },
+  {
+   "make": "HYUNDAI",
+   "yard": 108,
+   "researched": 36,
+   "pct": 33
+  },
+  {
+   "make": "GMC",
+   "yard": 69,
+   "researched": 43,
+   "pct": 62
+  },
+  {
+   "make": "CHRYSLER",
+   "yard": 67,
+   "researched": 29,
+   "pct": 43
+  },
+  {
+   "make": "JEEP",
+   "yard": 65,
+   "researched": 44,
+   "pct": 68
+  },
+  {
+   "make": "VOLKSWAGEN",
+   "yard": 62,
+   "researched": 33,
+   "pct": 53
+  },
+  {
+   "make": "BMW",
+   "yard": 52,
+   "researched": 30,
+   "pct": 58
+  },
+  {
+   "make": "BUICK",
+   "yard": 47,
+   "researched": 9,
+   "pct": 19
+  },
+  {
+   "make": "MAZDA",
+   "yard": 45,
+   "researched": 7,
+   "pct": 16
+  },
+  {
+   "make": "SUBARU",
+   "yard": 40,
+   "researched": 17,
+   "pct": 42
+  },
+  {
+   "make": "MERCURY",
+   "yard": 38,
+   "researched": 7,
+   "pct": 18
+  },
+  {
+   "make": "KIA",
+   "yard": 37,
+   "researched": 8,
+   "pct": 22
+  },
+  {
+   "make": "LINCOLN",
+   "yard": 29,
+   "researched": 0,
+   "pct": 0
+  },
+  {
+   "make": "CADILLAC",
+   "yard": 28,
+   "researched": 3,
+   "pct": 11
+  },
+  {
+   "make": "ACURA",
+   "yard": 27,
+   "researched": 8,
+   "pct": 30
+  },
+  {
+   "make": "VOLVO",
+   "yard": 26,
+   "researched": 7,
+   "pct": 27
+  },
+  {
+   "make": "LEXUS",
+   "yard": 25,
+   "researched": 7,
+   "pct": 28
+  },
+  {
+   "make": "MERCEDES-BENZ",
+   "yard": 22,
+   "researched": 6,
+   "pct": 27
+  },
+  {
+   "make": "SATURN",
+   "yard": 22,
+   "researched": 0,
+   "pct": 0
+  },
+  {
+   "make": "PONTIAC",
+   "yard": 21,
+   "researched": 0,
+   "pct": 0
+  },
+  {
+   "make": "INFINITI",
+   "yard": 18,
+   "researched": 5,
+   "pct": 28
+  },
+  {
+   "make": "AUDI",
+   "yard": 16,
+   "researched": 4,
+   "pct": 25
+  },
+  {
+   "make": "MITSUBISHI",
+   "yard": 11,
+   "researched": 0,
+   "pct": 0
+  },
+  {
+   "make": "MINI",
+   "yard": 9,
+   "researched": 0,
+   "pct": 0
+  },
+  {
+   "make": "LAND ROVER",
+   "yard": 4,
+   "researched": 0,
+   "pct": 0
+  },
+  {
+   "make": "TESLA",
+   "yard": 1,
+   "researched": 0,
+   "pct": 0
+  }
+ ],
+ "segment_like_for_like": {
+  "truck/SUV": {
+   "cands_all": 161,
+   "buy_rate_all": 0.199,
+   "median_net_all": 7.97,
+   "cands_common": 148,
+   "buy_rate_common": 0.203,
+   "median_net_common": 7.83
+  },
+  "car/CUV/van": {
+   "cands_all": 184,
+   "buy_rate_all": 0.087,
+   "median_net_all": 3.6,
+   "cands_common": 172,
+   "buy_rate_common": 0.076,
+   "median_net_common": 2.29
+  }
+ },
+ "truck_only_components": [
+  "fourwd_switch",
+  "headlight_switch",
+  "jack_kit",
+  "third_brake"
+ ],
+ "common_components": [
+  "cargo_cover",
+  "center_cap",
+  "console_lid",
+  "cupholder",
+  "glove_box",
+  "hvac_control",
+  "int_door_handle",
+  "master_switch",
+  "overhead_console",
+  "sun_visor"
+ ],
+ "expanded_component_types": 52
+}

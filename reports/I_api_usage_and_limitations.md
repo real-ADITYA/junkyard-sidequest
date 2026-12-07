@@ -13,14 +13,15 @@
 | RedditAPIs | ✅ key present | $0.50 credit | **0 calls used** (reserved; low value vs. cost) |
 
 ## Calls consumed
-- eBay Browse live calls: **1757** (~35% of one day's 5,000). Plus 1458 cache hits at zero cost.
+- eBay Browse live calls: **1757** (~35% of one day's 5,000). Plus 2390 cache hits at zero cost.
 - seodata: 46 keyword lookups (30 remaining today; ~480 this month).
 - CompsAPI: 0 / 100. RedditAPIs: 0.
 - Every call is logged in `data/api_request_log.csv` (no secrets). Raw responses are cached in `data/cache/` and reused automatically.
 
 ## Coverage
-- 99 vehicle generations × 30 component types = **357 generation-component candidates** plus 14 cross-make searches. 371 evaluated, 76k+ active listings analyzed, 678 listings probed for lifetime sold quantity.
+- First pass: 99 hand-picked generations × 28 predetermined component types = **357 generation-component candidates** plus 14 cross-make searches. 371 evaluated, 76k+ active listings analyzed, 678 listings probed for lifetime sold quantity. Those 99 generations held only 818 of 2,274 yard vehicles (36.0%).
 - 2,300 Chesterfield vehicles scraped (all 3 yards).
+- Expanded plan (Report J): every yard vehicle mapped to a generation or long-tail bucket; market-led discovery queued for every defined generation. `python3 scripts/discover.py --plan` lists every request and whether the cache already answers it (`data/research_queue.csv`).
 
 ## Inaccessible / missing data
 - **30/60/90-day sold units, sold prices, true sell-through:** missing for every item.
@@ -54,7 +55,7 @@
 ## Recommended future API refreshes
 - Weekly: Chesterfield scrape (free) plus re-match.
 - Monthly: re-run `validate.py` with `refresh=True` for the top 60 cids only (~120 Browse calls).
-- Next research batch: add Sentra, Focus 2012-18, Cruze, Fusion 2013-20, Malibu 2013+, Avalon, Lexus ES/GS, Town Car / Grand Marquis, and components such as OEM floor liners, factory amplifiers, backup cameras and center caps per wheel design.
+- Next research batch: run the queue in `data/research_queue.csv` (Report J) in priority order: discovery (A1/A2), shared-platform parts (B), then validation (C).
 
 ## Security note
 API keys were pasted into chat and are stored only in `.env` (chmod 600, git-ignored). They aren't in logs, caches or reports. Rotate the CompsAPI `sk_live` key and the eBay cert ID if this chat is shared.

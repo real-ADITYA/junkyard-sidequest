@@ -5,10 +5,14 @@ import os, json, hashlib, time, csv, datetime, base64, urllib.request, urllib.pa
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV = {}
-for line in open(os.path.join(ROOT, ".env")):
-    if "=" in line and not line.startswith("#"):
-        k, v = line.strip().split("=", 1); ENV[k] = v
+# .env is optional at import time so cache-only scripts (coverage audit, discover --plan) run without secrets.
+# A network fetch without the needed key fails loudly (KeyError on ENV[...]); cached responses never need it.
+if os.path.exists(os.path.join(ROOT, ".env")):
+    for line in open(os.path.join(ROOT, ".env")):
+        if "=" in line and not line.startswith("#"):
+            k, v = line.strip().split("=", 1); ENV[k] = v
 LOG = os.path.join(ROOT, "data", "api_request_log.csv")
+LIVE = {"browse_search": 0}  # live (non-cached) Browse search calls made by this process
 CACHE = os.path.join(ROOT, "data", "cache")
 
 def _log(api, endpoint, params, status, cached, note=""):
@@ -50,21 +54,28 @@ def ebay_token():
     _TOK["t"] = d["access_token"]; _TOK["exp"] = time.time() + d.get("expires_in", 7200)
     return _TOK["t"]
 
-def ebay_search(q, category_ids="6030", condition="USED", limit=200, extra_filter="", refresh=False, sort=None, compat=None):
+def ebay_search(q, category_ids="6030", condition="USED", limit=200, extra_filter="", refresh=False, sort=None, compat=None, fieldgroups=None, offset=0, cache_only=False):
     """Browse item_summary/search. condition USED|NEW|ANY. Returns raw response dict."""
     cond = {"USED": "conditionIds:{3000}", "NEW": "conditionIds:{1000|1500}", "ANY": ""}[condition]
     filt = ",".join(x for x in ["buyingOptions:{FIXED_PRICE|AUCTION|BEST_OFFER}", "itemLocationCountry:US", cond, extra_filter] if x)
-    params = {"q": q, "category_ids": category_ids, "limit": str(limit), "filter": filt}
+    params = {"category_ids": category_ids, "limit": str(limit), "filter": filt}
+    if q: params = {"q": q, **params}  # q first keeps cache keys of the original pass identical
     if sort: params["sort"] = sort
+    if fieldgroups: params["fieldgroups"] = fieldgroups
+    if offset: params["offset"] = str(offset)
     if compat: params["compatibility_filter"] = compat
     url = "https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode(params)
     def fetch():
         st, d = _http(url, {"Authorization": "Bearer " + ebay_token(), "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
                             "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=US,zip=23224"})
+        LIVE["browse_search"] += 1
         _log("ebay", "browse/item_summary/search", params, st, False)
         if st == 400 and "12503" in json.dumps(d): return {"total": 0, "itemSummaries": [], "note": "12503 no compatibility results"}
         if st != 200: raise RuntimeError(f"eBay {st}: {d}")
         return d
+    if cache_only:
+        p = os.path.join(CACHE, "ebay_browse", hashlib.sha1(url.encode()).hexdigest()[:16] + ".json")
+        return json.load(open(p))["data"] if os.path.exists(p) else None
     r, hit, _ = _cached("ebay_browse", url, fetch, refresh)
     if hit: _log("ebay", "browse/item_summary/search", params, 200, True)
     return r["data"]

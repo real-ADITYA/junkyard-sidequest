@@ -43,8 +43,8 @@ Hours = (removal ~8 min + processing 20 min + walking 5 min) per part, plus ~2.5
 | Toyota Camry 2012-2014 | Center console lid / armrest | $84.99 | $45.56 | 5 | LOW/UNKNOWN |
 | Honda Element 2003-2011 | Sun visor | $73.18 | $38.37 | 4 | LOW/UNKNOWN |
 | Toyota Sienna 2011-2020 | Sliding door handle (minivan) | $85.00 | $49.69 | 12 | LOW/UNKNOWN |
-| Ford F-250/F-350 Super Duty 2008-2016 | Center console lid / armrest | $127 | $80.66 | 5 | MODERATE |
 | Ford Explorer 2011-2019 | Center console lid / armrest | $80.31 | $41.69 | 5 | LOW/UNKNOWN |
+| Ford F-250/F-350 Super Duty 2008-2016 | Center console lid / armrest | $127 | $80.66 | 5 | MODERATE |
 | Honda CR-V 2012-2016 | Sun visor | $72.24 | $37.59 | 4 | LOW/UNKNOWN |
 | Jeep Grand Cherokee 2011-2021 | Center console lid / armrest | $76.49 | $38.54 | 5 | LOW/UNKNOWN |
 | Toyota Tacoma 2005-2015 | Overhead console | $84.12 | $42.54 | 6 | LOW/UNKNOWN |

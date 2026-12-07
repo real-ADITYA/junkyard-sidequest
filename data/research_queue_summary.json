@@ -1,0 +1,28 @@
+{
+ "stages": {
+  "A1 discovery": {
+   "requests": 255,
+   "cached": 0,
+   "new_calls": 255
+  },
+  "A2 sub-category discovery": {
+   "requests": 765,
+   "cached": 0,
+   "new_calls": 765
+  },
+  "B shared-platform": {
+   "requests": 24,
+   "cached": 0,
+   "new_calls": 24
+  },
+  "C validation": {
+   "requests": 3322,
+   "cached": 918,
+   "new_calls": 2404
+  }
+ },
+ "new_calls_total": 3448,
+ "validation_new_calls_yard_gens": 2362,
+ "sold_probe_estimate_calls": "~1 getItems call per 20 listings; ~150-300 calls for the top 300-600 candidates",
+ "ebay_browse_default_daily_quota": 5000
+}

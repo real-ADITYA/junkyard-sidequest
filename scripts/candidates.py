@@ -193,3 +193,34 @@ CROSS = {
  "XM-CAP-LEX":    ("Lexus","center_cap","lexus oem center cap"),
  "XM-CAP-MB":     ("Mercedes-Benz","center_cap","mercedes oem center cap"),
 }
+
+# Coverage expansion (2026-12-07): vehicle-specific component types (TCM, ESCL, clusters, displays, modules...).
+from components_ext import EXT as _EXT
+COMPONENTS.update(_EXT)
+
+# Coverage expansion (2026-12-07): every generation in data/coverage_matrix.csv becomes a candidate generation.
+# LEGACY_* keep the first pass exactly as it was, for the audit. Hypothesis components come from generations_all.py,
+# market-discovered components from data/discovered_components.json (written by scripts/discover.py).
+import os as _os, json as _json
+LEGACY_GENERATIONS = {k: (v[0], v[1], v[2], v[3], v[4], list(v[5])) for k, v in GENERATIONS.items()}
+import generations_all as _GA
+ORIGIN = {}  # (gid, comp) -> "legacy" | "hypothesis" | "discovered" | "shared"
+for gid, g in GENERATIONS.items():
+    for c in g[5]: ORIGIN[(gid, c)] = "legacy"
+for g in _GA.GENS:
+    mk, md = g["compat"].split("|"); mid = (g["y0"] + g["y1"]) // 2
+    if g["gid"] in GENERATIONS:
+        old = GENERATIONS[g["gid"]]
+        GENERATIONS[g["gid"]] = old[:5] + (old[5] + [c for c in g["hyp"] if c not in old[5]],)
+    else:
+        GENERATIONS[g["gid"]] = (g["make"], g["model"], f'{g["y0"]}-{g["y1"]}', f"Year:{mid};Make:{mk};Model:{md}", g["why"], list(g["hyp"]))
+    for c in g["hyp"]: ORIGIN.setdefault((g["gid"], c), "hypothesis")
+for _sid, _c, _gl, _compat, _why in _GA.SHARED:
+    for _gid in _gl: ORIGIN[(_gid, _c)] = ORIGIN.get((_gid, _c), "shared") if ORIGIN.get((_gid, _c)) == "legacy" else "shared"
+_DISC = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "data", "discovered_components.json")
+if _os.path.exists(_DISC):
+    for _gid, _comps in _json.load(open(_DISC)).items():
+        if _gid in GENERATIONS:
+            g = GENERATIONS[_gid]
+            GENERATIONS[_gid] = g[:5] + (g[5] + [c for c in _comps if c in COMPONENTS and c not in g[5]],)
+            for c in _comps: ORIGIN.setdefault((_gid, c), "discovered")

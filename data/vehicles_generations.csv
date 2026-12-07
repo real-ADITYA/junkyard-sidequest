@@ -1,100 +1,274 @@
-gen_id,make,model,years,ebay_compat,why,components_tested,conditional_buys,research_required,best_components,net_per_donor_real,max_component_score,total_used_listings,chesterfield_count_2026_12_07,opportunity_rating
-TOY-TACOMA-N200,Toyota,Tacoma,2005-2015,Year:2010;Make:Toyota;Model:Tacoma,"Cult truck, high used values, owners repair",8,4,1,OEM jack / tool kit ($86.41); Climate/heater control panel ($61.09); Glove box assembly/door ($46.84); Overhead console ($42.54),236.88,82.0,692,1,66.1
-JEEP-TJ,Jeep,Wrangler,1997-2006,Year:2002;Make:Jeep;Model:Wrangler,Huge enthusiast market,4,2,0,Center console lid / armrest ($94.7); Sun visor ($23.69),118.39,80.5,305,0,63.6
-HON-ACCORD-7,Honda,Accord,2003-2007,Year:2005;Make:Honda;Model:Accord,Huge volume; climate display failures,5,1,3,Climate/heater control panel ($35.29),35.29,69.6,666,32,62.6
-FOR-F150-13,Ford,F-150,2015-2020,Year:2017;Make:Ford;Model:F-150,Best-selling vehicle in US,3,2,0,Center console lid / armrest ($80.66); Third brake light (CHMSL) ($29.54),110.2,86.1,358,0,62.6
-FOR-SD-2,Ford,F-250/F-350 Super Duty,2008-2016,Year:2012;Make:Ford;Model:F-250 Super Duty,Work trucks kept forever,4,2,0,Center console lid / armrest ($80.66); Overhead console ($24.06),104.72,83.9,358,1,61.6
-GM-GMT800-SUV,Chevrolet/GMC,Tahoe/Suburban/Yukon,2000-2006,Year:2004;Make:Chevrolet;Model:Tahoe,Full-size SUVs,4,1,1,Sun visor ($26.37),26.37,74.8,433,21,61.2
-RAM-DR,Dodge,Ram 1500,2002-2008,Year:2005;Make:Dodge;Model:Ram 1500,Very common truck,6,2,0,Center console lid / armrest ($35.02); Overhead console ($22.01),57.03,80.7,556,12,61.2
-HON-ACCORD-8,Honda,Accord,2008-2012,Year:2010;Make:Honda;Model:Accord,Huge volume; master switch failures,5,1,1,Center console lid / armrest ($24.51),24.51,75.1,558,21,60.7
-HON-PILOT-2,Honda,Pilot,2009-2015,Year:2012;Make:Honda;Model:Pilot,3-row SUV,4,2,1,Center console lid / armrest ($52.59); Master power window switch (driver) ($29.61),82.2,95.3,349,3,60.5
-RAM-DS,Ram,1500,2009-2018,Year:2013;Make:Ram;Model:1500,Very common truck,4,2,1,Center console lid / armrest ($70.14); Overhead console ($29.54),99.68,82.0,318,0,57.8
-MAZ-MX5-NC,Mazda,MX-5 Miata,2006-2015,Year:2009;Make:Mazda;Model:MX-5 Miata,Enthusiast,4,2,1,Sun visor ($55.08); Master power window switch (driver) ($36.7),91.78,89.5,156,0,57.4
-NIS-ALTIMA-4,Nissan,Altima,2007-2012,Year:2009;Make:Nissan;Model:Altima,Huge fleet/rental volume,4,0,2,,0,72.1,532,27,51.6
-HON-CIVIC-8,Honda,Civic,2006-2011,Year:2008;Make:Honda;Model:Civic,Huge volume; enthusiast + commuters,5,0,1,,0,71.1,688,21,51.3
-DOD-RT,Dodge/Chrysler,Grand Caravan/Town & Country,2008-2016,Year:2012;Make:Dodge;Model:Grand Caravan,Minivan volume,5,0,1,,0,70.3,554,23,51.1
-NIS-ALTIMA-5,Nissan,Altima,2013-2018,Year:2015;Make:Nissan;Model:Altima,Huge volume,2,0,0,,0,68.5,297,28,50.5
-CHR-LX,Chrysler/Dodge,300/Charger/Magnum,2005-2010,Year:2007;Make:Chrysler;Model:300,Common,3,0,1,,0,67.2,323,24,50.2
-TOY-RAV4-XA30,Toyota,RAV4,2006-2012,Year:2009;Make:Toyota;Model:RAV4,Popular CUV; visor hinge complaints,5,1,2,Spare tire cover ($68.12),68.12,76.1,438,3,50.0
-GM-IMPALA-9,Chevrolet,Impala,2006-2013,Year:2009;Make:Chevrolet;Model:Impala,Fleet volume,3,0,0,,0,64.9,562,21,49.5
-GM-GMT800,Chevrolet/GMC,Silverado/Sierra 1500,1999-2006,Year:2004;Make:Chevrolet;Model:Silverado 1500,Massive fleet still on road,11,1,2,Sun visor ($23.28),23.28,76.6,1608,12,48.7
-JEEP-WK2,Jeep,Grand Cherokee,2011-2021,Year:2014;Make:Jeep;Model:Grand Cherokee,Common,3,1,1,Center console lid / armrest ($38.54),38.54,82.5,310,7,48.1
-FOR-FUSION-1,Ford,Fusion,2010-2012,Year:2011;Make:Ford;Model:Fusion,Very common,3,0,1,,0,58.6,414,21,47.6
-GM-LAMBDA,Chevrolet/GMC/Buick,Traverse/Acadia/Enclave,2007-2017,Year:2012;Make:GMC;Model:Acadia,3-row CUV,4,0,1,,0,57.2,386,35,47.2
-LEX-GX470,Lexus,GX470,2003-2009,Year:2006;Make:Lexus;Model:GX470,Enthusiast overlanders,3,2,0,Sun visor ($33.88); Master power window switch (driver) ($33.34),67.22,80.3,252,0,46.5
-FOR-EXPLORER-3,Ford,Explorer,2002-2005,Year:2004;Make:Ford;Model:Explorer,Very common,4,0,1,,0,59.7,571,19,46.4
-HON-CIVIC-7,Honda,Civic,2001-2005,Year:2003;Make:Honda;Model:Civic,Old but numerous,2,0,0,,0,54.1,226,21,46.2
-GM-GMT360,Chevrolet/GMC,Trailblazer/Envoy,2002-2009,Year:2005;Make:Chevrolet;Model:Trailblazer,Known master switch & HVAC failures,4,0,0,,0,64.1,459,18,46.2
-GM-EQUINOX-2,Chevrolet/GMC,Equinox/Terrain,2010-2017,Year:2013;Make:Chevrolet;Model:Equinox,Very common CUV,3,0,2,,0,53.5,265,34,46.0
-VW-MK5,Volkswagen,Jetta/Golf/GTI Mk5-6,2005-2014,Year:2009;Make:Volkswagen;Model:Jetta,Common,3,0,0,,0,49.9,388,23,45.0
-TOY-SIENNA-XL30,Toyota,Sienna,2011-2020,Year:2014;Make:Toyota;Model:Sienna,Minivan,2,1,0,Sliding door handle (minivan) ($49.69),49.69,84.0,154,2,44.8
-HON-CRV-4,Honda,CR-V,2012-2016,Year:2014;Make:Honda;Model:CR-V,Very common,4,2,1,Sun visor ($37.59); Master power window switch (driver) ($21.1),58.69,83.7,545,0,44.7
-FOR-EXPLORER-5,Ford,Explorer,2011-2019,Year:2015;Make:Ford;Model:Explorer,Very common,3,1,1,Center console lid / armrest ($41.69),41.69,83.9,236,3,43.6
-TOY-CAMRY-XV40,Toyota,Camry,2007-2011,Year:2009;Make:Toyota;Model:Camry,#1 US car for years; huge salvage supply,5,0,1,,0,68.4,761,15,43.0
-TOY-CAMRY-XV50,Toyota,Camry,2012-2014,Year:2013;Make:Toyota;Model:Camry,Very high volume,3,1,1,Center console lid / armrest ($45.56),45.56,86.0,333,1,42.5
-BMW-E46,BMW,3 Series E46,1999-2006,Year:2003;Make:BMW;Model:325i,Enthusiast; cupholders & door pulls break,5,0,0,,0,50.8,532,18,42.2
-GM-MALIBU-7,Chevrolet,Malibu,2008-2012,Year:2010;Make:Chevrolet;Model:Malibu,Common,2,0,0,,0,50.0,344,18,42.0
-HON-ELEMENT,Honda,Element,2003-2011,Year:2007;Make:Honda;Model:Element,"Cult following, discontinued",3,1,1,Sun visor ($38.37),38.37,85.0,284,2,41.3
-HYU-SONATA-6,Hyundai,Sonata,2011-2014,Year:2012;Make:Hyundai;Model:Sonata,High volume,2,0,0,,0,56.1,371,16,40.8
-FOR-MUSTANG-S197,Ford,Mustang,2005-2009,Year:2007;Make:Ford;Model:Mustang,Enthusiast,5,1,1,Center console lid / armrest ($28.54),28.54,75.5,729,5,39.7
-FOR-SD-1,Ford,F-250/F-350 Super Duty,1999-2007,Year:2004;Make:Ford;Model:F-250 Super Duty,Work trucks kept forever,5,1,2,Sun visor ($20.05),20.05,74.3,683,7,39.5
-GM-GMT900-SUV,Chevrolet/GMC,Tahoe/Suburban/Yukon,2007-2014,Year:2010;Make:Chevrolet;Model:Tahoe,Full-size SUVs,5,1,1,Center console lid / armrest ($21.74),21.74,74.9,760,6,38.7
-TOY-4RUNNER-N210,Toyota,4Runner,2003-2009,Year:2006;Make:Toyota;Model:4Runner,"Enthusiast SUV, long-lived",4,1,2,Center console lid / armrest ($33.17),33.17,86.6,475,1,38.5
-FOR-RANGER-3,Ford,Ranger,1998-2011,Year:2005;Make:Ford;Model:Ranger,"Cult small truck, discontinued",4,0,0,,0,57.5,474,14,38.2
-DOD-CHALLENGER-3,Dodge,Challenger,2008-2014,Year:2011;Make:Dodge;Model:Challenger,Enthusiast,3,1,2,Sun visor ($41.21),41.21,81.7,384,0,38.2
-JEEP-MK,Jeep,Patriot/Compass,2007-2017,Year:2012;Make:Jeep;Model:Patriot,Common,2,0,0,,0,51.8,386,15,38.0
-FOR-ESCAPE-2,Ford,Escape,2008-2012,Year:2010;Make:Ford;Model:Escape,Very common,3,0,0,,0,56.3,405,13,36.4
-TOY-TUNDRA-XK50,Toyota,Tundra,2007-2013,Year:2010;Make:Toyota;Model:Tundra,Full-size truck,4,1,2,Center console lid / armrest ($35.54),35.54,80.8,387,0,36.1
-BMW-E90,BMW,3 Series E90,2006-2011,Year:2008;Make:BMW;Model:328i,Door pull trim breaks,3,0,0,,0,50.1,471,14,36.0
-SUB-OUTBACK-4,Subaru,Outback/Legacy,2010-2014,Year:2012;Make:Subaru;Model:Outback,"Loyal owners, high miles",4,0,2,,0,69.1,399,10,35.7
-HON-CRV-2,Honda,CR-V,2002-2006,Year:2004;Make:Honda;Model:CR-V,Very common; picnic table,4,1,1,Cargo floor / picnic table ($31.27),31.27,68.6,201,3,35.5
-TOY-HIGHLANDER-XU40,Toyota,Highlander,2008-2013,Year:2010;Make:Toyota;Model:Highlander,Popular 3-row,4,1,1,Sun visor ($23.62),23.62,76.5,472,3,35.3
-FOR-ESCAPE-3,Ford,Escape,2013-2019,Year:2015;Make:Ford;Model:Escape,Very common,2,0,1,,0,47.5,165,14,35.2
-MB-W163,Mercedes-Benz,ML W163,1998-2005,Year:2002;Make:Mercedes-Benz;Model:ML320,Cupholder/handle failures,3,1,0,Cup holder ($32.49),32.49,75.1,181,1,34.9
-HYU-SANTAFE-2,Hyundai,Santa Fe,2007-2012,Year:2009;Make:Hyundai;Model:Santa Fe,Common,2,0,1,,0,65.1,124,10,34.5
-HON-ODYSSEY-3,Honda,Odyssey,2005-2010,Year:2007;Make:Honda;Model:Odyssey,Minivan; sliding door handle failures,4,0,0,,0,58.7,439,11,34.1
-ACU-MDX-2,Acura,MDX,2007-2013,Year:2010;Make:Acura;Model:MDX,Luxury 3-row,2,1,1,Master power window switch (driver) ($25.12),25.12,70.1,166,2,32.4
-HYU-ELANTRA-5,Hyundai,Elantra,2011-2016,Year:2013;Make:Hyundai;Model:Elantra,High volume,2,0,0,,0,57.9,280,10,32.4
-TOY-SIENNA-XL20,Toyota,Sienna,2004-2010,Year:2007;Make:Toyota;Model:Sienna,Minivan; sliding door handle breakage,4,0,1,,0,62.7,445,9,32.3
-JEEP-WJ,Jeep,Grand Cherokee,1999-2004,Year:2002;Make:Jeep;Model:Grand Cherokee,Known master switch failures,4,0,1,,0,56.9,503,10,32.1
-FOR-EXPEDITION-2,Ford,Expedition,2003-2006,Year:2005;Make:Ford;Model:Expedition,Full-size SUV,2,0,1,,0,66.8,233,8,32.0
-FOR-F150-11,Ford,F-150,2004-2008,Year:2006;Make:Ford;Model:F-150,Best-selling vehicle in US,9,0,1,,0,64.2,1217,8,31.3
-FOR-EDGE-1,Ford,Edge,2007-2014,Year:2010;Make:Ford;Model:Edge,Common CUV,2,0,1,,0,49.1,128,11,31.2
-GM-CAMARO-5,Chevrolet,Camaro,2010-2015,Year:2012;Make:Chevrolet;Model:Camaro,Enthusiast,3,1,2,Center console lid / armrest ($25.2),25.2,75.4,386,0,31.0
-VW-MK4,Volkswagen,Jetta/Golf/GTI Mk4,1999-2005,Year:2003;Make:Volkswagen;Model:Jetta,Famous cupholder/handle failures; enthusiasts,4,0,1,,0,77.9,445,5,30.9
-TOY-RAV4-XA40,Toyota,RAV4,2013-2018,Year:2015;Make:Toyota;Model:RAV4,Popular CUV; visor breakage widely reported,3,1,1,Sun visor ($24.68),24.68,75.4,272,0,30.8
-GM-K2XX,Chevrolet/GMC,Silverado/Sierra 1500,2014-2018,Year:2016;Make:Chevrolet;Model:Silverado 1500,Massive fleet,3,1,1,Center console lid / armrest ($22.4),22.4,72.7,422,1,30.8
-TOY-PRIUS-XW20,Toyota,Prius,2004-2009,Year:2007;Make:Toyota;Model:Prius,High mileage fleet; hybrid owners keep cars,3,0,0,,0,56.5,153,9,30.4
-NIS-FRONTIER-D40,Nissan,Frontier/Xterra,2005-2015,Year:2010;Make:Nissan;Model:Frontier,Long-running truck,4,1,2,Overhead console ($22.66),22.66,69.4,418,1,29.9
-HON-PILOT-1,Honda,Pilot,2003-2008,Year:2006;Make:Honda;Model:Pilot,3-row SUV,4,0,1,,0,54.4,307,9,29.8
-MB-W164,Mercedes-Benz,ML W164,2006-2011,Year:2008;Make:Mercedes-Benz;Model:ML350,Common,2,1,0,Cup holder ($20.98),20.98,71.1,283,1,29.8
-VOL-XC90-1,Volvo,XC90,2003-2014,Year:2008;Make:Volvo;Model:XC90,Long-lived,3,0,3,,0,62.6,162,7,29.3
-MAZ-3-BK,Mazda,Mazda3,2004-2009,Year:2007;Make:Mazda;Model:3,Common; HVAC knob issues,3,0,0,,0,57.4,183,8,29.2
-NIS-ROGUE-1,Nissan,Rogue,2008-2013,Year:2010;Make:Nissan;Model:Rogue,Popular CUV,2,0,1,,0,51.7,113,9,29.0
-JEEP-JK,Jeep,Wrangler,2007-2018,Year:2012;Make:Jeep;Model:Wrangler,Huge enthusiast market,7,1,2,Center console lid / armrest ($24.5),24.5,67.7,1026,0,28.5
-DOD-DURANGO-2,Dodge,Durango/Dakota,2004-2009,Year:2006;Make:Dodge;Model:Durango,Common,2,0,0,,0,49.1,285,9,28.2
-HON-CRV-3,Honda,CR-V,2007-2011,Year:2009;Make:Honda;Model:CR-V,Very common,5,0,5,,0,72.9,451,4,27.9
-TOY-PRIUS-XW30,Toyota,Prius,2010-2015,Year:2012;Make:Toyota;Model:Prius,Hybrid volume,3,0,1,,0,77.6,136,3,27.8
-GM-GMT900,Chevrolet/GMC,Silverado/Sierra 1500,2007-2013,Year:2010;Make:Chevrolet;Model:Silverado 1500,Massive fleet still on road,10,0,4,,0,71.0,1422,4,27.3
-SUB-IMPREZA-3,Subaru,Impreza/WRX,2008-2014,Year:2011;Make:Subaru;Model:Impreza,Enthusiast,3,0,0,,0,70.4,338,4,27.1
-JEEP-WK,Jeep,Grand Cherokee,2005-2010,Year:2007;Make:Jeep;Model:Grand Cherokee,Common,3,0,1,,0,63.5,261,5,26.6
-ACU-TL-3,Acura,TL,2004-2008,Year:2006;Make:Acura;Model:TL,Enthusiast; climate display failures,3,0,1,,0,58.4,415,6,26.5
-LEX-ES-XV40,Lexus,ES350,2007-2012,Year:2009;Make:Lexus;Model:ES350,Luxury sedan,2,0,0,,0,60.3,318,5,25.6
-SUB-FORESTER-3,Subaru,Forester,2009-2013,Year:2011;Make:Subaru;Model:Forester,Loyal owners,3,0,3,,0,70.3,281,3,25.6
-JEEP-KJ,Jeep,Liberty,2002-2007,Year:2005;Make:Jeep;Model:Liberty,Known window switch failures,3,0,0,,0,49.0,307,7,25.2
-LEX-RX-XU30,Lexus,RX330/RX350,2004-2009,Year:2007;Make:Lexus;Model:RX350,"Luxury CUV, dealer parts expensive",4,0,3,,0,73.1,311,2,24.9
-VW-BEETLE-1,Volkswagen,New Beetle,1998-2010,Year:2004;Make:Volkswagen;Model:Beetle,Cult,2,0,0,,0,51.9,179,6,24.6
-KIA-OPTIMA-3,Kia,Optima,2011-2015,Year:2013;Make:Kia;Model:Optima,High volume,1,0,0,,0,55.7,149,5,24.2
-NIS-PATHFINDER-R51,Nissan,Pathfinder,2005-2012,Year:2008;Make:Nissan;Model:Pathfinder,SUV,2,0,0,,0,60.0,213,3,22.5
-MB-W203,Mercedes-Benz,C-Class W203,2001-2007,Year:2004;Make:Mercedes-Benz;Model:C230,Common,3,0,1,,0,59.9,197,3,22.5
-KIA-SOUL-1,Kia,Soul,2010-2013,Year:2011;Make:Kia;Model:Soul,Common,2,0,0,,0,58.8,277,3,22.1
-NIS-MURANO-Z50,Nissan,Murano,2003-2007,Year:2005;Make:Nissan;Model:Murano,CUV,2,0,0,,0,52.9,265,4,21.9
-BMW-E53,BMW,X5 E53,2000-2006,Year:2003;Make:BMW;Model:X5,Enthusiast,2,0,1,,0,62.5,252,2,21.8
-FOR-F150-12,Ford,F-150,2009-2014,Year:2011;Make:Ford;Model:F-150,Best-selling vehicle in US,8,0,3,,0,66.9,1041,1,21.6
-AUD-A4-B67,Audi,A4,2002-2008,Year:2005;Make:Audi;Model:A4,Enthusiast; HVAC display failures,3,0,0,,0,50.2,303,4,21.1
-GM-COLORADO-1,Chevrolet/GMC,Colorado/Canyon,2004-2012,Year:2008;Make:Chevrolet;Model:Colorado,Small truck,3,0,0,,0,59.9,375,2,21.0
-TOY-COROLLA-E140,Toyota,Corolla,2009-2013,Year:2011;Make:Toyota;Model:Corolla,Very high volume,3,0,0,,0,53.9,444,3,20.7
-INF-G37-V36,Infiniti,G37/G25,2008-2013,Year:2010;Make:Infiniti;Model:G37,Enthusiast; interior handle chrome peeling,2,0,2,,0,42.7,0,3,17.3
-INF-G35-V35,Infiniti,G35,2003-2006,Year:2005;Make:Infiniti;Model:G35,Enthusiast,3,0,3,,0,42.7,0,2,15.8
-HON-ODYSSEY-4,Honda,Odyssey,2011-2017,Year:2013;Make:Honda;Model:Odyssey,Minivan,2,0,1,,0,50.7,142,0,15.2
-MAZ-MX5-NB,Mazda,MX-5 Miata,1999-2005,Year:2001;Make:Mazda;Model:MX-5 Miata,"Enthusiast, aging interiors",4,0,4,,0,43.7,0,0,13.1
+gen_id,make,model,years,ebay_compat,why,components_tested,conditional_buys,research_required,best_components,net_per_donor_real,max_component_score,total_used_listings,chesterfield_count_2026_12_07,components_planned,research_status,segment,coverage_priority_rank,opportunity_rating
+TOY-TACOMA-N200,Toyota,Tacoma,2005-2015,Year:2010;Make:Toyota;Model:Tacoma,"Cult truck, high used values, owners repair",8,4,1,OEM jack / tool kit ($86.41); Climate/heater control panel ($61.09); Glove box assembly/door ($46.84); Overhead console ($42.54),236.88,82.0,692,1,8,RESEARCHED: 8/8 components tested,truck-small,211,66.1
+JEEP-TJ,Jeep,Wrangler,1997-2006,Year:2002;Make:Jeep;Model:Wrangler,Huge enthusiast market,4,2,0,Center console lid / armrest ($94.7); Sun visor ($23.69),118.39,80.5,305,0,4,not in yard,,,63.6
+HON-ACCORD-7,Honda,Accord,2003-2007,Year:2005;Make:Honda;Model:Accord,Huge volume; climate display failures,5,1,3,Climate/heater control panel ($35.29),35.29,69.6,666,32,7,"PARTIAL: 5/7 components tested, 2 queued",car-mid,34,62.6
+FOR-F150-13,Ford,F-150,2015-2020,Year:2017;Make:Ford;Model:F-150,Best-selling vehicle in US,3,2,0,Center console lid / armrest ($80.66); Third brake light (CHMSL) ($29.54),110.2,86.1,358,0,3,not in yard,,,62.6
+FOR-SD-2,Ford,F-250/F-350 Super Duty,2008-2016,Year:2012;Make:Ford;Model:F-250 Super Duty,Work trucks kept forever,4,2,0,Center console lid / armrest ($80.66); Overhead console ($24.06),104.72,83.9,358,1,4,RESEARCHED: 4/4 components tested,truck-full,169,61.6
+GM-GMT800-SUV,Chevrolet/GMC,Tahoe/Suburban/Yukon,2000-2006,Year:2004;Make:Chevrolet;Model:Tahoe,Full-size SUVs,4,1,1,Sun visor ($26.37),26.37,74.8,433,22,8,"PARTIAL: 4/8 components tested, 4 queued",suv,3,61.2
+RAM-DR,Dodge,Ram 1500,2002-2008,Year:2005;Make:Dodge;Model:Ram 1500,Very common truck,6,2,0,Center console lid / armrest ($35.02); Overhead console ($22.01),57.03,80.7,556,12,8,"PARTIAL: 6/8 components tested, 2 queued",truck-full,30,61.2
+HON-PILOT-2,Honda,Pilot,2009-2015,Year:2012;Make:Honda;Model:Pilot,3-row SUV,4,2,1,Center console lid / armrest ($52.59); Master power window switch (driver) ($29.61),82.2,95.3,349,3,4,RESEARCHED: 4/4 components tested,suv,176,60.5
+HON-ACCORD-8,Honda,Accord,2008-2012,Year:2010;Make:Honda;Model:Accord,Huge volume; master switch failures,5,1,1,Center console lid / armrest ($24.51),24.51,75.1,558,19,6,"PARTIAL: 5/6 components tested, 1 queued",car-mid,56,59.2
+RAM-DS,Ram,1500,2009-2018,Year:2013;Make:Ram;Model:1500,Very common truck,4,2,1,Center console lid / armrest ($70.14); Overhead console ($29.54),99.68,82.0,318,0,4,not in yard,,,57.8
+MAZ-MX5-NC,Mazda,MX-5 Miata,2006-2015,Year:2009;Make:Mazda;Model:MX-5 Miata,Enthusiast,4,2,1,Sun visor ($55.08); Master power window switch (driver) ($36.7),91.78,89.5,156,0,4,not in yard,,,57.4
+NIS-ALTIMA-4,Nissan,Altima,2007-2012,Year:2009;Make:Nissan;Model:Altima,Huge fleet/rental volume,4,0,2,,0,72.1,532,28,5,"PARTIAL: 4/5 components tested, 1 queued",car-mid,2,51.6
+HON-CIVIC-8,Honda,Civic,2006-2011,Year:2008;Make:Honda;Model:Civic,Huge volume; enthusiast + commuters,5,0,1,,0,71.1,688,21,5,RESEARCHED: 5/5 components tested,car-compact,52,51.3
+DOD-RT,Dodge/Chrysler,Grand Caravan/Town & Country,2008-2016,Year:2012;Make:Dodge;Model:Grand Caravan,Minivan volume,5,0,1,,0,70.3,554,24,7,"PARTIAL: 5/7 components tested, 2 queued",minivan,10,51.1
+NIS-ALTIMA-5,Nissan,Altima,2013-2018,Year:2015;Make:Nissan;Model:Altima,Huge volume,2,0,0,,0,68.5,297,27,4,"PARTIAL: 2/4 components tested, 2 queued",car-mid,22,50.5
+CHR-LX,Chrysler/Dodge,300/Charger/Magnum,2005-2010,Year:2007;Make:Chrysler;Model:300,Common,3,0,1,,0,67.2,323,24,5,"PARTIAL: 3/5 components tested, 2 queued",car-full,45,50.2
+TOY-RAV4-XA30,Toyota,RAV4,2006-2012,Year:2009;Make:Toyota;Model:RAV4,Popular CUV; visor hinge complaints,5,1,2,Spare tire cover ($68.12),68.12,76.1,438,3,5,RESEARCHED: 5/5 components tested,cuv,124,50.0
+GM-IMPALA-9,Chevrolet,Impala,2006-2013,Year:2009;Make:Chevrolet;Model:Impala,Fleet volume,3,0,0,,0,64.9,562,24,5,"PARTIAL: 3/5 components tested, 2 queued",car-full,9,49.5
+GM-GMT800,Chevrolet/GMC,Silverado/Sierra 1500,1999-2006,Year:2004;Make:Chevrolet;Model:Silverado 1500,Massive fleet still on road,11,1,2,Sun visor ($23.28),23.28,76.6,1608,12,14,"PARTIAL: 11/14 components tested, 3 queued",truck-full,6,48.7
+JEEP-WK2,Jeep,Grand Cherokee,2011-2021,Year:2014;Make:Jeep;Model:Grand Cherokee,Common,3,1,1,Center console lid / armrest ($38.54),38.54,82.5,310,7,4,"PARTIAL: 3/4 components tested, 1 queued",suv,14,48.1
+FOR-FUSION-1,Ford,Fusion,2010-2012,Year:2011;Make:Ford;Model:Fusion,Very common,3,0,1,,0,58.6,414,24,4,"PARTIAL: 3/4 components tested, 1 queued",car-mid,47,47.6
+GM-LAMBDA,Chevrolet/GMC/Buick,Traverse/Acadia/Enclave,2007-2017,Year:2012;Make:GMC;Model:Acadia,3-row CUV,4,0,1,,0,57.2,386,34,6,"PARTIAL: 4/6 components tested, 2 queued",cuv,32,47.2
+LEX-GX470,Lexus,GX470,2003-2009,Year:2006;Make:Lexus;Model:GX470,Enthusiast overlanders,3,2,0,Sun visor ($33.88); Master power window switch (driver) ($33.34),67.22,80.3,252,0,3,not in yard,,,46.5
+HON-CIVIC-7,Honda,Civic,2001-2005,Year:2003;Make:Honda;Model:Civic,Old but numerous,2,0,0,,0,54.1,226,22,4,"PARTIAL: 2/4 components tested, 2 queued",car-compact,49,46.2
+GM-EQUINOX-2,Chevrolet/GMC,Equinox/Terrain,2010-2017,Year:2013;Make:Chevrolet;Model:Equinox,Very common CUV,3,0,2,,0,53.5,265,33,4,"PARTIAL: 3/4 components tested, 1 queued",cuv,20,46.0
+GM-MALIBU-7,Chevrolet,Malibu,2008-2012,Year:2010;Make:Chevrolet;Model:Malibu,Common,2,0,0,,0,50.0,344,20,4,"PARTIAL: 2/4 components tested, 2 queued",car-mid,8,45.0
+VW-MK5,Volkswagen,Jetta/Golf/GTI Mk5-6,2005-2014,Year:2009;Make:Volkswagen;Model:Jetta,Common,3,0,0,,0,49.9,388,22,5,"PARTIAL: 3/5 components tested, 2 queued",car-compact,51,45.0
+FOR-EXPLORER-3,Ford,Explorer,2002-2005,Year:2004;Make:Ford;Model:Explorer,Very common,4,0,1,,0,59.7,571,18,6,"PARTIAL: 4/6 components tested, 2 queued",suv,17,44.9
+TOY-SIENNA-XL30,Toyota,Sienna,2011-2020,Year:2014;Make:Toyota;Model:Sienna,Minivan,2,1,0,Sliding door handle (minivan) ($49.69),49.69,84.0,154,2,3,"PARTIAL: 2/3 components tested, 1 queued",minivan,141,44.8
+HON-CRV-4,Honda,CR-V,2012-2016,Year:2014;Make:Honda;Model:CR-V,Very common,4,2,1,Sun visor ($37.59); Master power window switch (driver) ($21.1),58.69,83.7,545,0,4,not in yard,,,44.7
+FOR-EXPLORER-5,Ford,Explorer,2011-2019,Year:2015;Make:Ford;Model:Explorer,Very common,3,1,1,Center console lid / armrest ($41.69),41.69,83.9,236,3,6,"PARTIAL: 3/6 components tested, 3 queued",suv,120,43.6
+GM-GMT360,Chevrolet/GMC,Trailblazer/Envoy,2002-2009,Year:2005;Make:Chevrolet;Model:Trailblazer,Known master switch & HVAC failures,4,0,0,,0,64.1,459,16,6,"PARTIAL: 4/6 components tested, 2 queued",suv,12,43.2
+TOY-CAMRY-XV40,Toyota,Camry,2007-2011,Year:2009;Make:Toyota;Model:Camry,#1 US car for years; huge salvage supply,5,0,1,,0,68.4,761,15,5,RESEARCHED: 5/5 components tested,car-mid,38,43.0
+TOY-CAMRY-XV50,Toyota,Camry,2012-2014,Year:2013;Make:Toyota;Model:Camry,Very high volume,3,1,1,Center console lid / armrest ($45.56),45.56,86.0,333,1,4,"PARTIAL: 3/4 components tested, 1 queued",car-mid,119,42.5
+HON-ELEMENT,Honda,Element,2003-2011,Year:2007;Make:Honda;Model:Element,"Cult following, discontinued",3,1,1,Sun visor ($38.37),38.37,85.0,284,2,3,RESEARCHED: 3/3 components tested,cuv,234,41.3
+HYU-SONATA-6,Hyundai,Sonata,2011-2014,Year:2012;Make:Hyundai;Model:Sonata,High volume,2,0,0,,0,56.1,371,16,4,"PARTIAL: 2/4 components tested, 2 queued",car-mid,33,40.8
+FOR-RANGER-3,Ford,Ranger,1998-2011,Year:2005;Make:Ford;Model:Ranger,"Cult small truck, discontinued",4,0,0,,0,57.5,474,15,6,"PARTIAL: 4/6 components tested, 2 queued",truck-small,36,39.8
+FOR-MUSTANG-S197,Ford,Mustang,2005-2009,Year:2007;Make:Ford;Model:Mustang,Enthusiast,5,1,1,Center console lid / armrest ($28.54),28.54,75.5,729,5,5,RESEARCHED: 5/5 components tested,car-sport,145,39.7
+FOR-SD-1,Ford,F-250/F-350 Super Duty,1999-2007,Year:2004;Make:Ford;Model:F-250 Super Duty,Work trucks kept forever,5,1,2,Sun visor ($20.05),20.05,74.3,683,7,6,"PARTIAL: 5/6 components tested, 1 queued",truck-full,85,39.5
+BMW-E90,BMW,3 Series E90,2006-2011,Year:2008;Make:BMW;Model:328i,Door pull trim breaks,3,0,0,,0,50.1,471,16,6,"PARTIAL: 3/6 components tested, 3 queued",car-lux,11,39.0
+FOR-EDGE-1,Ford,Edge,2007-2014,Year:2010;Make:Ford;Model:Edge,Common CUV,2,0,1,,0,49.1,128,16,5,"PARTIAL: 2/5 components tested, 3 queued",cuv,61,38.7
+GM-GMT900-SUV,Chevrolet/GMC,Tahoe/Suburban/Yukon,2007-2014,Year:2010;Make:Chevrolet;Model:Tahoe,Full-size SUVs,5,1,1,Center console lid / armrest ($21.74),21.74,74.9,760,6,5,RESEARCHED: 5/5 components tested,suv,89,38.7
+TOY-4RUNNER-N210,Toyota,4Runner,2003-2009,Year:2006;Make:Toyota;Model:4Runner,"Enthusiast SUV, long-lived",4,1,2,Center console lid / armrest ($33.17),33.17,86.6,475,1,4,RESEARCHED: 4/4 components tested,suv,171,38.5
+DOD-CHALLENGER-3,Dodge,Challenger,2008-2014,Year:2011;Make:Dodge;Model:Challenger,Enthusiast,3,1,2,Sun visor ($41.21),41.21,81.7,384,0,3,not in yard,,,38.2
+JEEP-MK,Jeep,Patriot/Compass,2007-2017,Year:2012;Make:Jeep;Model:Patriot,Common,2,0,0,,0,51.8,386,15,3,"PARTIAL: 2/3 components tested, 1 queued",cuv,88,38.0
+FOR-ESCAPE-2,Ford,Escape,2008-2012,Year:2010;Make:Ford;Model:Escape,Very common,3,0,0,,0,56.3,405,14,4,"PARTIAL: 3/4 components tested, 1 queued",cuv,40,37.9
+TOY-TUNDRA-XK50,Toyota,Tundra,2007-2013,Year:2010;Make:Toyota;Model:Tundra,Full-size truck,4,1,2,Center console lid / armrest ($35.54),35.54,80.8,387,0,4,not in yard,,,36.1
+SUB-OUTBACK-4,Subaru,Outback/Legacy,2010-2014,Year:2012;Make:Subaru;Model:Outback,"Loyal owners, high miles",4,0,2,,0,69.1,399,10,4,RESEARCHED: 4/4 components tested,car-mid,158,35.7
+HON-ODYSSEY-3,Honda,Odyssey,2005-2010,Year:2007;Make:Honda;Model:Odyssey,Minivan; sliding door handle failures,4,0,0,,0,58.7,439,12,5,"PARTIAL: 4/5 components tested, 1 queued",minivan,96,35.6
+HON-CRV-2,Honda,CR-V,2002-2006,Year:2004;Make:Honda;Model:CR-V,Very common; picnic table,4,1,1,Cargo floor / picnic table ($31.27),31.27,68.6,201,3,4,RESEARCHED: 4/4 components tested,cuv,175,35.5
+TOY-HIGHLANDER-XU40,Toyota,Highlander,2008-2013,Year:2010;Make:Toyota;Model:Highlander,Popular 3-row,4,1,1,Sun visor ($23.62),23.62,76.5,472,3,4,RESEARCHED: 4/4 components tested,cuv,123,35.3
+FOR-ESCAPE-3,Ford,Escape,2013-2019,Year:2015;Make:Ford;Model:Escape,Very common,2,0,1,,0,47.5,165,14,5,"PARTIAL: 2/5 components tested, 3 queued",cuv,41,35.2
+MB-W163,Mercedes-Benz,ML W163,1998-2005,Year:2002;Make:Mercedes-Benz;Model:ML320,Cupholder/handle failures,3,1,0,Cup holder ($32.49),32.49,75.1,181,1,3,RESEARCHED: 3/3 components tested,suv,253,34.9
+HYU-SANTAFE-2,Hyundai,Santa Fe,2007-2012,Year:2009;Make:Hyundai;Model:Santa Fe,Common,2,0,1,,0,65.1,124,10,3,"PARTIAL: 2/3 components tested, 1 queued",cuv,101,34.5
+BMW-E46,BMW,3 Series E46,1999-2006,Year:2003;Make:BMW;Model:325i,Enthusiast; cupholders & door pulls break,5,0,0,,0,50.8,532,12,6,"PARTIAL: 5/6 components tested, 1 queued",car-lux,59,33.2
+JEEP-WK,Jeep,Grand Cherokee,2005-2010,Year:2007;Make:Jeep;Model:Grand Cherokee,Common,3,0,1,,0,63.5,261,9,5,"PARTIAL: 3/5 components tested, 2 queued",suv,55,32.5
+ACU-MDX-2,Acura,MDX,2007-2013,Year:2010;Make:Acura;Model:MDX,Luxury 3-row,2,1,1,Master power window switch (driver) ($25.12),25.12,70.1,166,2,3,"PARTIAL: 2/3 components tested, 1 queued",suv,228,32.4
+HYU-ELANTRA-5,Hyundai,Elantra,2011-2016,Year:2013;Make:Hyundai;Model:Elantra,High volume,2,0,0,,0,57.9,280,10,4,"PARTIAL: 2/4 components tested, 2 queued",car-compact,73,32.4
+TOY-SIENNA-XL20,Toyota,Sienna,2004-2010,Year:2007;Make:Toyota;Model:Sienna,Minivan; sliding door handle breakage,4,0,1,,0,62.7,445,9,5,"PARTIAL: 4/5 components tested, 1 queued",minivan,77,32.3
+JEEP-WJ,Jeep,Grand Cherokee,1999-2004,Year:2002;Make:Jeep;Model:Grand Cherokee,Known master switch failures,4,0,1,,0,56.9,503,10,5,"PARTIAL: 4/5 components tested, 1 queued",suv,102,32.1
+FOR-EXPEDITION-2,Ford,Expedition,2003-2006,Year:2005;Make:Ford;Model:Expedition,Full-size SUV,2,0,1,,0,66.8,233,8,5,"PARTIAL: 2/5 components tested, 3 queued",suv,114,32.0
+FOR-F150-11,Ford,F-150,2004-2008,Year:2006;Make:Ford;Model:F-150,Best-selling vehicle in US,9,0,1,,0,64.2,1217,8,9,RESEARCHED: 9/9 components tested,truck-full,81,31.3
+GM-CAMARO-5,Chevrolet,Camaro,2010-2015,Year:2012;Make:Chevrolet;Model:Camaro,Enthusiast,3,1,2,Center console lid / armrest ($25.2),25.2,75.4,386,0,3,not in yard,,,31.0
+VW-MK4,Volkswagen,Jetta/Golf/GTI Mk4,1999-2005,Year:2003;Make:Volkswagen;Model:Jetta,Famous cupholder/handle failures; enthusiasts,4,0,1,,0,77.9,445,5,5,"PARTIAL: 4/5 components tested, 1 queued",car-compact,60,30.9
+TOY-RAV4-XA40,Toyota,RAV4,2013-2018,Year:2015;Make:Toyota;Model:RAV4,Popular CUV; visor breakage widely reported,3,1,1,Sun visor ($24.68),24.68,75.4,272,0,3,not in yard,,,30.8
+GM-K2XX,Chevrolet/GMC,Silverado/Sierra 1500,2014-2018,Year:2016;Make:Chevrolet;Model:Silverado 1500,Massive fleet,3,1,1,Center console lid / armrest ($22.4),22.4,72.7,422,1,3,RESEARCHED: 3/3 components tested,truck-full,167,30.8
+FOR-FOCUS-3,Ford,Focus,2012-2018,Year:2015;Make:Ford;Model:Focus,DPS6 PowerShift TCM (7M5) failure is notorious; door latch recall; SYNC/MyFord display,0,0,0,,0,0,0,30,5,QUEUED: 0/5 components tested (needs API run),car-compact,1,30.0
+FOR-FUSION-2,Ford,Fusion/MKZ,2013-2020,Year:2016;Make:Ford;Model:Fusion,SYNC/APIM + display failures; shifter knob (rotary on MKZ); HVAC panel; door latch,0,0,0,,0,0,0,21,5,QUEUED: 0/5 components tested (needs API run),car-mid,21,30.0
+GM-GMT400,Chevrolet/GMC,"C/K 1500-3500, Suburban, Tahoe, Yukon (OBS)",1988-1999,Year:1993;Make:Chevrolet;Model:K1500,"OBS Chevy enthusiast market; interior trim, HVAC, door handles, cluster, glove box, headlight switch",0,0,0,,0,0,0,30,7,QUEUED: 0/7 components tested (needs API run),truck-full,39,30.0
+GM-GMT325,Chevrolet/GMC,S-10/Sonoma/Blazer/Jimmy,1994-2005,Year:1999;Make:Chevrolet;Model:S10,"Huge small-truck fleet + enthusiasts; HVAC, interior door handles, cluster, 4WD switch, glove box",0,0,0,,0,0,0,32,7,QUEUED: 0/7 components tested (needs API run),truck-small,7,30.0
+GM-CRUZE-1,Chevrolet,Cruze/Verano,2011-2016,Year:2013;Make:Chevrolet;Model:Cruze,HVAC control panel button failures; radio/display; BCM; master switch; cluster,0,0,0,,0,0,0,31,5,QUEUED: 0/5 components tested (needs API run),car-compact,15,30.0
+GM-DELTA-1,Chevrolet/Saturn/Pontiac,Cobalt/HHR/Ion/G5,2003-2011,Year:2007;Make:Chevrolet;Model:Cobalt,Ignition switch (recall); EPS motor; HVAC; HHR interior door handles,0,0,0,,0,0,0,24,5,QUEUED: 0/5 components tested (needs API run),car-compact,18,30.0
+DOD-DAKOTA-2,Dodge,Dakota/Durango,1997-2003,Year:2000;Make:Dodge;Model:Dakota,Instrument cluster failures (gauges); HVAC; overhead console; master switch; door handles,0,0,0,,0,0,0,20,5,QUEUED: 0/5 components tested (needs API run),truck-small,42,30.0
+DOD-NS-RS,Dodge/Chrysler,Caravan/Grand Caravan/Town & Country,1996-2007,Year:2001;Make:Dodge;Model:Grand Caravan,Sliding door handles & motors; overhead console (EVIC); HVAC; master switch,0,0,0,,0,0,0,24,5,QUEUED: 0/5 components tested (needs API run),minivan,46,30.0
+HON-ACCORD-6,Honda,Accord,1998-2002,Year:2000;Make:Honda;Model:Accord,"Big yard count; master switch, HVAC, cluster, door handles",0,0,0,,0,0,0,20,5,QUEUED: 0/5 components tested (needs API run),car-mid,53,30.0
+NIS-SENTRA-B16,Nissan,Sentra,2007-2012,Year:2009;Make:Nissan;Model:Sentra,"Big yard count; HVAC, master switch, cluster, BCM",0,0,0,,0,0,0,26,5,QUEUED: 0/5 components tested (needs API run),car-compact,43,30.0
+NIS-FRONTIER-D40,Nissan,Frontier/Xterra,2005-2015,Year:2010;Make:Nissan;Model:Frontier,Long-running truck,4,1,2,Overhead console ($22.66),22.66,69.4,418,1,4,RESEARCHED: 4/4 components tested,truck-small,170,29.9
+HON-PILOT-1,Honda,Pilot,2003-2008,Year:2006;Make:Honda;Model:Pilot,3-row SUV,4,0,1,,0,54.4,307,9,4,RESEARCHED: 4/4 components tested,suv,111,29.8
+MB-W164,Mercedes-Benz,ML W164,2006-2011,Year:2008;Make:Mercedes-Benz;Model:ML350,Common,2,1,0,Cup holder ($20.98),20.98,71.1,283,1,3,"PARTIAL: 2/3 components tested, 1 queued",suv,254,29.8
+DOD-DURANGO-2,Dodge,Durango/Dakota,2004-2009,Year:2006;Make:Dodge;Model:Durango,Common,2,0,0,,0,49.1,285,10,4,"PARTIAL: 2/4 components tested, 2 queued",suv,155,29.7
+TOY-PRIUS-XW30,Toyota,Prius,2010-2015,Year:2012;Make:Toyota;Model:Prius,Hybrid volume,3,0,1,,0,77.6,136,4,5,"PARTIAL: 3/5 components tested, 2 queued",car-compact,163,29.3
+VOL-XC90-1,Volvo,XC90,2003-2014,Year:2008;Make:Volvo;Model:XC90,Long-lived,3,0,3,,0,62.6,162,7,4,"PARTIAL: 3/4 components tested, 1 queued",suv,129,29.3
+NIS-ROGUE-1,Nissan,Rogue,2008-2013,Year:2010;Make:Nissan;Model:Rogue,Popular CUV,2,0,1,,0,51.7,113,9,4,"PARTIAL: 2/4 components tested, 2 queued",cuv,28,29.0
+TOY-PRIUS-XW20,Toyota,Prius,2004-2009,Year:2007;Make:Toyota;Model:Prius,High mileage fleet; hybrid owners keep cars,3,0,0,,0,56.5,153,8,5,"PARTIAL: 3/5 components tested, 2 queued",car-compact,24,28.9
+GM-GMT900,Chevrolet/GMC,Silverado/Sierra 1500,2007-2013,Year:2010;Make:Chevrolet;Model:Silverado 1500,Massive fleet still on road,10,0,4,,0,71.0,1422,5,11,"PARTIAL: 10/11 components tested, 1 queued",truck-full,69,28.8
+JEEP-JK,Jeep,Wrangler,2007-2018,Year:2012;Make:Jeep;Model:Wrangler,Huge enthusiast market,7,1,2,Center console lid / armrest ($24.5),24.5,67.7,1026,0,7,not in yard,,,28.5
+FOR-ESCAPE-1,Ford,Escape/Mariner/Tribute,2001-2007,Year:2004;Make:Ford;Model:Escape,HVAC blower switch; master switch; 4WD coupling; interior handles,0,0,0,,0,0,0,19,4,QUEUED: 0/4 components tested (needs API run),cuv,29,28.5
+GM-VAN,Chevrolet/GMC,Express/Savana (and G-Series),1985-2014,Year:1999;Make:Chevrolet;Model:Express 1500,"Fleet vans; door handles, HVAC, cluster, master switch",0,0,0,,0,0,0,19,5,QUEUED: 0/5 components tested (needs API run),van,78,28.5
+NIS-VERSA-1,Nissan,Versa/Versa Note/Cube,2007-2019,Year:2013;Make:Nissan;Model:Versa,"Fleet/rental volume; HVAC, master switch, radio",0,0,0,,0,0,0,19,3,QUEUED: 0/3 components tested (needs API run),car-compact,57,28.5
+JEEP-KJ,Jeep,Liberty,2002-2007,Year:2005;Make:Jeep;Model:Liberty,Known window switch failures,3,0,0,,0,49.0,307,9,4,"PARTIAL: 3/4 components tested, 1 queued",suv,108,28.2
+HON-CRV-3,Honda,CR-V,2007-2011,Year:2009;Make:Honda;Model:CR-V,Very common,5,0,5,,0,72.9,451,4,5,RESEARCHED: 5/5 components tested,cuv,104,27.9
+MAZ-3-BK,Mazda,Mazda3,2004-2009,Year:2007;Make:Mazda;Model:3,Common; HVAC knob issues,3,0,0,,0,57.4,183,7,3,RESEARCHED: 3/3 components tested,car-compact,87,27.7
+MB-W203,Mercedes-Benz,C-Class W203,2001-2007,Year:2004;Make:Mercedes-Benz;Model:C230,Common,3,0,1,,0,59.9,197,6,5,"PARTIAL: 3/5 components tested, 2 queued",car-lux,186,27.0
+FOR-ESERIES,Ford,E-150/E-250/E-350,1992-2014,Year:2003;Make:Ford;Model:E-350 Super Duty,"Fleet/upfitter vans kept forever; door handles, HVAC, master switch, cluster",0,0,0,,0,0,0,18,5,QUEUED: 0/5 components tested (needs API run),van,79,27.0
+GM-EQUINOX-1,Chevrolet/Pontiac/Saturn,Equinox/Torrent/Vue,2002-2009,Year:2005;Make:Chevrolet;Model:Equinox,HVAC; cluster; master switch; Vue interior,0,0,0,,0,0,0,18,4,QUEUED: 0/4 components tested (needs API run),cuv,58,27.0
+HYU-ACCENT,Hyundai/Kia,Accent/Rio,2006-2017,Year:2011;Make:Hyundai;Model:Accent,Low-value commuter; HVAC,0,0,0,,0,0,0,18,2,QUEUED: 0/2 components tested (needs API run),car-compact,80,27.0
+ACU-TL-3,Acura,TL,2004-2008,Year:2006;Make:Acura;Model:TL,Enthusiast; climate display failures,3,0,1,,0,58.4,415,6,5,"PARTIAL: 3/5 components tested, 2 queued",car-lux,183,26.5
+LEX-ES-XV40,Lexus,ES350,2007-2012,Year:2009;Make:Lexus;Model:ES350,Luxury sedan,2,0,0,,0,60.3,318,5,3,"PARTIAL: 2/3 components tested, 1 queued",car-lux,149,25.6
+SUB-FORESTER-3,Subaru,Forester,2009-2013,Year:2011;Make:Subaru;Model:Forester,Loyal owners,3,0,3,,0,70.3,281,3,4,"PARTIAL: 3/4 components tested, 1 queued",cuv,217,25.6
+TOY-CAMRY-XV30,Toyota,Camry/Solara,2002-2006,Year:2004;Make:Toyota;Model:Camry,"Biggest Camry gen in the yard; master switch, HVAC, JBL amp, console lid, visor",0,0,0,,0,0,0,17,6,QUEUED: 0/6 components tested (needs API run),car-mid,31,25.5
+LEX-RX-XU30,Lexus,RX330/RX350,2004-2009,Year:2007;Make:Lexus;Model:RX350,"Luxury CUV, dealer parts expensive",4,0,3,,0,73.1,311,2,4,RESEARCHED: 4/4 components tested,cuv,139,24.9
+KIA-OPTIMA-3,Kia,Optima,2011-2015,Year:2013;Make:Kia;Model:Optima,High volume,1,0,0,,0,55.7,149,5,3,"PARTIAL: 1/3 components tested, 2 queued",car-mid,70,24.2
+FOR-FIESTA-6,Ford,Fiesta,2011-2019,Year:2015;Make:Ford;Model:Fiesta,Same DPS6 PowerShift TCM failure as Focus; SYNC module,0,0,0,,0,0,0,16,4,QUEUED: 0/4 components tested (needs API run),car-compact,13,24.0
+FOR-F150-9,Ford,F-150/F-250/F-350 (OBS),1987-1996,Year:1991;Make:Ford;Model:F-150,"OBS Ford enthusiast market; interior trim, HVAC, door handles, cluster, headlight switch",0,0,0,,0,0,0,16,5,QUEUED: 0/5 components tested (needs API run),truck-full,62,24.0
+FOR-F150-10,Ford,F-150/F-150 Heritage,1997-2004,Year:2000;Make:Ford;Model:F-150,Huge fleet; interior door handle breakage; cluster odometer; 4WD dial; overhead console; HVAC,0,0,0,,0,0,0,16,8,QUEUED: 0/8 components tested (needs API run),truck-full,26,24.0
+TOY-COROLLA-E140,Toyota,Corolla,2009-2013,Year:2011;Make:Toyota;Model:Corolla,Very high volume,3,0,0,,0,53.9,444,5,3,RESEARCHED: 3/3 components tested,car-compact,98,23.7
+VW-BEETLE-1,Volkswagen,New Beetle,1998-2010,Year:2004;Make:Volkswagen;Model:Beetle,Cult,2,0,0,,0,51.9,179,5,3,"PARTIAL: 2/3 components tested, 1 queued",car-compact,196,23.1
+SUB-IMPREZA-3,Subaru,Impreza/WRX,2008-2014,Year:2011;Make:Subaru;Model:Impreza,Enthusiast,3,0,0,,0,70.4,338,1,5,"PARTIAL: 3/5 components tested, 2 queued",car-compact,245,22.6
+NIS-PATHFINDER-R51,Nissan,Pathfinder,2005-2012,Year:2008;Make:Nissan;Model:Pathfinder,SUV,2,0,0,,0,60.0,213,3,2,RESEARCHED: 2/2 components tested,suv,178,22.5
+FOR-TAURUS-4,Ford,Taurus/Sable,1996-2007,Year:2001;Make:Ford;Model:Taurus,Interior door handles break; HVAC; instrument cluster; ignition,0,0,0,,0,0,0,15,4,QUEUED: 0/4 components tested (needs API run),car-full,5,22.5
+FOR-PANTHER,Ford/Mercury,Crown Victoria/Grand Marquis,1992-2011,Year:2001;Make:Mercury;Model:Grand Marquis,Shared platform x3; HVAC (auto climate) failures; power seat & lock switches; keypad; cluster; police/livery fleet demand,0,0,0,,0,0,0,15,6,QUEUED: 0/6 components tested (needs API run),car-full,4,22.5
+DOD-CALIBER-DART,Dodge/Jeep,Caliber/Dart/Journey,2007-2020,Year:2013;Make:Dodge;Model:Journey,Uconnect display; TIPM; HVAC,0,0,0,,0,0,0,15,4,QUEUED: 0/4 components tested (needs API run),car-compact,35,22.5
+TOY-CAMRY-XV20,Toyota,Camry/Solara,1997-2001,Year:1999;Make:Toyota;Model:Camry,"Very high volume; master switch, HVAC, cluster, interior handles, glove box",0,0,0,,0,0,0,15,5,QUEUED: 0/5 components tested (needs API run),car-mid,37,22.5
+KIA-SOUL-1,Kia,Soul,2010-2013,Year:2011;Make:Kia;Model:Soul,Common,2,0,0,,0,58.8,277,3,2,RESEARCHED: 2/2 components tested,car-compact,216,22.1
+INF-G35-V35,Infiniti,G35,2003-2006,Year:2005;Make:Infiniti;Model:G35,Enthusiast,3,0,3,,0,42.7,0,6,4,"PARTIAL: 3/4 components tested, 1 queued",car-lux,133,21.8
+BMW-E53,BMW,X5 E53,2000-2006,Year:2003;Make:BMW;Model:X5,Enthusiast,2,0,1,,0,62.5,252,2,2,RESEARCHED: 2/2 components tested,suv,247,21.8
+FOR-F150-12,Ford,F-150,2009-2014,Year:2011;Make:Ford;Model:F-150,Best-selling vehicle in US,8,0,3,,0,66.9,1041,1,9,"PARTIAL: 8/9 components tested, 1 queued",truck-full,168,21.6
+AUD-A4-B67,Audi,A4,2002-2008,Year:2005;Make:Audi;Model:A4,Enthusiast; HVAC display failures,3,0,0,,0,50.2,303,4,3,RESEARCHED: 3/3 components tested,car-lux,199,21.1
+GM-COLORADO-1,Chevrolet/GMC,Colorado/Canyon,2004-2012,Year:2008;Make:Chevrolet;Model:Colorado,Small truck,3,0,0,,0,59.9,375,2,5,"PARTIAL: 3/5 components tested, 2 queued",truck-small,230,21.0
+FOR-FUSION-0,Ford,Fusion/Milan/Zephyr,2006-2009,Year:2007;Make:Ford;Model:Fusion,Interior door handles; HVAC; master switch,0,0,0,,0,0,0,14,4,QUEUED: 0/4 components tested (needs API run),car-mid,64,21.0
+FOR-TAURUS-5,Ford,Taurus/Five Hundred/Freestyle/Sable,2005-2009,Year:2007;Make:Ford;Model:Taurus,HVAC; master switch; keypad,0,0,0,,0,0,0,14,3,QUEUED: 0/3 components tested (needs API run),car-full,130,21.0
+NIS-MURANO-Z50,Nissan,Murano,2003-2007,Year:2005;Make:Nissan;Model:Murano,CUV,2,0,0,,0,52.9,265,3,4,"PARTIAL: 2/4 components tested, 2 queued",cuv,177,20.4
+FOR-FOCUS-1,Ford,Focus,2000-2007,Year:2003;Make:Ford;Model:Focus,Ignition lock cylinder seizes; HVAC blower switch; interior door handles; cluster,0,0,0,,0,0,0,13,5,QUEUED: 0/5 components tested (needs API run),car-compact,16,19.5
+FOR-FOCUS-2,Ford,Focus,2008-2011,Year:2009;Make:Ford;Model:Focus,SYNC v1 module; door handles; HVAC control,0,0,0,,0,0,0,13,4,QUEUED: 0/4 components tested (needs API run),car-compact,95,19.5
+GM-JBODY,Chevrolet/Pontiac,Cavalier/Sunfire,1995-2005,Year:2000;Make:Chevrolet;Model:Cavalier,"Cheap, numerous; cluster, HVAC, door handles",0,0,0,,0,0,0,13,3,QUEUED: 0/3 components tested (needs API run),car-compact,66,19.5
+NIS-SENTRA-B15,Nissan,Sentra,2000-2006,Year:2003;Make:Nissan;Model:Sentra,"SE-R/Spec-V enthusiasts; HVAC, master switch, cluster",0,0,0,,0,0,0,13,3,QUEUED: 0/3 components tested (needs API run),car-compact,67,19.5
+FOR-EXPLORER-2,Ford,Explorer/Mountaineer,1995-2001,Year:1998;Make:Ford;Model:Explorer,Overhead console w/ compass; keypad; 4WD switch; HVAC; interior handles,0,0,0,,0,0,0,12,6,QUEUED: 0/6 components tested (needs API run),suv,23,18.0
+CAD-CTS-1,Cadillac,CTS/STS/SRX,2003-2009,Year:2006;Make:Cadillac;Model:CTS,HVAC; Bose amp; nav/radio; door handles; master switch,0,0,0,,0,0,0,12,5,QUEUED: 0/5 components tested (needs API run),car-lux,137,18.0
+NIS-SENTRA-B17,Nissan,Sentra,2013-2019,Year:2016;Make:Nissan;Model:Sentra,Display/radio; HVAC; master switch,0,0,0,,0,0,0,12,3,QUEUED: 0/3 components tested (needs API run),car-compact,68,18.0
+INF-G37-V36,Infiniti,G37/G25,2008-2013,Year:2010;Make:Infiniti;Model:G37,Enthusiast; interior handle chrome peeling,2,0,2,,0,42.7,0,3,4,"PARTIAL: 2/4 components tested, 2 queued",car-lux,121,17.3
+CHR-JS,Chrysler/Dodge,Sebring/Avenger/200,2007-2014,Year:2010;Make:Chrysler;Model:200,TIPM; WIN/SKIM; HVAC; master switch,0,0,0,,0,0,0,11,3,QUEUED: 0/3 components tested (needs API run),car-mid,48,16.5
+TOY-COROLLA-E130,Toyota,Corolla/Matrix/Vibe,2003-2008,Year:2005;Make:Toyota;Model:Corolla,"Shared Corolla/Matrix/Vibe parts; master switch, HVAC, cluster",0,0,0,,0,0,0,11,4,QUEUED: 0/4 components tested (needs API run),car-compact,25,16.5
+HON-ODYSSEY-4,Honda,Odyssey,2011-2017,Year:2013;Make:Honda;Model:Odyssey,Minivan,2,0,1,,0,50.7,142,0,3,not in yard,,,15.2
+GM-IMPALA-8,Chevrolet,Impala/Monte Carlo,2000-2005,Year:2002;Make:Chevrolet;Model:Impala,Cluster; HVAC; door handles; PASSlock ignition,0,0,0,,0,0,0,10,5,QUEUED: 0/5 components tested (needs API run),car-full,27,15.0
+GM-EPSILON-1,Chevrolet/Pontiac/Saturn,Malibu/Maxx/G6/Aura,2004-2007,Year:2005;Make:Chevrolet;Model:Malibu,Power steering motor; HVAC; master switch; cluster,0,0,0,,0,0,0,10,4,QUEUED: 0/4 components tested (needs API run),car-mid,72,15.0
+GM-SMALL,Chevrolet,Aveo/Sonic/Spark,2004-2020,Year:2012;Make:Chevrolet;Model:Sonic,Low-value commuter cars; HVAC; radio,0,0,0,,0,0,0,10,3,QUEUED: 0/3 components tested (needs API run),car-compact,154,15.0
+DOD-VAN-B,Dodge,Ram Van/Wagon (B-series),1979-2003,Year:1991;Make:Dodge;Model:B1500,Old fleet vans; HVAC; door handles,0,0,0,,0,0,0,10,3,QUEUED: 0/3 components tested (needs API run),van,156,15.0
+CHR-JR,Chrysler/Dodge,Sebring/Stratus/Cirrus,1995-2006,Year:2000;Make:Dodge;Model:Stratus,HVAC; cluster; master switch,0,0,0,,0,0,0,10,3,QUEUED: 0/3 components tested (needs API run),car-mid,100,15.0
+NIS-MAXIMA-6,Nissan,Maxima,2004-2008,Year:2006;Make:Nissan;Model:Maxima,Master switch; HVAC; Bose; nav,0,0,0,,0,0,0,10,4,QUEUED: 0/4 components tested (needs API run),car-mid,157,15.0
+FOR-EXPLORER-4,Ford,Explorer/Mountaineer,2006-2010,Year:2008;Make:Ford;Model:Explorer,Liftgate switch; overhead console; HVAC; keypad,0,0,0,,0,0,0,9,5,QUEUED: 0/5 components tested (needs API run),suv,109,13.5
+GM-WBODY-OTHER,Buick,Century/Regal,1997-2005,Year:2001;Make:Buick;Model:Century,"W-body; HVAC, cluster, master switch, door handles",0,0,0,,0,0,0,9,4,QUEUED: 0/4 components tested (needs API run),car-mid,74,13.5
+LIN-TOWNCAR,Lincoln,Town Car,1990-2011,Year:2000;Make:Lincoln;Model:Town Car,"Livery fleet; auto climate control, power seat & lock switches, keypad, cluster",0,0,0,,0,0,0,9,5,QUEUED: 0/5 components tested (needs API run),car-lux,75,13.5
+GM-MALIBU-8,Chevrolet,Malibu/Regal/LaCrosse,2013-2016,Year:2014;Make:Chevrolet;Model:Malibu,Radio/HVAC faceplate; MyLink display; master switch,0,0,0,,0,0,0,9,3,QUEUED: 0/3 components tested (needs API run),car-mid,107,13.5
+HON-ODYSSEY-2,Honda,Odyssey,1999-2004,Year:2001;Make:Honda;Model:Odyssey,Sliding door handles/motors; HVAC; master switch,0,0,0,,0,0,0,9,4,QUEUED: 0/4 components tested (needs API run),minivan,110,13.5
+HYU-ELANTRA-3,Hyundai,Elantra,2001-2006,Year:2003;Make:Hyundai;Model:Elantra,Old; HVAC,0,0,0,,0,0,0,9,2,QUEUED: 0/2 components tested (needs API run),car-compact,112,13.5
+HYU-AZERA-GENESIS,Hyundai,Azera/Genesis,2006-2014,Year:2010;Make:Hyundai;Model:Genesis,Nav display; HVAC; Lexicon amp,0,0,0,,0,0,0,9,3,QUEUED: 0/3 components tested (needs API run),car-lux,198,13.5
+KIA-FORTE-SOUL,Kia,Forte/Soul/Spectra,2004-2019,Year:2011;Make:Kia;Model:Forte,(Soul legacy) HVAC; master switch; radio,0,0,0,,0,0,0,9,3,QUEUED: 0/3 components tested (needs API run),car-compact,113,13.5
+MINI-R50-R56,MINI,Cooper/Hardtop/Clubman,2002-2016,Year:2009;Make:MINI;Model:Cooper,Footwell module (R56); center speedo; electric power steering pump,0,0,0,,0,0,0,9,4,QUEUED: 0/4 components tested (needs API run),car-compact,76,13.5
+MAZ-MX5-NB,Mazda,MX-5 Miata,1999-2005,Year:2001;Make:Mazda;Model:MX-5 Miata,"Enthusiast, aging interiors",4,0,4,,0,43.7,0,0,4,not in yard,,,13.1
+FOR-RANGER-2,Ford,Ranger/B-Series,1989-1997,Year:1993;Make:Ford;Model:Ranger,Small-truck enthusiasts; HVAC; door handles; cluster,0,0,0,,0,0,0,8,4,QUEUED: 0/4 components tested (needs API run),truck-small,82,12.0
+SCI-TC-XB,Scion,tC/xB,2004-2016,Year:2010;Make:Scion;Model:tC,"Young-owner tuner market; HVAC, master switch, cluster",0,0,0,,0,0,0,8,4,QUEUED: 0/4 components tested (needs API run),car-compact,166,12.0
+NIS-MAXIMA-5,Nissan,Maxima/I30,1995-2003,Year:1999;Make:Nissan;Model:Maxima,Cluster; HVAC; Bose amp; master switch,0,0,0,,0,0,0,8,4,QUEUED: 0/4 components tested (needs API run),car-mid,117,12.0
+NIS-MAXIMA-7,Nissan,Maxima,2009-2015,Year:2012;Make:Nissan;Model:Maxima,ESCL steering lock failure (well documented); Bose amp; nav,0,0,0,,0,0,0,8,5,QUEUED: 0/5 components tested (needs API run),car-mid,44,12.0
+HYU-SONATA-5,Hyundai,Sonata,2006-2010,Year:2008;Make:Hyundai;Model:Sonata,HVAC; master switch; cluster,0,0,0,,0,0,0,8,3,QUEUED: 0/3 components tested (needs API run),car-mid,116,12.0
+HYU-ELANTRA-4,Hyundai,Elantra,2007-2010,Year:2008;Make:Hyundai;Model:Elantra,HVAC; master switch; clock spring,0,0,0,,0,0,0,8,3,QUEUED: 0/3 components tested (needs API run),car-compact,115,12.0
+MAZ-626-PROTEGE,Mazda,626/Protege/Millenia,1993-2003,Year:1998;Make:Mazda;Model:Protege,Old; low value,0,0,0,,0,0,0,8,2,QUEUED: 0/2 components tested (needs API run),car-compact,164,12.0
+VW-PASSAT-NMS,Volkswagen,Passat NMS,2012-2019,Year:2015;Make:Volkswagen;Model:Passat,Display; HVAC; master switch,0,0,0,,0,0,0,8,3,QUEUED: 0/3 components tested (needs API run),car-mid,118,12.0
+MB-W211,Mercedes-Benz,E-Class W210/W211,1996-2009,Year:2002;Make:Mercedes-Benz;Model:E350,SAM modules; door handles; master switch; climate; COMAND,0,0,0,,0,0,0,8,5,QUEUED: 0/5 components tested (needs API run),car-lux,165,12.0
+FOR-WINDSTAR,Ford,Windstar/Freestar/Monterey,1995-2007,Year:2001;Make:Ford;Model:Freestar,Sliding door handles; HVAC; overhead console,0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),minivan,181,10.5
+CAD-DEVILLE,Cadillac,DeVille/Seville,1994-2005,Year:1999;Make:Cadillac;Model:DeVille,Cluster/DIC; HVAC; seat switches,0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),car-lux,180,10.5
+RAM-BR,Dodge,Ram 1500/2500/3500,1994-2001,Year:1997;Make:Dodge;Model:Ram 1500,"2nd-gen Ram + Cummins enthusiasts; cluster, HVAC, overhead console, door handles, glove box",0,0,0,,0,0,0,7,6,QUEUED: 0/6 components tested (needs API run),truck-full,84,10.5
+CHR-PT,Chrysler,PT Cruiser,2001-2010,Year:2005;Make:Chrysler;Model:PT Cruiser,Cult; HVAC; master switch (center stack); door handles,0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),car-compact,83,10.5
+JEEP-XJ,Jeep,Cherokee XJ,1984-2001,Year:1992;Make:Jeep;Model:Cherokee,"Cult off-road market; HVAC, overhead console, cluster, door handles, interior trim",0,0,0,,0,0,0,7,6,QUEUED: 0/6 components tested (needs API run),suv,126,10.5
+TOY-AVALON-3,Toyota,Avalon,2005-2012,Year:2008;Make:Toyota;Model:Avalon,HVAC display; master switch; nav,0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),car-full,128,10.5
+HON-CIVIC-6,Honda,Civic/del Sol,1996-2000,Year:1998;Make:Honda;Model:Civic,"Tuner market; HVAC, cluster, door handles",0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),car-compact,86,10.5
+HON-FIT-1,Honda,Fit,2007-2014,Year:2010;Make:Honda;Model:Fit,HVAC; master switch; magic seat parts,0,0,0,,0,0,0,7,3,QUEUED: 0/3 components tested (needs API run),car-compact,182,10.5
+NIS-ALTIMA-3,Nissan,Altima,2002-2006,Year:2004;Make:Nissan;Model:Altima,Master switch; HVAC; cluster,0,0,0,,0,0,0,7,3,QUEUED: 0/3 components tested (needs API run),car-mid,63,10.5
+NIS-MURANO-Z51,Nissan,Murano,2009-2014,Year:2011;Make:Nissan;Model:Murano,ESCL steering lock failure; nav display; HVAC,0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),cuv,50,10.5
+HYU-TUCSON-SPORTAGE,Hyundai/Kia,Tucson/Sportage,2005-2015,Year:2010;Make:Hyundai;Model:Tucson,HVAC; master switch,0,0,0,,0,0,0,7,2,QUEUED: 0/2 components tested (needs API run),cuv,125,10.5
+MAZ-6-1,Mazda,Mazda6,2003-2013,Year:2008;Make:Mazda;Model:6,HVAC; master switch; Bose,0,0,0,,0,0,0,7,3,QUEUED: 0/3 components tested (needs API run),car-mid,127,10.5
+VOL-P2,Volvo,S60/S80/V70/XC70,1999-2009,Year:2004;Make:Volvo;Model:S60,Cluster pixel/odometer failure; ETM throttle; climate (ECC); CEM,0,0,0,,0,0,0,7,4,QUEUED: 0/4 components tested (needs API run),car-lux,71,10.5
+FOR-TAURUS-6,Ford,Taurus/MKS/Flex/MKT,2009-2019,Year:2014;Make:Ford;Model:Taurus,SYNC/APIM; HVAC; keypad; liftgate module (Flex/MKT),0,0,0,,0,0,0,6,4,QUEUED: 0/4 components tested (needs API run),car-full,91,9.0
+LIN-MKZ-MKS-MKX,Lincoln,MKZ/MKS/MKX/MKT,2007-2016,Year:2011;Make:Lincoln;Model:MKZ,THX amp; HVAC; SYNC/APIM; keypad,0,0,0,,0,0,0,6,4,QUEUED: 0/4 components tested (needs API run),car-lux,185,9.0
+CHE-LUMINA-MC,Chevrolet,Lumina/Monte Carlo,1990-1999,Year:1994;Make:Chevrolet;Model:Lumina,"Old W-body; HVAC, cluster",0,0,0,,0,0,0,6,2,QUEUED: 0/2 components tested (needs API run),car-mid,132,9.0
+GM-MALIBU-5,Chevrolet,Malibu/Classic,1997-2005,Year:2001;Make:Chevrolet;Model:Malibu,Cluster; HVAC; master switch; door handles,0,0,0,,0,0,0,6,4,QUEUED: 0/4 components tested (needs API run),car-mid,90,9.0
+TOY-COROLLA-E110,Toyota,Corolla/Prizm,1998-2002,Year:2000;Make:Toyota;Model:Corolla,"Very high volume; master switch, HVAC, cluster",0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),car-compact,94,9.0
+LEX-ES-XV30,Lexus,ES300/ES330,2002-2006,Year:2004;Make:Lexus;Model:ES330,Mark Levinson amp; nav display; master switch; HVAC,0,0,0,,0,0,0,6,5,QUEUED: 0/5 components tested (needs API run),car-lux,134,9.0
+NIS-SENTRA-OLD,Nissan,Sentra,1990-1999,Year:1994;Make:Nissan;Model:Sentra,Old; B13 tuner niche,0,0,0,,0,0,0,6,1,QUEUED: 0/1 components tested (needs API run),car-compact,136,9.0
+HYU-SONATA-7,Hyundai,Sonata,2015-2019,Year:2017;Make:Hyundai;Model:Sonata,Radio/display; HVAC; master switch,0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),car-mid,92,9.0
+SUB-FORESTER-2,Subaru,Forester,2003-2008,Year:2005;Make:Subaru;Model:Forester,"Loyal owners; HVAC, master switch, cargo cover, cluster",0,0,0,,0,0,0,6,5,QUEUED: 0/5 components tested (needs API run),cuv,187,9.0
+MAZ-3-BL,Mazda,Mazda3,2010-2013,Year:2011;Make:Mazda;Model:3,HVAC; master switch; display,0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),car-compact,93,9.0
+MAZ-CX9-1,Mazda,CX-9/CX-7,2007-2015,Year:2011;Make:Mazda;Model:CX-9,HVAC; nav; master switch,0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),cuv,135,9.0
+VW-PASSAT-B6,Volkswagen,Passat B6/CC,2006-2010,Year:2008;Make:Volkswagen;Model:Passat,Climatronic; RNS; master switch,0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),car-mid,188,9.0
+AUD-A4-B8,Audi,A4/A5 B8,2009-2016,Year:2012;Make:Audi;Model:A4,MMI display/control; climate; master switch,0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),car-lux,184,9.0
+BMW-E39-E60,BMW,5 Series E39/E60,1997-2010,Year:2003;Make:BMW;Model:528i,"E39 cluster pixel/climate; E60 FRM, CCC/CIC, iDrive",0,0,0,,0,0,0,6,5,QUEUED: 0/5 components tested (needs API run),car-lux,54,9.0
+BMW-E65,BMW,7 Series E65/E66,2002-2008,Year:2005;Make:BMW;Model:745Li,"Complex modules; CCC display, iDrive controller, soft-close",0,0,0,,0,0,0,6,3,QUEUED: 0/3 components tested (needs API run),car-lux,218,9.0
+VOL-850,Volvo,850/S70/V70,1993-2000,Year:1996;Make:Volvo;Model:850,Cluster; climate (ECC),0,0,0,,0,0,0,6,2,QUEUED: 0/2 components tested (needs API run),car-lux,219,9.0
+GM-HBODY,Buick,LeSabre,1997-2005,Year:2001;Make:Buick;Model:LeSabre,"Older-owner fleet; HVAC, cluster, seat switches, door handles",0,0,0,,0,0,0,5,5,QUEUED: 0/5 components tested (needs API run),car-full,142,7.5
+CHR-LD,Chrysler/Dodge,300/Charger,2011-2023,Year:2017;Make:Dodge;Model:Charger,Uconnect 8.4 touchscreen delamination (very common); RFHM; HVAC,0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),car-full,19,7.5
+CHR-200-2,Chrysler,200,2015-2017,Year:2016;Make:Chrysler;Model:200,Rotary shifter; Uconnect; HVAC,0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),car-mid,144,7.5
+JEEP-KL,Jeep,Cherokee KL,2014-2023,Year:2018;Make:Jeep;Model:Cherokee,Rotary shifter; Uconnect; HVAC; liftgate module,0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),cuv,97,7.5
+TOY-AVALON-2,Toyota,Avalon,2000-2004,Year:2002;Make:Toyota;Model:Avalon,"Older-owner fleet; HVAC, cluster, JBL amp",0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),car-full,151,7.5
+TOY-COROLLA-OLD,Toyota,Corolla (pre-1998),1988-1997,Year:1992;Make:Toyota;Model:Corolla,Old commuter; low value,0,0,0,,0,0,0,5,1,QUEUED: 0/1 components tested (needs API run),car-compact,152,7.5
+TOY-HIGHLANDER-XU20,Toyota,Highlander,2001-2007,Year:2004;Make:Toyota;Model:Highlander,HVAC; master switch; JBL amp; console,0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),cuv,99,7.5
+LEX-GS-3,Lexus,GS300/GS350/GS430,2006-2011,Year:2008;Make:Lexus;Model:GS300,Nav/display unit; Mark Levinson amp; master switch; HVAC,0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),car-lux,225,7.5
+HON-CRV-1,Honda,CR-V,1997-2001,Year:1999;Make:Honda;Model:CR-V,"Picnic table, HVAC",0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),cuv,146,7.5
+ACU-TL-4,Acura,TL,2009-2014,Year:2011;Make:Acura;Model:TL,Nav display; master switch,0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),car-lux,194,7.5
+ACU-TSX,Acura,TSX/RSX,2002-2014,Year:2008;Make:Acura;Model:TSX,Nav/HVAC display; master switch,0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),car-lux,193,7.5
+NIS-PATHFINDER-R52,Nissan,Pathfinder/QX60,2013-2020,Year:2016;Make:Nissan;Model:Pathfinder,Display; HVAC; liftgate module,0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),suv,147,7.5
+NIS-TITAN-ARMADA,Nissan,Titan/Armada,2004-2015,Year:2009;Make:Nissan;Model:Titan,Console lid; HVAC; master switch,0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),truck-full,150,7.5
+KIA-SORENTO,Kia,Sorento,2003-2020,Year:2011;Make:Kia;Model:Sorento,HVAC; master switch; display,0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),suv,148,7.5
+SUB-OUTBACK-3,Subaru,Outback/Legacy,2005-2009,Year:2007;Make:Subaru;Model:Outback,HVAC; master switch; cargo cover; McIntosh (H6),0,0,0,,0,0,0,5,4,QUEUED: 0/4 components tested (needs API run),car-mid,195,7.5
+MIT-ECLIPSE-4,Mitsubishi,Eclipse/Galant,2004-2012,Year:2008;Make:Mitsubishi;Model:Eclipse,"Enthusiast niche; HVAC, cluster",0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),car-sport,227,7.5
+NIS-QUEST-1,Nissan/Mercury,Quest/Villager,1993-2002,Year:1997;Make:Mercury;Model:Villager,"Old minivan; HVAC, overhead",0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),minivan,226,7.5
+GM-S10-1,Chevrolet/GMC,S-10/S-15 (1st gen),1982-1993,Year:1987;Make:Chevrolet;Model:S10,"Old small truck; HVAC, door handles, cluster",0,0,0,,0,0,0,5,3,QUEUED: 0/3 components tested (needs API run),truck-small,143,7.5
+FOR-EXPEDITION-3,Ford,Expedition,2007-2017,Year:2012;Make:Ford;Model:Expedition,Console lid; overhead; HVAC; power running board motor,0,0,0,,0,0,0,4,4,QUEUED: 0/4 components tested (needs API run),suv,201,6.0
+GM-ASTRO,Chevrolet/GMC,Astro/Safari,1985-2005,Year:1995;Make:Chevrolet;Model:Astro,"Cult small van; HVAC, cluster, door handles",0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),van,200,6.0
+PON-GRANDPRIX,Pontiac,Grand Prix,1997-2008,Year:2002;Make:Pontiac;Model:Grand Prix,HVAC; cluster; master switch; HUD,0,0,0,,0,0,0,4,4,QUEUED: 0/4 components tested (needs API run),car-mid,105,6.0
+BUI-PARKAVE,Buick,Park Avenue,1997-2005,Year:2001;Make:Buick;Model:Park Avenue,HVAC; cluster; seat switches,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-full,197,6.0
+HYU-VERACRUZ,Hyundai,Veracruz,2007-2012,Year:2009;Make:Hyundai;Model:Veracruz,HVAC; master switch,0,0,0,,0,0,0,4,2,QUEUED: 0/2 components tested (needs API run),cuv,239,6.0
+DOD-NEON,Dodge,Neon,2000-2005,Year:2002;Make:Dodge;Model:Neon,SRT-4 enthusiasts; HVAC; cluster,0,0,0,,0,0,0,4,2,QUEUED: 0/2 components tested (needs API run),car-compact,159,6.0
+JEEP-ZJ,Jeep,Grand Cherokee ZJ,1993-1998,Year:1995;Make:Jeep;Model:Grand Cherokee,Overhead console (VIC); HVAC; cluster,0,0,0,,0,0,0,4,4,QUEUED: 0/4 components tested (needs API run),suv,160,6.0
+TOY-AVALON-1,Toyota,Avalon,1995-1999,Year:1997;Make:Toyota;Model:Avalon,HVAC; cluster,0,0,0,,0,0,0,4,2,QUEUED: 0/2 components tested (needs API run),car-full,161,6.0
+TOY-TACOMA-N140,Toyota,Tacoma/T100/Pickup,1989-2004,Year:1996;Make:Toyota;Model:Tacoma,"Cult truck; HVAC, door handles, cluster, glove box",0,0,0,,0,0,0,4,4,QUEUED: 0/4 components tested (needs API run),truck-small,162,6.0
+TOY-TUNDRA-1,Toyota,Tundra/Sequoia,2000-2007,Year:2003;Make:Toyota;Model:Tundra,Interior door handles; HVAC; console; overhead,0,0,0,,0,0,0,4,5,QUEUED: 0/5 components tested (needs API run),truck-full,207,6.0
+TOY-YARIS-ECHO,Toyota/Scion,Echo/Yaris/xA,2000-2014,Year:2007;Make:Toyota;Model:Yaris,Center cluster (Echo/Yaris); HVAC,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-compact,206,6.0
+HON-CIVIC-9,Honda,Civic,2012-2015,Year:2013;Make:Honda;Model:Civic,i-MID display; HVAC; master switch,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-compact,103,6.0
+ACU-TL-2,Acura,TL/CL,1999-2003,Year:2001;Make:Acura;Model:TL,Climate display failures; cluster; master switch,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-lux,131,6.0
+NIS-PATHFINDER-R50,Nissan,Pathfinder/QX4,1996-2004,Year:2000;Make:Nissan;Model:Pathfinder,HVAC; cluster; master switch,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),suv,202,6.0
+NIS-XTERRA-1,Nissan,Xterra/Frontier,1998-2004,Year:2001;Make:Nissan;Model:Xterra,Off-road cult; HVAC; cluster; overhead,0,0,0,,0,0,0,4,4,QUEUED: 0/4 components tested (needs API run),suv,203,6.0
+SUB-IMPREZA-4,Subaru,Impreza/Crosstrek,2012-2016,Year:2014;Make:Subaru;Model:Impreza,Head unit; HVAC; master switch,0,0,0,,0,0,0,4,4,QUEUED: 0/4 components tested (needs API run),car-compact,204,6.0
+SUB-OUTBACK-2,Subaru,Outback/Legacy,2000-2004,Year:2002;Make:Subaru;Model:Legacy,HVAC; cluster,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-mid,205,6.0
+VW-PASSAT-B5,Volkswagen,Passat B5,1998-2005,Year:2001;Make:Volkswagen;Model:Passat,Cluster pixel failure; Climatronic; door handles; cupholder,0,0,0,,0,0,0,4,5,QUEUED: 0/5 components tested (needs API run),car-mid,65,6.0
+AUD-A6-C5C6,Audi,A6/allroad,1998-2011,Year:2004;Make:Audi;Model:A6,Climate; cluster; MMI,0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-lux,238,6.0
+TOY-CAMRY-XV10,Toyota,Camry,1992-1996,Year:1994;Make:Toyota;Model:Camry,"Older Camry; HVAC, master switch",0,0,0,,0,0,0,4,3,QUEUED: 0/3 components tested (needs API run),car-mid,106,6.0
+FOR-MUSTANG-SN95,Ford,Mustang,1994-2004,Year:1999;Make:Ford;Model:Mustang,"Enthusiast; HVAC, cluster, console lid, interior handles, master switch",0,0,0,,0,0,0,3,5,QUEUED: 0/5 components tested (needs API run),car-sport,173,4.5
+GM-MALIBU-9,Chevrolet,Malibu,2016-2022,Year:2019;Make:Chevrolet;Model:Malibu,Radio display; HVAC,0,0,0,,0,0,0,3,3,QUEUED: 0/3 components tested (needs API run),car-mid,172,4.5
+BUI-ENCORE-1,Buick,Encore/Trax,2013-2019,Year:2016;Make:Buick;Model:Encore,Radio display; HVAC,0,0,0,,0,0,0,3,3,QUEUED: 0/3 components tested (needs API run),cuv,213,4.5
+HON-ACCORD-5,Honda,Accord,1994-1997,Year:1995;Make:Honda;Model:Accord,"Older; HVAC, master switch",0,0,0,,0,0,0,3,2,QUEUED: 0/2 components tested (needs API run),car-mid,174,4.5
+ACU-MDX-1,Acura,MDX,2001-2006,Year:2003;Make:Acura;Model:MDX,Nav display; HVAC; master switch,0,0,0,,0,0,0,3,3,QUEUED: 0/3 components tested (needs API run),suv,212,4.5
+NIS-ROGUE-2,Nissan,Rogue/Rogue Sport,2014-2020,Year:2017;Make:Nissan;Model:Rogue,Display; HVAC; liftgate,0,0,0,,0,0,0,3,4,QUEUED: 0/4 components tested (needs API run),cuv,122,4.5
+HYU-SANTAFE-1,Hyundai,Santa Fe,2001-2006,Year:2003;Make:Hyundai;Model:Santa Fe,HVAC; master switch,0,0,0,,0,0,0,3,2,QUEUED: 0/2 components tested (needs API run),cuv,214,4.5
+KIA-OPTIMA-OLD,Kia,Optima,2001-2010,Year:2005;Make:Kia;Model:Optima,HVAC,0,0,0,,0,0,0,3,2,QUEUED: 0/2 components tested (needs API run),car-mid,215,4.5
+MAZ-5,Mazda,Mazda5,2006-2015,Year:2010;Make:Mazda;Model:5,Sliding door handle; HVAC,0,0,0,,0,0,0,3,2,QUEUED: 0/2 components tested (needs API run),minivan,208,4.5
+VW-MK7,Volkswagen,Jetta/Golf,2015-2018,Year:2016;Make:Volkswagen;Model:Jetta,Display; HVAC,0,0,0,,0,0,0,3,3,QUEUED: 0/3 components tested (needs API run),car-compact,179,4.5
+FOR-SPORTTRAC-1,Ford,Explorer Sport Trac,2001-2005,Year:2003;Make:Ford;Model:Explorer Sport Trac,Shares Explorer 2nd-gen interior,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),truck-small,222,3.0
+FOR-TRANSITCONNECT-1,Ford,Transit Connect,2010-2013,Year:2011;Make:Ford;Model:Transit Connect,Fleet van; door handles; HVAC,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),van,223,3.0
+BUI-LUCERNE,Buick,Lucerne,2006-2011,Year:2008;Make:Buick;Model:Lucerne,HVAC; cluster,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),car-full,220,3.0
+CHE-CAPTIVA,Chevrolet,Captiva Sport,2012-2015,Year:2013;Make:Chevrolet;Model:Captiva Sport,Fleet CUV; HVAC; radio,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),cuv,248,3.0
+TOY-SOLARA-2,Toyota,Camry Solara,2004-2008,Year:2006;Make:Toyota;Model:Camry Solara,"Coupe/convertible; HVAC, master switch, JBL",0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),car-mid,224,3.0
+GM-UPLANDER,Chevrolet/Pontiac/Buick,Uplander/Montana/Terraza,2005-2009,Year:2007;Make:Chevrolet;Model:Uplander,Sliding door motor; HVAC; overhead,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),minivan,190,3.0
+PON-AZTEK,Pontiac/Buick,Aztek/Rendezvous,2001-2007,Year:2004;Make:Pontiac;Model:Aztek,Cult Aztek; HVAC; console,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),cuv,221,3.0
+DOD-DAKOTA-1,Dodge,Dakota,1987-1996,Year:1991;Make:Dodge;Model:Dakota,Older small truck; HVAC; door handles,0,0,0,,0,0,0,2,2,QUEUED: 0/2 components tested (needs API run),truck-small,231,3.0
+TOY-COROLLA-E170,Toyota,Corolla,2014-2019,Year:2016;Make:Toyota;Model:Corolla,Entune display; master switch,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),car-compact,140,3.0
+TOY-SIENNA-XL10,Toyota,Sienna,1998-2003,Year:2000;Make:Toyota;Model:Sienna,Sliding door handles; HVAC,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),minivan,192,3.0
+TOY-4RUNNER-N180,Toyota,4Runner,1996-2002,Year:1999;Make:Toyota;Model:4Runner,"Cult; HVAC, cluster, door handles, console",0,0,0,,0,0,0,2,5,QUEUED: 0/5 components tested (needs API run),suv,237,3.0
+LEX-IS-2,Lexus,IS250/IS350,2006-2013,Year:2009;Make:Lexus;Model:IS250,Nav display; master switch; HVAC,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),car-lux,235,3.0
+LEX-LS,Lexus,LS400/LS430/LS460,1995-2012,Year:2003;Make:Lexus;Model:LS430,"Enthusiast; nav display, Mark Levinson amp, master switch",0,0,0,,0,0,0,2,4,QUEUED: 0/4 components tested (needs API run),car-lux,249,3.0
+HON-ACCORD-9,Honda,Accord,2013-2017,Year:2015;Make:Honda;Model:Accord,Display screens; LaneWatch camera; HVAC,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),car-mid,138,3.0
+HON-CIVIC-OLD,Honda,Civic (pre-1996),1988-1995,Year:1991;Make:Honda;Model:Civic,"EG tuner market; interior trim, HVAC",0,0,0,,0,0,0,2,2,QUEUED: 0/2 components tested (needs API run),car-compact,191,3.0
+NIS-ALTIMA-OLD,Nissan,Altima,1993-2001,Year:1997;Make:Nissan;Model:Altima,Old; low value,0,0,0,,0,0,0,2,1,QUEUED: 0/1 components tested (needs API run),car-mid,236,3.0
+SUB-FORESTER-1,Subaru,Forester,1998-2002,Year:2000;Make:Subaru;Model:Forester,HVAC; cluster,0,0,0,,0,0,0,2,2,QUEUED: 0/2 components tested (needs API run),cuv,250,3.0
+SUB-LEGACY-OLD,Subaru,Legacy,1990-1999,Year:1994;Make:Subaru;Model:Legacy,Old,0,0,0,,0,0,0,2,1,QUEUED: 0/1 components tested (needs API run),car-mid,251,3.0
+VW-TOUAREG-1,Volkswagen,Touareg,2004-2010,Year:2007;Make:Volkswagen;Model:Touareg,Climatronic; nav; master switch,0,0,0,,0,0,0,2,3,QUEUED: 0/3 components tested (needs API run),suv,252,3.0
+BMW-E53-E70,BMW,X5/X3,2000-2013,Year:2006;Make:BMW;Model:X5,"(E53 legacy) climate, master switch, nav",0,0,0,,0,0,0,2,4,QUEUED: 0/4 components tested (needs API run),suv,229,3.0
+HON-ACCORD-4,Honda,Accord,1990-1993,Year:1991;Make:Honda;Model:Accord,"Old; HVAC, cluster",0,0,0,,0,0,0,2,2,QUEUED: 0/2 components tested (needs API run),car-mid,233,3.0
+FOR-EXPLORER-1,Ford,Explorer/Navajo,1991-1994,Year:1992;Make:Ford;Model:Explorer,"Old; overhead console, HVAC",0,0,0,,0,0,0,2,2,QUEUED: 0/2 components tested (needs API run),suv,232,3.0
+FOR-EXPEDITION-1,Ford,Expedition/Navigator,1997-2002,Year:1999;Make:Ford;Model:Expedition,Shares F-150 10th gen interior; overhead console; 4WD switch,0,0,0,,0,0,0,1,5,QUEUED: 0/5 components tested (needs API run),suv,210,1.5
+BUI-LACROSSE-1,Buick,LaCrosse,2005-2009,Year:2007;Make:Buick;Model:LaCrosse,HVAC; cluster; master switch,0,0,0,,0,0,0,1,3,QUEUED: 0/3 components tested (needs API run),car-mid,209,1.5
+PON-BONNEVILLE,Pontiac,Bonneville,2000-2005,Year:2002;Make:Pontiac;Model:Bonneville,HVAC; cluster,0,0,0,,0,0,0,1,2,QUEUED: 0/2 components tested (needs API run),car-full,241,1.5
+GM-CAMARO-4,Chevrolet/Pontiac,Camaro/Firebird,1993-2002,Year:1997;Make:Chevrolet;Model:Camaro,"Enthusiast; console lid, HVAC, door handles, cluster",0,0,0,,0,0,0,1,4,QUEUED: 0/4 components tested (needs API run),car-sport,243,1.5
+TOY-RAV4-OLD,Toyota,RAV4,1996-2000,Year:1998;Make:Toyota;Model:RAV4,Spare cover; HVAC,0,0,0,,0,0,0,1,2,QUEUED: 0/2 components tested (needs API run),cuv,242,1.5
+NIS-350Z,Nissan,350Z/G35 coupe,2003-2009,Year:2006;Make:Nissan;Model:350Z,"Enthusiast; HVAC, gauge pod, console",0,0,0,,0,0,0,1,3,QUEUED: 0/3 components tested (needs API run),car-sport,240,1.5
+SUB-IMPREZA-2,Subaru,Impreza/WRX,2002-2007,Year:2004;Make:Subaru;Model:Impreza,"WRX/STI enthusiasts; HVAC, cluster, shift knob, console, master switch",0,0,0,,0,0,0,1,5,QUEUED: 0/5 components tested (needs API run),car-compact,244,1.5
+SUB-IMPREZA-1,Subaru,Impreza,1993-2001,Year:1997;Make:Subaru;Model:Impreza,2.5RS niche,0,0,0,,0,0,0,1,2,QUEUED: 0/2 components tested (needs API run),car-compact,255,1.5
+SUB-LEGACY-6,Subaru,Legacy/Outback,2015-2019,Year:2017;Make:Subaru;Model:Legacy,Head unit; HVAC,0,0,0,,0,0,0,1,2,QUEUED: 0/2 components tested (needs API run),car-mid,246,1.5
+MAZ-3-BM,Mazda,Mazda3,2014-2018,Year:2016;Make:Mazda;Model:3,CMU (connect unit) / screen failure; commander knob,0,0,0,,0,0,0,1,3,QUEUED: 0/3 components tested (needs API run),car-compact,153,1.5
+AUD-A4-B5,Audi,A4 B5,1996-2001,Year:1998;Make:Audi;Model:A4,Cluster pixel; climate,0,0,0,,0,0,0,1,2,QUEUED: 0/2 components tested (needs API run),car-lux,189,1.5
+FOR-EXCURSION,Ford,Excursion,2000-2005,Year:2002;Make:Ford;Model:Excursion,Shares Super Duty interior; enthusiast diesel owners,0,0,0,,0,0,0,0,3,not in yard,,,0.0
+TOY-RAV4-XA20,Toyota,RAV4,2001-2005,Year:2003;Make:Toyota;Model:RAV4,Spare tire cover; HVAC,0,0,0,,0,0,0,0,3,not in yard,,,0.0
+LEX-ES-XV20,Lexus,ES300,1997-2001,Year:1999;Make:Lexus;Model:ES300,Cluster (Optitron) failures; HVAC,0,0,0,,0,0,0,0,3,not in yard,,,0.0
+HON-ODYSSEY-5,Honda,Odyssey,2018-2024,Year:2021;Make:Honda;Model:Odyssey,Display; HVAC,0,0,0,,0,0,0,0,2,not in yard,,,0.0
+NIS-QUEST-3,Nissan,Quest,2004-2009,Year:2006;Make:Nissan;Model:Quest,Sliding door; HVAC,0,0,0,,0,0,0,0,2,not in yard,,,0.0

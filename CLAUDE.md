@@ -1,4 +1,5 @@
 - Run `sh scripts/refresh.sh` before every yard visit.
-- Rebuild outputs in this order: `scripts/match_yard.py`, `build_datasets.py`, `build_reports.py`, `build_field_guide.py`.
+- Rebuild outputs in this order: `scripts/analyze.py`, `coverage_audit.py`, `discover.py --plan`, `match_yard.py`, `build_datasets.py`, `build_reports.py`, `build_field_guide.py`.
+- New research requests: run `scripts/discover.py --plan` first and check `data/research_queue.csv`; the cache answers anything already fetched.
 - Add sold data to `data/manual_sold_observations.csv` from Terapeak, or via `scripts/compsapi_run.py`.
 - Keep secrets in `.env`; never write them to logs, cache keys or reports.

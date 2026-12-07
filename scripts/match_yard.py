@@ -2,6 +2,7 @@
 import csv, collections, datetime, re, json, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import candidates as C
+import taxonomy as T
 
 # gen_id -> list of (yard MAKE, yard model names)
 GEN_MATCH = {
@@ -64,10 +65,9 @@ def main():
     out, veh = [], []
     for v in inv:
         y = int(v["year"]) if v["year"].isdigit() else 0
-        for gid, rules in GEN_MATCH.items():
-            a, b = years(C.GENERATIONS[gid][2])
-            if not (a <= y <= b): continue
-            if not any(v["make"] == mk and v["model"] in mods for mk, mods in rules): continue
+        # One generation per vehicle (most specific, scripts/taxonomy.py). GEN_MATCH above is kept only as the
+        # record of how the first research pass matched vehicles (used by coverage_audit.py).
+        for gid in [T.gen_id(v)]:
             opps = sorted(by_gen.get(gid, []), key=lambda r: -float(r["net_real"]))
             if not opps: continue
             sd = datetime.datetime.strptime(v["set_date"], "%m/%d/%Y").date()

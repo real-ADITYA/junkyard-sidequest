@@ -14,12 +14,9 @@ with open("data/components.csv", "w", newline="") as f:
         w.writerow([k, v["name"], v["q"] if isinstance(v["q"], str) else " | ".join(v["q"]), v["yard_item"], v["lb"], v["box"], v["mins"], v["tools"], v["test"], v["prog"], v["risk"], v["notes"]])
 
 # vehicles_generations.csv
-yard_ct = collections.Counter()
-for v in inv:
-    y = int(v["year"]) if v["year"].isdigit() else 0
-    for gid, rules in GEN_MATCH.items():
-        a, b = years(C.GENERATIONS[gid][2])
-        if a <= y <= b and any(v["make"] == mk and v["model"] in mods for mk, mods in rules): yard_ct[gid] += 1
+import taxonomy as T
+yard_ct = collections.Counter(T.gen_id(v) for v in inv)
+cov = {r["gen_id"]: r for r in csv.DictReader(open("data/coverage_matrix.csv"))} if os.path.exists("data/coverage_matrix.csv") else {}
 gens = []
 for gid, g in C.GENERATIONS.items():
     rows = [r for r in sc if r["gen_id"] == gid]
@@ -29,7 +26,9 @@ for gid, g in C.GENERATIONS.items():
                      conditional_buys=len(cb), research_required=sum(r["classification"] == "RESEARCH REQUIRED" for r in rows),
                      best_components="; ".join(f'{r["component_name"]} (${r["net_real"]})' for r in sorted(cb, key=lambda r: -float(r["net_real"]))[:4]),
                      net_per_donor_real=round(sum(nets), 2), max_component_score=max([float(r["score"]) for r in rows] or [0]),
-                     total_used_listings=sum(int(r["used_n"]) for r in rows), chesterfield_count_2026_12_07=yard_ct[gid]))
+                     total_used_listings=sum(int(r["used_n"]) for r in rows), chesterfield_count_2026_12_07=yard_ct[gid],
+                     components_planned=len(g[5]), research_status=cov.get(gid, {}).get("research_status_now", "not in yard"),
+                     segment=cov.get(gid, {}).get("segment", ""), coverage_priority_rank=cov.get(gid, {}).get("priority_rank", "")))
 for g in gens:
     g["opportunity_rating"] = round(min(40, g["net_per_donor_real"] / 3) + min(30, g["max_component_score"] * 0.3) + min(30, g["chesterfield_count_2026_12_07"] * 1.5), 1)
 gens.sort(key=lambda g: -g["opportunity_rating"])

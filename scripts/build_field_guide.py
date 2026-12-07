@@ -8,6 +8,11 @@ gens = {r["gen_id"]: r for r in csv.DictReader(open("data/vehicles_generations.c
 veh = list(csv.DictReader(open("data/yard_shopping_list_by_vehicle.csv")))
 pns = {r["cid"]: r["top_part_numbers_by_title_frequency"] for r in csv.DictReader(open("data/oem_part_numbers.csv"))}
 inv = list(csv.DictReader(open("data/junkyard_inventory.csv")))
+COVR = {r["gen_id"]: r for r in csv.DictReader(open("data/coverage_matrix.csv"))}
+COVS = json.load(open("data/coverage_summary.json"))
+COV_LIST = [[r["gen_id"], f'{r["make"]} {r["model"]}', r["yard_years"], r["segment"], int(r["yard_total"]), int(r["richmond"]), int(r["southside"]), int(r["fort_lee"]),
+             r["research_status_now"].split(":")[0], f'{r["components_tested_now"]}/{r["components_planned"]}',
+             ", ".join(C.COMPONENTS[c]["name"].split(" (")[0] for c in r["components_queued"].split("; ") if c in C.COMPONENTS), int(r["priority_rank"])] for r in COVR.values()]
 AVOID = {
  "sun_visor": "Front-end hits with deployed airbags often soil headliners/visors; skip faded, torn, sagging, or smoker-stained fabric.",
  "console_lid": "Skip cracked hinges, torn vinyl/leather, broken latch; color must be named in listing.",
@@ -36,19 +41,23 @@ for gid, g in C.GENERATIONS.items():
                           t=spec["tools"], te=spec["test"], av=AVOID.get(r["component"], spec["notes"]), pn=pns.get(r["cid"], ""), conf=r["confidence"].split(" (")[0],
                           sold="https://www.ebay.com/sch/i.html?" + urllib.parse.urlencode({"_nkw": q, "LH_Sold": "1", "LH_Complete": "1", "LH_ItemCondition": "3000"})))
     gg = gens.get(gid, {})
-    GEN_LIST.append(dict(id=gid, mk=g[0], md=g[1], yr=g[2], why=g[4], yard=int(gg.get("chesterfield_count_2026_12_07", 0) or 0),
-                         net=gg.get("net_per_donor_real", "0"), p=parts))
+    cv = COVR.get(gid, {})
+    if not parts and not cv: continue  # not in the yard and no market data
+    GEN_LIST.append(dict(id=gid, mk=g[0], md=g[1], yr=cv.get("gen_years") or g[2], why=g[4], yard=int(gg.get("chesterfield_count_2026_12_07", 0) or 0),
+                         net=gg.get("net_per_donor_real", "0"), p=parts, st=cv.get("research_status_now", ""),
+                         qd=[C.COMPONENTS[c]["name"] for c in cv.get("components_queued", "").split("; ") if c in C.COMPONENTS]))
 GEN_LIST.sort(key=lambda x: -float(gens.get(x["id"], {}).get("opportunity_rating", 0) or 0))
 DON = [dict(p=v["priority"], st=v["store"], row=v["row"], v=f'{v["year"]} {v["make"].title()} {v["model"]}', col=v["color"], set=v["set_date"], d=v["days_in_yard"],
             vin=v["vin"], t=v["targets"], net=v["total_net_real"], ex=v["expected_net_after_survival"], g=v["gen_id"]) for v in veh if int(v["n_targets"]) > 0][:60]
-meta = dict(inv=inv[0]["retrieved"][:16].replace("T", " ") if inv else "", nveh=len(inv))
-data = json.dumps(dict(g=GEN_LIST, d=DON, meta=meta), separators=(",", ":")).replace("</", "<\\/")
+meta = dict(inv=inv[0]["retrieved"][:16].replace("T", " ") if inv else "", nveh=len(inv), cov=dict(pct1=COVS["pct_vehicles_researched"], now=COVS["vehicles_by_status_now"],
+            planned=COVS["candidates_planned"], tested=COVS["candidates_tested"], gens=COVS["generations_present"]))
+data = json.dumps(dict(g=GEN_LIST, d=DON, meta=meta, c=COV_LIST), separators=(",", ":")).replace("</", "<\\/")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Junkyard Pull Guide</title>
-<meta name="claude:search" content="A phone-first junkyard field guide for reselling small used OEM car parts on eBay. Search a vehicle by make, model or year to see which interior parts to pull, the maximum to pay, the expected eBay sale and net profit, what to inspect and which tools to bring. Styled like yellow yard tags on black, with a list of the best donor vehicles currently in the yard by row.">
+<meta name="claude:search" content="A phone-first junkyard field guide for reselling small used OEM car parts on eBay. Search a vehicle by make, model or year to see which interior parts to pull, the maximum to pay, the expected eBay sale and net profit, what to inspect and which tools to bring. Styled like yellow yard tags on black, with a list of the best donor vehicles currently in the yard by row and a coverage table showing which vehicles in the yard have been researched and which part checks are still queued.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +126,7 @@ main{padding:16px max(4vw,16px) 48px;max-width:1240px;margin:0 auto}
 <div class="bar">
  <input id="q" type="search" placeholder="Search: tacoma, 2008 ram, visor, F-150…" aria-label="Search vehicles and parts" autocomplete="off">
  <div class="tabs" role="group" aria-label="View">
-  <button id="t-veh" aria-pressed="true">Vehicles</button><button id="t-don" aria-pressed="false">In yard now</button><button id="t-rul" aria-pressed="false">Rules</button>
+  <button id="t-veh" aria-pressed="true">Vehicles</button><button id="t-don" aria-pressed="false">In yard now</button><button id="t-cov" aria-pressed="false">Coverage</button><button id="t-rul" aria-pressed="false">Rules</button>
  </div>
  <button class="chip" id="onlycb" aria-pressed="true">Pull-worthy only</button>
 </div>
@@ -152,7 +161,15 @@ function vehicles(q){
   const cb=g.p.filter(p=>p.c==='CONDITIONAL BUY').length;
   return `<details class="tag"${words.length&&L.length<4?' open':''}><summary><h2>${esc(g.mk)} ${esc(g.md)}</h2><span class="yard${g.yard?'':' z'}">${g.yard?g.yard+' in yard':'none in yard'}</span>
   <div class="sum"><span class="yr">${esc(g.yr)}</span><span><b>${cb}</b> pull-worthy</span><span>net/donor <b>${money(g.net)}</b></span><span>${esc(g.why)}</span></div></summary>
-  ${keep.map(part).join('')}${only&&sk.length?`<div class="skip">Skip here: ${sk.map(p=>esc(p.n)).join(', ')}</div>`:''}</details>`}).join('')+'</div>'}
+  ${keep.map(part).join('')}${only&&sk.length?`<div class="skip">Skip here: ${sk.map(p=>esc(p.n)).join(', ')}</div>`:''}
+  ${g.qd&&g.qd.length?`<div class="skip"><b>Not yet researched</b> (${esc(g.st.split(':')[0])}): ${g.qd.map(esc).join(', ')}. Check sold comps before skipping this vehicle.</div>`:''}</details>`}).join('')+'</div>'}
+function coverage(q){
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);
+ const L=D.c.filter(c=>w.every(x=>(c[1]+' '+c[0]+' '+c[2]+' '+c[3]+' '+c[8]+' '+c[10]).toLowerCase().includes(x))).sort((a,b)=>a[11]-b[11]);
+ const m=D.meta.cov;
+ return `<p class="note">Every generation in the yard (${m.gens} incl. long-tail buckets). The first research pass covered only <b>${m.pct1}%</b> of yard vehicles. Now: ${Object.entries(m.now).map(([k,v])=>`${esc(k)} ${v}`).join(' · ')} vehicles. ${m.tested} of ${m.planned} planned part checks have market data. QUEUED means no data yet, not "worthless".</p>
+ <div class="scroll"><table class="don stack"><thead><tr><th>Pri</th><th>Vehicle</th><th>Years</th><th>Yard qty (Rich/South/FtLee)</th><th>Status</th><th>Parts tested</th><th>Queued</th></tr></thead><tbody>`+
+ L.map(c=>`<tr><td data-l="Pri">${c[11]}</td><td data-l="Vehicle"><b>${esc(c[1])}</b></td><td data-l="Years">${esc(c[2])}</td><td data-l="Yard qty" class="n">${c[4]} (${c[5]}/${c[6]}/${c[7]})</td><td data-l="Status">${esc(c[8])}</td><td data-l="Tested" class="n">${esc(c[9])}</td><td data-l="Queued">${esc(c[10])}</td></tr>`).join('')+'</tbody></table></div>'}
 function donors(q){
  const w=q.toLowerCase();const L=D.d.filter(d=>!w||(d.v+' '+d.st+' '+d.row+' '+d.col+' '+d.t).toLowerCase().includes(w));
  if(!L.length)return '<div class="empty">No donor vehicles match.</div>';
@@ -167,14 +184,14 @@ const RULES=`<div class="rules">
 <section><h2>Listing rules</h2><ul><li>Title: years + make + model + part + side + color + OEM part #</li><li>Fill compatibility from the part number, not just the donor</li><li>Free shipping, 30-day returns; photos of latch, hinge, connector, labels</li><li>Unsold at 45 days: −10%. At 60 days: −10% + 2–4% promoted. At 120 days: liquidate.</li></ul></section></div>`;
 function render(){
  const q=$('q').value.trim();
- $('view').innerHTML=view==='veh'?vehicles(q):view==='don'?donors(q):RULES;
+ $('view').innerHTML=view==='veh'?vehicles(q):view==='don'?donors(q):view==='cov'?coverage(q):RULES;
  $('onlycb').style.display=view==='veh'?'':'none';
- for(const [k,id] of [['veh','t-veh'],['don','t-don'],['rul','t-rul']])$(id).setAttribute('aria-pressed',String(view===k));
+ for(const [k,id] of [['veh','t-veh'],['don','t-don'],['cov','t-cov'],['rul','t-rul']])$(id).setAttribute('aria-pressed',String(view===k));
  $('onlycb').setAttribute('aria-pressed',String(only));
  try{localStorage.setItem('jpg',JSON.stringify({view,only,q}))}catch(e){}
 }
 $('q').addEventListener('input',render);
-$('t-veh').onclick=()=>{view='veh';render()};$('t-don').onclick=()=>{view='don';render()};$('t-rul').onclick=()=>{view='rul';render()};
+$('t-veh').onclick=()=>{view='veh';render()};$('t-don').onclick=()=>{view='don';render()};$('t-rul').onclick=()=>{view='rul';render()};$('t-cov').onclick=()=>{view='cov';render()};
 $('onlycb').onclick=()=>{only=!only;render()};
 render();
 }

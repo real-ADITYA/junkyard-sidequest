@@ -62,13 +62,26 @@ def stats(items):
 def run():
     rows, allitems, pns = [], {}, collections.Counter()
     pn_ctx = collections.defaultdict(set)
-    jobs = [(gid, g, comp) for gid, g in C.GENERATIONS.items() for comp in g[5]]
+    # Priority order from the coverage audit; without eBay credentials only cached responses are used
+    # (uncached candidates stay QUEUED in data/research_queue.csv instead of failing).
+    pri = {}
+    if os.path.exists("data/coverage_matrix.csv"):
+        pri = {r["gen_id"]: int(r["priority_rank"]) for r in csv.DictReader(open("data/coverage_matrix.csv"))}
+    online = bool(api.ENV.get("EBAY_APP_ID") and api.ENV.get("EBAY_CERT_ID"))
+    budget = int(sys.argv[sys.argv.index("--max-calls") + 1]) if "--max-calls" in sys.argv else 10**9
+    jobs = sorted([(gid, g, comp) for gid, g in C.GENERATIONS.items() for comp in g[5]], key=lambda j: pri.get(j[0], 9999))
+    queued = 0
     for k, (gid, g, comp) in enumerate(jobs):
         make, model, years, compat, why, _ = g
         spec = C.COMPONENTS[comp]
         try:
             qs = spec["q"] if isinstance(spec["q"], list) else [spec["q"]]
             used, new = {"total": 0, "itemSummaries": []}, {"total": 0, "itemSummaries": []}
+            need = sum(api.ebay_search(qq, condition=c, compat=compat, cache_only=True) is None for qq in qs for c in ("USED", "NEW"))
+            if online and need and api.LIVE["browse_search"] + need > budget:
+                queued += 1; continue
+            if not online and any(api.ebay_search(qq, condition=c, compat=compat, cache_only=True) is None for qq in qs for c in ("USED", "NEW")):
+                queued += 1; continue
             for qq in qs:
                 u = api.ebay_search(qq, condition="USED", compat=compat); n = api.ebay_search(qq, condition="NEW", compat=compat)
                 seen = {i["itemId"] for i in used["itemSummaries"]}
@@ -120,7 +133,7 @@ def run():
         w = csv.writer(f); w.writerow(["gen_id", "component", "part_number_token", "listing_title_mentions", "provenance"])
         for (gid, comp, pn), n in sorted(pns.items(), key=lambda x: (x[0][0], x[0][1], -x[1])):
             w.writerow([gid, comp, pn, n, "regex-mined from active eBay titles 2026-12-07; seller-supplied, verify against OEM catalog"])
-    print("rows", len(rows), "items", len(allitems), "pn tokens", len(pns))
+    print("rows", len(rows), "items", len(allitems), "pn tokens", len(pns), "queued (not cached, offline)", queued)
 
 if __name__ == "__main__":
     run()

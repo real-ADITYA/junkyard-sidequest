@@ -8,6 +8,7 @@ sc = D("data/opportunity_scores.csv"); gens = D("data/vehicles_generations.csv")
 veh = D("data/yard_shopping_list_by_vehicle.csv"); inv = D("data/junkyard_inventory.csv"); log = D("data/api_request_log.csv")
 sv = D("data/search_volume.csv"); pns = {r["cid"]: r["top_part_numbers_by_title_frequency"] for r in D("data/oem_part_numbers.csv")}
 A = json.load(open("data/assumptions.json"))
+COVM = D("data/coverage_matrix.csv")
 os.makedirs("reports", exist_ok=True)
 f2 = lambda x: "—" if x in ("", "None", None) else (f"${float(x):,.0f}" if float(x) >= 100 else f"${float(x):,.2f}")
 pct = lambda x: "—" if x in ("", "None", None) else f"{float(x)*100:.0f}%"
@@ -29,15 +30,21 @@ top100 = top100[:100]
 s = "# Report A — Popular Vehicle Market Intelligence\n\n" + BANNER + "\n"
 s += ("Ranking blends (a) realistic net profit available per donor from CONDITIONAL BUY parts, (b) the best single component score, and (c) how many of that "
       "generation sit in Chesterfield's three yards today. Popularity reasoning is qualitative (US sales history / longevity), not a measured registration count.\n\n")
-s += table(gens[:60], ["gen_id", lambda r: f'{r["make"]} {r["model"]}', "years", "why", "components_tested", "conditional_buys", "best_components",
-                       lambda r: f2(r["net_per_donor_real"]), "chesterfield_count_2026_12_07", "opportunity_rating"],
-           ["Gen", "Vehicle", "Years", "Why it matters", "Parts tested", "Cond. buys", "Best parts (realistic net each)", "Net/donor", "In yard now", "Rating"])
-s += """
-## Patterns across vehicles
-1. **Trucks, body-on-frame SUVs and enthusiast cars carry the profit.** Tacoma, Wrangler TJ, F-150 2015-20, Super Duty, Ram, 4Runner, GX470, MX-5 and Pilot dominate. Commuter sedans (Altima, Sentra, Civic, Corolla, Malibu, Focus) are heavily stocked by large recyclers at $25–40 with free shipping, so their switches and panels mostly land in SKIP.
-2. **Flat yard pricing is your edge.** Chesterfield charges the same $7 for any sun visor and $8 for any console lid, so the most profitable pulls are color- and trim-specific interior parts from vehicles whose owners pay up: console lids, visors and overhead consoles.
-3. **The yard mix doesn't match the profit mix.** Today's yards are mostly Accord (81), Altima (65), Sentra (58), Focus (56), Civic (55) and Camry (52), and these are the weakest generations for small parts. High-value donors (Tacoma, 4Runner, Wrangler, GX, newer F-150/Ram) are rare: 0–3 each. Act fast when the Wishlist text alert fires.
-4. **Not covered (RESEARCH next):** Sentra, Focus 2012-18, Cruze, Fusion 2013+, Malibu 2013+, Avalon, Lexus ES/GS, Lincoln Town Car and Grand Marquis are common in the yard but weren't in the candidate set.
+ga = [g for g in gens if int(g["chesterfield_count_2026_12_07"] or 0) > 0 or int(g["components_tested"]) > 0]
+s += f"All {len(ga)} generations that are in the yard today or have market data. Generations with nothing tested yet show their research status instead of a rating.\n\n"
+s += table(ga, ["gen_id", lambda r: f'{r["make"]} {r["model"]}', "years", "segment", "why", lambda r: f'{r["components_tested"]}/{r["components_planned"]}', "conditional_buys", "best_components",
+                       lambda r: f2(r["net_per_donor_real"]), "chesterfield_count_2026_12_07", lambda r: r["opportunity_rating"] if int(r["components_tested"]) else "not yet researched", "research_status"],
+           ["Gen", "Vehicle", "Years", "Segment", "Why it matters / failure patterns", "Parts tested/planned", "Cond. buys", "Best parts (realistic net each)", "Net/donor", "In yard now", "Rating", "Research status"])
+COV = json.load(open("data/coverage_summary.json"))
+LFL = COV["segment_like_for_like"]
+s += f"""
+## Patterns across vehicles (read with the coverage caveat)
+> **Coverage caveat:** the first pass researched {COV['legacy_generations_defined']} hand-picked generations against a fixed list of 28 mostly-interior components. Only **{COV['vehicles_in_researched_generations']} of {COV['vehicles']} yard vehicles ({COV['pct_vehicles_researched']}%)** fell inside a researched generation. The expanded plan covers {COV['defined_generations_present']} generations and {COV['candidates_planned']} candidates, of which {COV['candidates_tested']} have market data today. See **Report J** for the full coverage audit.
+
+1. **Within the components tested, trucks and body-on-frame SUVs do better like-for-like.** On the {len(COV['common_components'])} component types tested on both trucks/SUVs and cars/CUVs/vans, trucks/SUVs had a {LFL['truck/SUV']['buy_rate_common']*100:.0f}% conditional-buy rate (median realistic net {f2(LFL['truck/SUV']['median_net_common'])}) against {LFL['car/CUV/van']['buy_rate_common']*100:.0f}% ({f2(LFL['car/CUV/van']['median_net_common'])}) for cars/CUVs/vans. So the pattern is not only a component-mix artifact.
+2. **That does NOT yet show trucks/SUVs are the best overall.** The tested set left out the module and electronics categories where cars have known failure patterns: Ford DPS6 TCMs (Focus/Fiesta, {sum(int(r['yard_total']) for r in COVM if r['gen_id'] in ('FOR-FOCUS-3','FOR-FIESTA-6'))} in the yard), Prius displays, Nissan steering locks, clusters, factory amps and touchscreens. Those are queued (Report J) and the conclusion stays provisional until they are measured.
+3. **Flat yard pricing is your edge.** Chesterfield charges the same $7 for any sun visor and $8 for any console lid, so color- and trim-specific interior parts from vehicles whose owners pay up are the most profitable pulls *among those tested*.
+4. **The yard mix doesn't match the researched mix.** The yard is mostly {', '.join(f'{k[1]} ({v})' for k, v in collections.Counter((i['make'], i['model']) for i in inv).most_common(6))}. Sentra, Focus, Cruze, Fusion 2013+, the Panther cars and GM S-10/Blazer had no research at all in the first pass. Report J ranks what to research next.
 """
 open("reports/A_vehicle_market_intelligence.md", "w").write(s)
 
@@ -230,11 +237,14 @@ s += """| API | Access | Quota | Used for |
 """
 s += f"\n## Calls consumed\n- eBay Browse live calls: **{live_browse}** (~{live_browse/50:.0f}% of one day's 5,000). Plus {sum(v for (a,e,fc),v in c.items() if a=='ebay' and fc=='True')} cache hits at zero cost.\n"
 s += "- seodata: 46 keyword lookups (30 remaining today; ~480 this month).\n- CompsAPI: 0 / 100. RedditAPIs: 0.\n- Every call is logged in `data/api_request_log.csv` (no secrets). Raw responses are cached in `data/cache/` and reused automatically.\n"
-s += """
+COV = json.load(open("data/coverage_summary.json"))
+s += f"""
 ## Coverage
-- 99 vehicle generations × 30 component types = **357 generation-component candidates** plus 14 cross-make searches. 371 evaluated, 76k+ active listings analyzed, 678 listings probed for lifetime sold quantity.
+- First pass: 99 hand-picked generations × 28 predetermined component types = **357 generation-component candidates** plus 14 cross-make searches. 371 evaluated, 76k+ active listings analyzed, 678 listings probed for lifetime sold quantity. Those 99 generations held only {COV['vehicles_in_researched_generations']} of {COV['vehicles']:,} yard vehicles ({COV['pct_vehicles_researched']}%).
 - 2,300 Chesterfield vehicles scraped (all 3 yards).
-
+- Expanded plan (Report J): every yard vehicle mapped to a generation or long-tail bucket; market-led discovery queued for every defined generation. `python3 scripts/discover.py --plan` lists every request and whether the cache already answers it (`data/research_queue.csv`).
+"""
+s += """
 ## Inaccessible / missing data
 - **30/60/90-day sold units, sold prices, true sell-through:** missing for every item.
 - Accepted best-offer prices: not available (and shouldn't be treated as sold prices anyway).
@@ -252,7 +262,7 @@ s += """
 ## Recommended future API refreshes
 - Weekly: Chesterfield scrape (free) plus re-match.
 - Monthly: re-run `validate.py` with `refresh=True` for the top 60 cids only (~120 Browse calls).
-- Next research batch: add Sentra, Focus 2012-18, Cruze, Fusion 2013-20, Malibu 2013+, Avalon, Lexus ES/GS, Town Car / Grand Marquis, and components such as OEM floor liners, factory amplifiers, backup cameras and center caps per wheel design.
+- Next research batch: run the queue in `data/research_queue.csv` (Report J) in priority order: discovery (A1/A2), shared-platform parts (B), then validation (C).
 
 ## Security note
 API keys were pasted into chat and are stored only in `.env` (chmod 600, git-ignored). They aren't in logs, caches or reports. Rotate the CompsAPI `sk_live` key and the eBay cert ID if this chat is shared.
@@ -269,3 +279,92 @@ with open("reports/terapeak_search_list.csv", "w", newline="") as f:
 with open("data/manual_sold_observations.csv", "w", newline="") as f:
     csv.writer(f).writerow(["date", "cid", "source", "window_days", "units_sold", "avg_sold_price", "median_sold_price", "sell_through_pct", "active_listings", "sellers", "notes"])
 print("reports written")
+
+# ---------------- Report J: coverage audit ----------------
+COVM = D("data/coverage_matrix.csv"); COV = json.load(open("data/coverage_summary.json"))
+QS = json.load(open("data/research_queue_summary.json")) if os.path.exists("data/research_queue_summary.json") else None
+bias = D("data/coverage_segment_bias.csv")
+trk = {"truck-full", "truck-small", "suv"}
+def mixadj():
+    per = collections.defaultdict(lambda: {"t": [], "c": []})
+    for r in bias:
+        per[r["component"]]["t" if r["segment"] in trk else "c"].append(r)
+    rows = []
+    for comp, d in sorted(per.items()):
+        if not d["t"] or not d["c"]: continue
+        def agg(L):
+            n = sum(int(x["n_gens_tested"]) for x in L)
+            return n, sum(float(x["median_net_real"]) * int(x["n_gens_tested"]) for x in L) / n, sum(float(x["share_cond_buy"]) * int(x["n_gens_tested"]) for x in L) / n
+        nt, mt, bt = agg(d["t"]); nc, mc, bc = agg(d["c"])
+        rows.append(dict(component=C.COMPONENTS[comp]["name"], nt=nt, mt=mt, bt=bt, nc=nc, mc=mc, bc=bc))
+    return rows
+MA = mixadj()
+eq_t = sum(r["bt"] for r in MA) / len(MA); eq_c = sum(r["bc"] for r in MA) / len(MA)
+s = "# Report J — Research Coverage Audit\n\n"
+s += f"""Audit date 2026-12-07. Built by `scripts/coverage_audit.py` and `scripts/discover.py --plan` from cached data only (0 API calls).
+Full machine-readable versions: `data/coverage_matrix.csv` (one row per generation), `data/coverage_by_vehicle.csv` (one row per yard vehicle), `data/research_queue.csv` (every planned request).
+
+## 1. How the first pass chose vehicles and components
+- **Vehicles:** {COV['legacy_generations_defined']} generations were written by hand into `scripts/candidates.py` from general knowledge of US popularity and enthusiast demand ("#1 US car", "cult truck"...). They were **not derived from Chesterfield's inventory**: {COV['legacy_generations_without_yard_vehicles']} of the 99 have no vehicle in the yard today, while models such as Sentra ({sum(int(r['yard_total']) for r in COVM if r['gen_id'].startswith('NIS-SENTRA'))}), Focus ({sum(int(r['yard_total']) for r in COVM if r['gen_id'].startswith('FOR-FOCUS'))}) and Cruze ({sum(int(r['yard_total']) for r in COVM if r['gen_id'] == 'GM-CRUZE-1')}) were left out.
+- **Components:** chosen from a **predetermined list of 28 component types** (master window switch, climate panel, console lid, visor, door handles, overhead console, etc.), assigned by hand, 2–11 per generation. Plus 14 cross-make searches (key fobs, auto-dim mirrors, center caps by brand). **None were discovered from market data**; eBay was only used to *validate* the list.
+- **Consequence:** the list was weighted toward interior trim, which is where trucks/SUVs are strongest. Four types were tested only on trucks ({', '.join(C.COMPONENTS[c]['name'] for c in COV['truck_only_components'])}). Electronics and modules with well-known car failure patterns were never tested.
+- **Generation-boundary errors found:** the Impreza entry ran 2008-2014 with 2011 fitment, but 2012-2014 Imprezas are a different generation (GJ/GP), so those 3 yard cars were matched to the wrong parts. VW "Mk5" (2005-2014) also merges Mk5 and Mk6. The new taxonomy splits both.
+
+## 2. Answers to the audit questions
+| Question | Answer |
+|---|---|
+| Vehicles scraped | **{COV['vehicles']}** (Richmond, Southside, Fort Lee), {COV['makes']} makes |
+| Unique make/model strings | **{COV['make_model_strings']}** ({COV['make_model_normalised']} after merging "Grand Caravan." / "Grand Caravan") |
+| Generations present in the yard | **{COV['generations_present']}**: {COV['defined_generations_present']} defined generations + {COV['long_tail_buckets']} long-tail buckets ({COV['long_tail_vehicles']} vehicles: classics, one-offs, odd years) |
+| Generations researched in the first pass | **{COV['legacy_generations_defined']}** (371 candidates). Only **{COV['legacy_generations_with_yard_vehicles']}** of them have a vehicle in the yard. Mapped onto today's yard generations: {COV['first_pass_generations_by_status'].get('RESEARCHED', 0)} fully covered, {COV['first_pass_generations_by_status'].get('PARTIAL (some years outside researched range)', 0)} partly (some model years outside the researched range), {COV['first_pass_generations_by_status'].get('NOT RESEARCHED', 0)} not at all |
+| Yard vehicles inside a researched generation and year range | **{COV['vehicles_in_researched_generations']} / {COV['vehicles']} ({COV['pct_vehicles_researched']}%)** |
+| Candidates now planned | **{COV['candidates_planned']}** generation × component pairs across {len(C.GENERATIONS)} generations and {COV['expanded_component_types']} component types; **{COV['candidates_tested']}** have market data |
+| Vehicles by status now | """ + ", ".join(f"{k} {v}" for k, v in COV["vehicles_by_status_now"].items()) + """ |
+
+## 3. Coverage by manufacturer (first pass)
+"""
+s += table(COV["by_make"], ["make", "yard", "researched", lambda r: f'{r["pct"]}%'], ["Make", "In yard", "In a researched generation", "Coverage"])
+s += "\nManufacturers with **zero** first-pass coverage: " + ", ".join(r["make"].title() for r in COV["by_make"] if r["researched"] == 0) + ". Under 25%: " + \
+     ", ".join(f'{r["make"].title()} ({r["pct"]}%)' for r in COV["by_make"] if 0 < r["pct"] < 25) + ".\n"
+s += f"""
+## 4. Is "trucks and SUVs are the best opportunity" supported?
+Like-for-like test on the first-pass data, restricted to component types tested on **both** truck/SUV and car/CUV/van generations (removes the component-mix effect):
+
+"""
+s += table(MA, ["component", "nt", lambda r: f2(r["mt"]), lambda r: pct(r["bt"]), "nc", lambda r: f2(r["mc"]), lambda r: pct(r["bc"])],
+           ["Component", "Truck/SUV gens", "Truck/SUV net (gen-weighted avg of segment medians)", "Truck/SUV buy rate", "Car/CUV/van gens", "Car/CUV/van net (same)", "Car/CUV/van buy rate"])
+s += f"""
+Equal-weighted across these {len(MA)} components: truck/SUV buy rate **{eq_t*100:.0f}%** vs car/CUV/van **{eq_c*100:.0f}%**.
+
+**Verdict:** for interior trim and switches, trucks/SUVs do outperform like-for-like, so the earlier finding is not purely selection bias. But the claim that trucks/SUVs are *the* best opportunity overall is **not supported yet**: {COV['vehicles_by_status_now'].get('QUEUED', 0)} yard vehicles sit in generations with no market data, and the module/electronics categories with documented car failure patterns (DPS6 TCM, Nissan ESCL, Prius MFD, GM/Volvo/VW clusters, BMW/MINI FRM, Uconnect screens) are untested. Treat it as a hypothesis until the queue in section 6 runs.
+
+## 5. How the expanded research selects vehicles and components
+1. **Every yard vehicle gets a generation** (`scripts/generations_all.py`, most-specific match; anything unmatched becomes an explicit long-tail bucket). Nothing is dropped silently.
+2. **Priority score (0–100)**, no profitability prior: 35% yard availability (log of units), 20% estimated US installed-base tier (A >2M units sold … D <0.3M, order-of-magnitude estimate), 15% documented failure pattern, 15% neutral value prior (same for all, so no segment is favoured), 15% shared-platform parts.
+3. **Components come from three sources, labelled in `origin`:** (a) the first-pass list, (b) **vehicle-specific failure-pattern hypotheses** per generation (e.g. Focus 2012-18 DPS6 TCM, Maxima/Murano/Rogue steering lock, Prius MFD, GMT800 cluster, Panther auto-climate, Uconnect 8.4), (c) **market-discovered components**: stage A pulls every used listing category and up to 800 used-listing titles per generation *with no keyword*, classifies them into {len(__import__('discover').TAXO)} part types, and auto-queues any type with ≥3 listings and a median ask ≥ $40. Types without a spec are reported as "discovered, needs spec".
+4. **Shared parts** are queried once per platform group ({len(__import__('generations_all').SHARED)} groups, e.g. DPS6 TCM Focus+Fiesta, Nissan ESCL across 5 generations, GM 2003-06 truck/SUV clusters).
+
+## 6. Request plan (cache first)
+"""
+if QS:
+    s += table([dict(stage=k, **v) for k, v in QS["stages"].items()], ["stage", "requests", "cached", "new_calls"], ["Stage", "Requests", "Already cached", "New eBay calls"])
+    s += f"\n**Total new eBay calls: {QS['new_calls_total']}** plus {QS['sold_probe_estimate_calls']}. eBay Browse default quota is {QS['ebay_browse_default_daily_quota']:,}/day, so the whole plan fits in one day. Existing cache answers every first-pass request (0 calls).\n"
+s += """
+**Blocker:** `.env` (eBay keys) is not present in this checkout, so no new requests were made. Once it is restored:
+```
+python3 scripts/discover.py --run --max-calls 1100   # stages A + B, then mines discovered components
+python3 scripts/validate.py                          # stage C, priority order, cache first
+python3 scripts/sold_probe.py 300 3                  # stage D
+python3 scripts/analyze.py && python3 scripts/coverage_audit.py && python3 scripts/match_yard.py && python3 scripts/build_datasets.py && python3 scripts/build_reports.py && python3 scripts/build_field_guide.py
+```
+
+## 7. Coverage matrix: every generation in the yard
+Sorted by research priority. *Tested/planned* counts components with market data against components queued for that generation.
+
+"""
+s += table(COVM, ["priority_rank", "gen_id", lambda r: f'{r["make"]} {r["model"]}', "yard_years", "segment", "us_base_tier_est", "yard_total",
+                  lambda r: f'{r["richmond"]}/{r["southside"]}/{r["fort_lee"]}', "first_pass_status", lambda r: f'{r["components_tested_now"]}/{r["components_planned"]}',
+                  lambda r: r["legacy_best_net_real"] and f2(r["legacy_best_net_real"]), "components_queued", "priority_score"],
+           ["Pri", "Gen", "Vehicle", "Yard years", "Segment", "US base", "Yard qty", "Rich/South/FtLee", "First pass", "Tested/planned", "Best net (1st pass)", "Queued components", "Score"])
+open("reports/J_coverage_audit.md", "w").write(s)
+print("J ok", len(COVM))
