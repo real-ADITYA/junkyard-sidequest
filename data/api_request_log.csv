@@ -17463,3 +17463,46 @@ timestamp,api,endpoint,params,http_status,from_cache,note
 2026-12-07T13:17:42,ebay,browse/item_summary/search,"{""category_ids"": ""6000"", ""filter"": ""buyingOptions:{FIXED_PRICE|AUCTION|BEST_OFFER},itemLocationCountry:US,conditionIds:{3000}"", ""limit"": ""200"", ""q"": ""ford oem center cap""}",200,True,
 2026-12-07T13:17:42,ebay,browse/item_summary/search,"{""category_ids"": ""6000"", ""filter"": ""buyingOptions:{FIXED_PRICE|AUCTION|BEST_OFFER},itemLocationCountry:US,conditionIds:{3000}"", ""limit"": ""200"", ""q"": ""lexus oem center cap""}",200,True,
 2026-12-07T13:17:42,ebay,browse/item_summary/search,"{""category_ids"": ""6000"", ""filter"": ""buyingOptions:{FIXED_PRICE|AUCTION|BEST_OFFER},itemLocationCountry:US,conditionIds:{3000}"", ""limit"": ""200"", ""q"": ""mercedes oem center cap""}",200,True,
+2026-12-07T13:30:49,compsapi,v1/usage,{},200,False,free: does not count
+2026-12-07T13:32:34,compsapi,v1/usage,{},200,False,free: does not count
+2026-12-07T13:32:36,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Charger radio"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:33:12,compsapi,v1/usage,{},200,False,free: does not count
+2026-12-07T13:33:13,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""CX-9 third brake light"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:33:21,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Yaris cluster"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:33:30,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""MKS headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:33:38,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Malibu headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:33:47,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Econoline cup holder"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:33:56,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Corolla tail light"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:04,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Acura TL headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:12,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Beetle glove box"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:21,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Tacoma cluster"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:29,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Eclipse third brake light"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:37,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""S10 cluster"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:46,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Traverse amplifier"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:34:54,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""ES350 headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:02,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Sienna sliding door motor"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:11,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Prius display"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:18,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Trailblazer brake light"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:26,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Pilot console lid"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:34,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Highlander control"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:42,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Charger console lid"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:50,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""F250 overhead console"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:35:59,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""F250 cluster"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:36:10,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""XC90 control"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:36:18,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Grand Cherokee window switch"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:36:26,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Silverado window switch"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:36:34,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Civic ABS"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:36:43,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Azera headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:36:51,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""MDX headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:00,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""TSX headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:08,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Grand Cherokee headlight"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:17,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Elantra jack"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:26,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Silverado jack"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:34,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Tahoe console lid"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:42,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Silverado console lid"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:50,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Accord control"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:37:59,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Ram console lid"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:38:07,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Silverado cluster"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:38:15,compsapi,v1/sold,"{""category"": ""6030"", ""condition"": ""used"", ""days"": 90, ""q"": ""Sebring control"", ""size"": 240, ""stats"": ""1""}",200,False,counts toward plan
+2026-12-07T13:38:25,compsapi,v1/usage,{},200,False,free: does not count
+2026-12-07T13:39:32,compsapi,v1/usage,{},200,False,free: does not count

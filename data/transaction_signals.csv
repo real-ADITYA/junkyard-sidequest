@@ -1,0 +1,53 @@
+component,component_name,used_units_sold_lifetime,used_listings_probed,new_units_sold_lifetime,new_listings_probed,new_units_per_listing,candidates,ask_side_conditional_buys,shortlisted
+console_lid,Center console lid / armrest,3,67,15995,93,172.0,134,65,6
+sun_visor,Sun visor,53,60,5990,79,75.8,99,37,0
+third_brake,Third brake light (CHMSL),0,2,3295,6,549.2,20,8,2
+master_switch,Master power window switch (driver),83,40,2875,57,50.4,203,17,0
+cargo_cover,Cargo cover (retractable),4,22,1001,37,27.1,23,0,0
+overhead_console,Overhead console,55,23,660,28,23.6,47,18,1
+hvac_control,Climate/heater control panel,16,26,464,39,11.9,167,11,1
+shift_knob,Shift knob (manual/enthusiast),2,4,432,4,108.0,6,2,0
+glove_box,Glove box assembly/door,0,3,292,3,97.3,15,2,1
+int_door_handle,Interior door handle,0,1,235,3,78.3,78,0,0
+spare_cover,Spare tire cover,0,3,164,3,54.7,4,1,0
+cupholder,Cup holder,0,8,145,15,9.7,45,27,1
+fourwd_switch,4WD selector switch,0,2,79,3,26.3,20,0,0
+auto_dim_mirror,Auto-dimming rearview mirror (HomeLink/compass),13,5,0,0,,11,3,0
+jack_kit,OEM jack / tool kit,0,2,45,3,15.0,6,6,0
+tipm,Totally Integrated Power Module (TIPM),1,2,1,1,1.0,8,0,0
+nav_radio,Factory radio / nav / touchscreen head unit,1,1,0,0,,20,2,0
+slide_door_handle,Sliding door handle (minivan),0,3,4,3,1.3,11,1,0
+ext_door_handle,Exterior door handle,0,2,3,3,1.0,5,3,0
+headrest,Headrest,0,0,0,0,,45,18,0
+backup_cam,Backup / rear-view camera,0,0,0,0,,8,4,0
+fog_light,Fog light (OEM),0,0,0,0,,25,9,0
+cluster,Instrument cluster (gauges),0,0,0,0,,71,10,3
+key_fob,OEM key fob / smart key,0,0,0,0,,10,0,0
+frm,"Footwell module (FRM, BMW/MINI)",0,0,0,0,,4,0,0
+combo_switch,Steering column combination switch (turn/wiper),0,0,0,0,,12,2,0
+amp,Factory premium amplifier (Bose/JBL/Mark Levinson/Infinity),0,0,0,0,,78,43,1
+ign_cyl,Ignition switch / lock cylinder with key,0,0,0,0,,4,2,0
+seat_switch,Power seat switch,0,0,0,0,,6,0,0
+bcm,Body control module (BCM),0,0,0,0,,31,0,0
+mfd,Multi-function display / nav screen (Prius-type),0,0,0,0,,2,1,1
+clockspring,Clock spring (steering),0,0,0,0,,4,2,0
+side_mirror,Power side mirror assembly,0,0,0,0,,9,1,0
+ecm,Engine control module (ECM/PCM),0,0,0,0,,31,0,0
+headlight,Headlight assembly (OEM),0,0,0,0,,22,18,6
+abs_mod,ABS control module (EBCM),0,0,0,0,,28,0,0
+throttle_body,Electronic throttle body (ETM),0,0,0,0,,2,1,0
+cargo_table,Cargo floor / picnic table,0,2,0,0,,2,1,0
+tail_light,Tail light assembly (OEM),0,0,0,0,,9,3,1
+center_cap,Wheel center cap (OEM),0,0,0,0,,20,0,0
+slide_motor,Power sliding door motor / actuator,0,0,0,0,,8,5,2
+liftgate_mod,Power liftgate control module,0,0,0,0,,5,2,0
+tcm,Transmission control module (TCM),0,0,0,0,,14,0,0
+door_lock_act,Door lock actuator,0,0,0,0,,4,0,0
+apim,"SYNC module (APIM/ACM, Ford)",0,0,0,0,,8,3,0
+headlight_switch,Headlight switch,0,0,0,0,,5,0,0
+escl,Electronic steering column lock (ESCL),0,0,0,0,,5,0,0
+tccm,Transfer case control module (4WD),0,0,0,0,,2,0,0
+keypad,Keyless entry keypad (Ford SecuriCode),0,0,0,0,,7,0,0
+mirror_switch,Power mirror switch,0,0,0,0,,1,0,0
+eps_motor,Electric power steering motor/column,0,0,0,0,,5,0,0
+ign_skim,SKIM / WIN ignition module (Chrysler),0,0,0,0,,1,0,0

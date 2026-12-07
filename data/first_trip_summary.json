@@ -1,0 +1,40 @@
+{
+ "stores": [
+  "Richmond"
+ ],
+ "spend_worst_case": 99.58,
+ "items": 5,
+ "net_conservative_total": 201.44,
+ "net_median_total": 304.08,
+ "options": [
+  {
+   "stores": [
+    "Richmond"
+   ],
+   "items": 5,
+   "net": 201.44
+  },
+  {
+   "stores": [
+    "Fort Lee"
+   ],
+   "items": 5,
+   "net": 201.44
+  },
+  {
+   "stores": [
+    "Richmond",
+    "Southside"
+   ],
+   "items": 5,
+   "net": 176.06
+  },
+  {
+   "stores": [
+    "Southside"
+   ],
+   "items": 4,
+   "net": 172.14
+  }
+ ]
+}

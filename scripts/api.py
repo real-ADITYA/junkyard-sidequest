@@ -152,15 +152,23 @@ def reddit_search(q, subreddit=None, limit=100, refresh=False):
     return r["data"]
 
 # ---------------- CompsAPI (sold data) ----------------
+# Spec: CompsAPI OpenAPI 1.4.0 (servers: https://api.compsapi.com). Auth: X-API-Key header. The marketing site compsapi.com
+# is TLS-intercepted on the research network, but the API host is not. /v1/usage and /v1/health do not count against limits.
+COMPS = "https://api.compsapi.com"
+def _comps_h(): return {"X-API-Key": ENV["COMPSAPI_KEY"], "Accept": "application/json", "User-Agent": "parts-research/1.0"}
+def comps_usage():
+    st, d = _http(COMPS + "/v1/usage", _comps_h())
+    _log("compsapi", "v1/usage", {}, st, False, "free: does not count")
+    return st, d
 def comps_search(q, refresh=False, **kw):
-    """CompsAPI sold-listing search. NOTE: blocked on the 2026-12-07 research network (Fortinet TLS interception).
-    Endpoint path/params must be confirmed against https://compsapi.com/docs before first use."""
+    """GET /v1/sold. One request = one call against the plan. Cached forever by full URL (key never in the URL)."""
     p = {"q": q, **kw}
-    url = "https://api.compsapi.com/v1/sold?" + urllib.parse.urlencode(p)
+    url = COMPS + "/v1/sold?" + urllib.parse.urlencode(p)
     def fetch():
-        st, d = _http(url, {"Authorization": "Bearer " + ENV["COMPSAPI_KEY"]})
-        _log("compsapi", "v1/sold", p, st, False, "counts toward 100/month")
+        st, d = _http(url, _comps_h())
+        _log("compsapi", "v1/sold", p, st, False, "counts toward plan")
         if st != 200: raise RuntimeError(f"compsapi {st}: {d}")
         return d
     r, hit, _ = _cached("compsapi", url, fetch, refresh)
+    if hit: _log("compsapi", "v1/sold", p, 200, True)
     return r["data"]

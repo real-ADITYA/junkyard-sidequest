@@ -1,0 +1,8 @@
+trip_id,status,cid,part,yard,row,donor,donor_vin,oem_part_number,variant_side_color,purchase_date,yard_price_paid,tax_paid,admission_share,tested_result,condition_notes,packed_lb_actual,box_actual,list_date,list_price,sold_date,sale_price,shipping_charged,label_cost,ebay_fees,promoted_fee,supplies_cost,returned,return_reason,refund_amount,notes
+T1,planned,HON-PILOT-2|console_lid,Center console lid / armrest,Richmond,Import 19 G,2010 Pilot Maroon,5FNYF4H49AB023926,,,,,,,,,,,,,,,,,,,,,,,
+T1,planned,FOR-SD-1|overhead_console,Overhead console,Richmond,Ford 10 C,1999 F-250 Green,1FTNX21S6XEE04334,,,,,,,,,,,,,,,,,,,,,,,
+T1,planned,RAM-DR|console_lid,Center console lid / armrest,Richmond,Chrysler 12 F,2005 Ram Silver,3D7KS28D25G820241,,,,,,,,,,,,,,,,,,,,,,,
+T1,planned,FOR-ESERIES|cupholder,Cup holder,Richmond,Ford 11 N,2001 E-350 White,1FTSE34L21HB07795,,,,,,,,,,,,,,,,,,,,,,,
+T1,planned,TOY-PRIUS-XW20|mfd,Multi-function display / nav screen,Richmond,Import 6 H,2009 PRIUS Red,JTDKB20U493469136,,,,,,,,,,,,,,,,,,,,,,,
+T1,add-on,FOR-SD-1|cluster,Instrument cluster,Richmond,Ford 10 C,1999 F-250 Green,1FTNX21S6XEE04334,,,,,,,,,,,,,,,,,,,,,,,
+T1,add-on,TOY-TACOMA-N140|cluster,Instrument cluster,Richmond,Import 9 B,2000 Tacoma Tan,5TENL42NXYZ698724,,,,,,,,,,,,,,,,,,,,,,,

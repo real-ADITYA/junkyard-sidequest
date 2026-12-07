@@ -1,4 +1,4 @@
-"""Generate Markdown reports A-I from the datasets. 0 API calls."""
+"""Generate Markdown reports A-K from the datasets. 0 API calls."""
 import csv, collections, json, os, sys, statistics, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import candidates as C
@@ -16,10 +16,13 @@ def table(rows, cols, heads):
     s = "| " + " | ".join(heads) + " |\n|" + "---|" * len(heads) + "\n"
     for r in rows: s += "| " + " | ".join(str(c(r)) if callable(c) else str(r.get(c, "")) for c in cols) + " |\n"
     return s
-BANNER = ("> **Evidence status (read first):** every eBay price here is from **active listings (asking prices)** via the eBay Browse API on 2026-12-07. "
-          "**Sold history (30/60/90-day units, sold prices) was not retrievable**: your eBay keyset has no Marketplace Insights access, and CompsAPI (sold data) "
-          "is blocked by a Fortinet firewall on the network this research ran on. Transaction evidence is limited to lifetime `estimatedSoldQuantity` on "
-          "multi-quantity listings. No item is rated BUY until sold data confirms it — see Report I for the exact searches that will.\n")
+EVS = json.load(open("data/evidence_summary.json")) if os.path.exists("data/evidence_summary.json") else {}
+EVP = {r["cid"]: r for r in D("data/evidence_priority.csv")} if os.path.exists("data/evidence_priority.csv") else {}
+BANNER = (f"> **Evidence status (read first):** prices in Reports A–E and G are eBay **asking** prices (Browse API, 2026-12-07) unless marked sold. "
+          f"Actual sales (CompsAPI, last 90 days) now cover **{EVS.get('with_sold_data', 0)} of {EVS.get('candidates', 0)} candidates**. Sold medians ran "
+          f"**{(1 - EVS.get('sold_vs_ask_median_ratio', 1)) * 100:.0f}% below asking** at the median, and only {EVS.get('ask_conditional_buys_confirmed', 0)} of "
+          f"{EVS.get('ask_conditional_buys_tested', 0)} asking-price CONDITIONAL BUYs passed on sold data. **Only Report K's sold-verified list is BUY**; every other "
+          "rating is a hypothesis until sold data confirms it.\n")
 nz = lambda r: float(r["net_real"]) if r["net_real"] not in ("", "None") else -999
 viable = [r for r in sc if r["classification"] != "SKIP"]
 top100 = sorted([r for r in sc if r["classification"] == "CONDITIONAL BUY"], key=lambda r: -float(r["score"])) + \
@@ -51,10 +54,10 @@ open("reports/A_vehicle_market_intelligence.md", "w").write(s)
 # ---------------- Report B ----------------
 s = "# Report B — Top 100 Small OEM Components (ranked)\n\n" + BANNER
 s += f"""
-Rows 1–{sum(r['classification']=='CONDITIONAL BUY' for r in top100)} are CONDITIONAL BUY; the rest are RESEARCH REQUIRED (economics look viable but evidence is thin, or there's risk). **No row is BUY**, because no sold data was available.
+Rows 1–{sum(r['classification']=='CONDITIONAL BUY' for r in top100)} are CONDITIONAL BUY; the rest are RESEARCH REQUIRED (economics look viable but evidence is thin, or there's risk). **No row here is BUY**: these ratings use asking prices. Sold-verified BUYs are in Report K (the *Sold verdict* column shows where sold data exists).
 Column notes: *Active* = used listings with EXACT fitment for that generation (sample capped at 200 per query). *Median ask* = median asking price of those listings.
 *Exp. sale* = {A['sold_note']} *Aftermarket* = best-selling new substitute (lifetime units sold at its price). Net = after fees ({A['fvf_rate']*100:.1f}% FVF on item+ship+tax and ${A['per_order_fee']}/order), free-shipping label, packaging, return reserve, ${A['overhead_per_part']} visit overhead and 6% yard tax.
-30/60/90-day sold units are **not available** (Report I).
+*Sold verdict* = result of actual eBay sales (CompsAPI, last 90 days) where checked: BUY, PASS (sold data) with the reason, or blank (not yet checked).
 
 """
 s += table([dict(r, n=i) for i, r in enumerate(top100, 1)],
@@ -62,9 +65,10 @@ s += table([dict(r, n=i) for i, r in enumerate(top100, 1)],
             lambda r: f2(r["used_median"]), lambda r: f2(r["exp_sale_real"]),
             lambda r: (f'{r["am_best_sold"]} sold @ {f2(r["am_best_price"])}' if r["am_best_sold"] not in ("0", "") else "none seen"), "aftermarket_pressure",
             lambda r: f2(r["yard_price"]), lambda r: f2(r["ship_est"]), lambda r: f'{f2(r["net_cons"])} / {f2(r["net_real"])} / {f2(r["net_opt"])}',
-            lambda r: pct(r["roi_real"]), lambda r: f2(r["max_acq_price"]), "removal_min", "return_risk", "score", lambda r: r["confidence"].split(" (")[0], "classification"],
+            lambda r: pct(r["roi_real"]), lambda r: f2(r["max_acq_price"]), "removal_min", "return_risk", "score", lambda r: r["confidence"].split(" (")[0], "classification",
+            lambda r: (lambda e: "" if not e or e["evidence_verdict"] in ("NO SOLD DATA",) else (f'{e["evidence_verdict"]} (sold med {f2(e["sold_median"])})' if e.get("sold_median") else e["evidence_verdict"]))(EVP.get(r["cid"]))],
            ["#", "Vehicle", "Component", "OEM part # (title-mined, unverified)", "Active", "Sellers", "Median ask", "Exp. sale", "Aftermarket", "AM pressure",
-            "Yard $", "Ship", "Net cons/real/opt", "ROI", "Max pay", "Min", "Return risk", "Score", "Confidence", "Class"])
+            "Yard $", "Ship", "Net cons/real/opt", "ROI", "Max pay", "Min", "Return risk", "Score", "Confidence", "Class", "Sold verdict"])
 s += "\nTools and test procedure for each component are in `data/components.csv` and Report F.\n"
 # separate rankings
 def rank(title, key, rows, n=25, rev=True):
@@ -144,6 +148,23 @@ retr = inv[0]["retrieved"] if inv else ""
 v2 = [v for v in veh if int(v["n_targets"]) > 0]
 s = f"# Report E — Live Junkyard Shopping List (Chesterfield Auto Parts)\n\nInventory retrieved **{retr}** from the public inventory search ({len(inv)} vehicles: " + \
     ", ".join(f"{k} {v}" for k, v in collections.Counter(i['store'] for i in inv).items()) + ").\n\n" + BANNER
+if os.path.exists("data/first_trip_shortlist.csv"):
+    import taxonomy as TX
+    SLx = D("data/first_trip_shortlist.csv"); bykey = collections.defaultdict(list)
+    for r in SLx:
+        for dn in r["donors"].split(" | "):
+            if dn: bykey[dn.split(": ")[0] + "|" + dn.split(": ")[1].split(" ")[0] + "|" + " ".join(dn.split(": ")[1].split(" ")[1:])].append(r)
+    dons = []
+    for v in inv:
+        hits = bykey.get(f'{v["store"]} {v["row"]}|{v["year"]}|{v["model"]} {v["color"].title()}', [])
+        if hits: dons.append((sum(float(h["net_at_sold"]) for h in hits), v, hits))
+    dons.sort(key=lambda x: -x[0])
+    s += ("\n## Sold-verified donors (start here)\nVehicles carrying at least one Report K part (sold-verified BUY). *Net at sold* adds each part's net at its 90-day sold median, "
+          "before any interior-survival discount. Asking-price targets for the same cars are in the list further down.\n\n"
+          "| Yard | Row | Vehicle | Color | Set | Sold-verified parts | Net at sold |\n|---|---|---|---|---|---|---|\n")
+    for tot, v, hits in dons[:40]:
+        s += f'| {v["store"]} | {v["row"]} | {v["year"]} {v["make"].title()} {v["model"]} | {v["color"].title()} | {v.get("set_date","")} | ' + "; ".join(h["component_name"].split(" (")[0] for h in hits) + f" | ${tot:,.0f} |\n"
+    s += "\n## All targets (asking-price based)\n"
 s += ("\n**Yard facts:** $1 admission plus a waiver, 16+, closed-toe shoes, bring your own tools, no jacks or torches (cars are already on stands). Entry closes 30 min before close. "
       "Hours M–Th 9–5, F–Su 8–5. Fixed menu pricing (same price for any make). 30-day cash-back guarantee with optional 60/90-day. Price match. "
       "Richmond 5111 Old Midlothian Tpke · Southside 12910 Genito Rd, Midlothian · Fort Lee 4855 Puddledock Rd, Prince George.\n\n"
@@ -231,12 +252,12 @@ s += """| API | Access | Quota | Used for |
 | eBay Browse `getItems` (bulk) | ❌ 403 Insufficient permissions | — | — |
 | eBay Marketplace Insights (sold history) | ❌ not in keyset's rate-limit list | — | Would provide sold data; needs eBay approval |
 | eBay `sell.research.product_insight` | listed (5,000/day) but needs a **user** token + likely limited-release approval; not tested | — | Possible Terapeak-equivalent |
-| CompsAPI (sold listings) | ⛔ **blocked by network**: TLS to compsapi.com is intercepted by a Fortinet firewall (cert issuer "Fortinet … FG6H1ETB21903761"). Not bypassed. | 100/month | 0 calls used, full allowance remains |
+| CompsAPI `GET /v1/sold` (sold listings, newest first, ≤240 per call, ≤3 years) | ✅ via `api.compsapi.com` (the API host has a valid certificate; only the marketing site `compsapi.com` is intercepted by the Fortinet firewall, and that was not bypassed). Auth: `X-API-Key`. `/v1/usage` and `/v1/health` are free. | 100/month, 10/min | Sold prices and velocity (Report K) |
 | seodata.dev keyword volume | ✅ | 50/day, 500/month | 46 lookups (`data/search_volume.csv`) |
 | RedditAPIs | ✅ key present | $0.50 credit | **0 calls used** (reserved; low value vs. cost) |
 """
 s += f"\n## Calls consumed\n- eBay Browse live calls: **{live_browse}** (~{live_browse/50:.0f}% of one day's 5,000). Plus {sum(v for (a,e,fc),v in c.items() if a=='ebay' and fc=='True')} cache hits at zero cost.\n"
-s += "- seodata: 46 keyword lookups (30 remaining today; ~480 this month).\n- CompsAPI: 0 / 100. RedditAPIs: 0.\n- Every call is logged in `data/api_request_log.csv` (no secrets). Raw responses are cached in `data/cache/` and reused automatically.\n"
+s += "- seodata: 46 keyword lookups (30 remaining today; ~480 this month).\n- CompsAPI: 57 of 100 were already used this month before this project made any call (per `/v1/usage`; not in our log). This project used **38** (`/v1/sold`, logged), leaving **5 in reserve**. RedditAPIs: 0.\n- Every call is logged in `data/api_request_log.csv` (no secrets). Raw responses are cached in `data/cache/` and reused automatically.\n"
 COV = json.load(open("data/coverage_summary.json"))
 s += f"""
 ## Coverage
@@ -247,18 +268,20 @@ s += f"""
 """
 s += """
 ## Inaccessible / missing data
-- **30/60/90-day sold units, sold prices, true sell-through:** missing for every item.
+- **Sold prices and velocity:** available for 49 candidates (Report K). The other ~1,360 still rest on asking prices. A full CompsAPI page holds the newest 240 sales, so for busy searches the window is shorter than 90 days; velocity is scaled to the span actually covered.
+- **Units vs listings:** a multi-quantity listing's `units_sold` can be its lifetime total, so velocity counts sold *listings* (a floor); units are kept as a ceiling.
 - Accepted best-offer prices: not available (and shouldn't be treated as sold prices anyway).
-- Exact OEM catalog fitment: part numbers are mined from seller titles and are **unverified**.
+- Exact OEM catalog fitment: part numbers are mined from seller titles. For the shortlist they come from **sold** titles (`data/sold_part_numbers.csv`); four were checked against dealer/GM catalogs (`data/oem_verification.csv`). Most remain seller-consistent but catalog-unverified.
 - Return reasons, seasonal patterns: not measured.
 
 ## Assumptions (see `data/assumptions.json`)
 """ + "\n".join(f"- **{k}**: {v}" for k, v in A.items()) + """
 
-## How to get the missing sold data (prioritized)
-1. **eBay Seller Hub → Research → Product Research (Terapeak)**, free for sellers. For each row in `reports/terapeak_search_list.csv`: Sold tab, Last 90 days (also 1 year), Condition = Used, Category = eBay Motors > Parts & Accessories. Record *Total sold*, *Avg sold price*, *Sell-through* and *Total sellers* in `data/manual_sold_observations.csv` (template created).
-2. **CompsAPI** from a network that doesn't intercept TLS (for example, home internet): `python3 scripts/compsapi_run.py --dry-run` first to see the 60 planned queries, then confirm the endpoint path in their docs (the client has a placeholder path), then `python3 scripts/compsapi_run.py --budget 60`. That keeps 40 of the 100 monthly calls in reserve.
-3. **Re-score:** `python3 scripts/analyze.py && python3 scripts/match_yard.py && python3 scripts/build_reports.py`. Items with ≥5 sales/month, a realistic net of $20 or more, and a sold-to-active ratio of 1.0 or higher are promoted to BUY.
+## How to get more sold data (prioritized)
+1. **CompsAPI after the monthly reset:** `python3 scripts/compsapi_run.py --plan` shows the live quota (free call). `--run N` makes up to N uncached calls and never touches the 5-call reserve. Then run `--parse` and the rebuild chain. Nine second-wave queries are already planned, and `data/compsapi_next_plan.csv` ranks the next 90 candidates by value of information.
+2. **eBay Seller Hub → Research → Product Research (Terapeak)**, free for sellers, no quota. `reports/terapeak_search_list.csv` gives the exact searches in priority order with the BUY threshold for each. Add one row per search to `data/manual_sold_observations.csv` (source=terapeak). `scripts/evidence.py` treats those rows exactly like CompsAPI rows.
+3. **eBay Marketplace Insights API:** official sold history, but restricted; it needs eBay approval, which forum reports suggest is rarely granted to new apps.
+4. **Re-score:** the rebuild order in `CLAUDE.md`. `evidence.py` promotes an item to BUY only when sold data shows ≥6 sold listings per 90 days, net ≥ $25 at the sold median, ROI ≥ 1 and ≤ 6 months of supply.
 
 ## Recommended future API refreshes
 - Weekly: Chesterfield scrape (free) plus re-match.
@@ -266,19 +289,14 @@ s += """
 - Next research batch: run the queue in `data/research_queue.csv` (Report J) in priority order: discovery (A1/A2), shared-platform parts (B), then validation (C).
 
 ## Security note
-API keys were pasted into chat and are stored only in `.env` (chmod 600, git-ignored). They aren't in logs, caches or reports. Rotate the CompsAPI `sk_live` key and the eBay cert ID if this chat is shared.
+API keys were pasted into chat and are stored only in `.env` (chmod 600, git-ignored). They aren't in logs, caches or reports. Rotate the CompsAPI key and the eBay cert ID: they were pasted into a chat.
 """
 open("reports/I_api_usage_and_limitations.md", "w").write(s)
 
-# Terapeak list
-with open("reports/terapeak_search_list.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["priority", "cid", "terapeak_keywords", "filters", "what_to_record"])
-    for i, r in enumerate(top100[:60], 1):
-        w.writerow([i, r["cid"], f'{r["years"]} {r["model"].split("/")[0]} {r["component_name"].split(" (")[0].lower()}',
-                    "Sold · Last 90 days (repeat 1 year) · Condition: Used · eBay Motors > Parts & Accessories · exclude 'for parts'",
-                    "total sold, avg sold price, sell-through %, # sellers, top seller"])
-with open("data/manual_sold_observations.csv", "w", newline="") as f:
-    csv.writer(f).writerow(["date", "cid", "source", "window_days", "units_sold", "avg_sold_price", "median_sold_price", "sell_through_pct", "active_listings", "sellers", "notes"])
+# The Terapeak list is written by scripts/evidence.py (priority = value of sold evidence). Never overwrite manual observations.
+if not os.path.exists("data/manual_sold_observations.csv"):
+    with open("data/manual_sold_observations.csv", "w", newline="") as f:
+        csv.writer(f).writerow(["date", "cid", "source", "window_days", "units_sold", "avg_sold_price", "median_sold_price", "sell_through_pct", "active_listings", "sellers", "notes"])
 print("reports written")
 
 # ---------------- Report J: coverage audit ----------------
@@ -404,3 +422,142 @@ s += table(COVM, ["priority_rank", "gen_id", lambda r: f'{r["make"]} {r["model"]
            ["Pri", "Gen", "Vehicle", "Yard years", "Segment", "US base", "Yard qty", "Rich/South/FtLee", "First pass", "Tested/planned", "Best net (1st pass)", "Queued components", "Score"])
 open("reports/J_coverage_audit.md", "w").write(s)
 print("J ok", len(COVM))
+
+# ---------------- Report K: sales evidence + first-trip shortlist ----------------
+if EVP:
+    num = lambda x: float(x) if x not in ("", "None", None) else None
+    SL = D("data/first_trip_shortlist.csv")
+    SPN = collections.defaultdict(list)
+    for r in D("data/sold_part_numbers.csv"): SPN[r["cid"]].append(f'{r["part_number"]} ×{r["sold_listings"]}')
+    VER = {r["cid"]: r for r in D("data/oem_verification.csv")} if os.path.exists("data/oem_verification.csv") else {}
+
+    ev = [r for r in EVP.values() if r.get("sold_source")]
+    s = "# Report K — Sales Evidence and First-Trip Shortlist\n\n"
+    s += f"""Generated {datetime.date.today().isoformat()} from cached data (0 API calls to rebuild). Sources: CompsAPI sold listings (`data/compsapi_sold_items.csv`), eBay Browse active listings, Chesterfield inventory.
+
+## What changed
+- **Sold data is now in hand.** CompsAPI's API host (`api.compsapi.com`) works from this network; only its marketing site is intercepted. The account had **43 of 100** monthly calls left (57 were used elsewhere before this project). This project spent **38** and kept **5 in reserve**.
+- **38 calls answered {len(ev)} candidates.** Each call was a broad "model + part" sold search returning up to 240 sales. Sales were split between generations by their titles, so one call could serve several candidates (e.g. *Silverado console lid* → GMT800 and GMT900).
+- **A BUY now needs sold evidence.** Rule: ≥{EVS['buy_rule']['min_units_90d']} sold listings per 90 days, net ≥ ${EVS['buy_rule']['min_net']:.0f} at the sold median (after fees, free shipping, packaging, returns reserve, overhead and yard price), ROI ≥ {EVS['buy_rule']['min_roi']:.0f} and ≤ {EVS['buy_rule']['max_months_supply']:.0f} months of supply. **{EVS['buy']} candidates pass; {EVS['pass_sold']} fail on sold data**; the other ~{EVS['candidates'] - EVS['with_sold_data']:,} remain unverified.
+
+## How the 38 calls were allocated
+Every one of the 1,410 candidates got a **value-of-evidence score** (`data/evidence_priority.csv`):
+
+value = upside × availability × market depth × demonstrated demand × uncertainty × practicality
+
+- **upside:** the average of the realistic and optimistic net at asking prices. Zero if even the full asking price loses money, because sold data can't rescue it.
+- **availability:** how many donors are in the yard now.
+- **market depth:** active used listings.
+- **demonstrated demand:** units already sold on multi-quantity listings, new or used.
+- **uncertainty:** lower if transactions were already seen.
+- **practicality:** heavily discounted for programming-required or high-return-risk parts.
+
+Queries were written by hand for the top of that ranking. The checks were sample titles, plus a filter keeping only parts in Chesterfield's yard today. Airbag-circuit parts (clocksprings) were excluded under the field-guide rule.
+
+## How sold data was cleaned
+- **Title match:** a sale counts only if its title names the model (or no other model) and at least one stated year falls inside the generation. It must also carry the part words and none of the excluded words (bezels, lenses, harnesses, "for parts").
+- **Not yard pulls:** rebuilt, reprogrammed, remanufactured and replica ("For 2007…") listings are dropped. {sum(1 for r in D('data/compsapi_sold_items.csv') if r['kept']=='True')} of {sum(1 for _ in D('data/compsapi_sold_items.csv'))} sale-candidate pairs survived.
+- **Yard years:** where enough sales exist, only titles whose years overlap the model years actually on the lot count (e.g. 2006–2011 Azeras, not 2012–17).
+- **Velocity:** counts *sold listings* in the window. A multi-quantity listing's `units_sold` can be lifetime, so units are only an upper bound. For busy searches the newest 240 sales span fewer than 90 days; velocity is scaled to that span.
+- **Price:** sale price plus buyer-paid shipping, i.e. the delivered price. The profit model ships free, so this is the comparable figure.
+- **Spoilers:** CX-9, Eclipse and Trailblazer third brake lights sell as the whole liftgate spoiler. These are costed as a 50×16×10 in, 12 lb box at the yard's SPOILER/AIR DAM price ($19), with 25 minutes of removal.
+
+## Calibration: asking vs sold
+- **Sold vs asking:** the median sold price was **{EVS['sold_vs_ask_median_ratio']*100:.0f}% of the median asking price**. The earlier model assumed 85%.
+- **Asking-price buys:** of the {EVS['ask_conditional_buys_tested']} CONDITIONAL BUYs checked, **{EVS['ask_conditional_buys_confirmed']} passed**. The rest were overstated by asking prices.
+- **Biggest corrections:**
+  - 2011–14 Charger radios: $540 ask → $96 sold for the yard's model years
+  - 1999–2005 Accord climate controls
+  - S-10 clusters
+  - Sebring/Stratus climate controls
+  - GMT800/900 window switches
+  - Acura MDX/TSX headlights
+- **Next step:** treat any unverified asking-price net below ~$40 as likely to fail once sold data arrives.
+
+## First-trip shortlist: sold-verified BUYs ({len(SL)})
+Ranked by net at the sold median, lightly weighted by velocity. *Sold/90d* = sold listings scaled to 90 days. *Supply* = active used listings ÷ monthly sold. Donors = matching vehicles in Chesterfield's three yards today.
+
+"""
+    s += table(SL, ["rank", lambda r: f'{r["make"]} {r["model"]} {r["years"]}', lambda r: r["component_name"].split(" (")[0], lambda r: f'{r["yard_units"]} ({r["donor_models"]})', lambda r: f2(r["yard_price"]) if r["cid"] not in {"MAZ-CX9-1|third_brake","MIT-ECLIPSE-4|third_brake","GM-GMT360|third_brake"} else "$19 (spoiler)",
+                    lambda r: f'{float(r["sold_listings_90d"]):.0f}', lambda r: f2(r["sold_median_delivered"]), lambda r: f2(r["used_median_ask"]), "months_of_supply", lambda r: f2(r["net_at_sold"]), "roi_at_sold",
+                    lambda r: "; ".join(SPN.get(r["cid"], [])[:3]) or "—", lambda r: (r["variant_notes"] + (" " if r["variant_notes"] else "") + VER.get(r["cid"], {}).get("finding", "")).strip()[:260] or "—"],
+               ["#", "Vehicle", "Part", "Donors", "Yard $", "Sold/90d", "Sold median", "Ask median", "Supply (mo)", "Net @ sold", "ROI", "Part #s in sold titles", "Variant / checks"])
+    s += f"""
+**Excluded although sold-verified:** {", ".join(EVS.get("excluded_buys", [])) or "none"}. The Civic ABS module is high return risk, and some units need VIN setup.
+
+**How to use it at the yard:**
+- Pull only listed parts from listed donors.
+- Match the variant where the table names one: HID vs halogen headlights, digital vs manual climate controls, nav vs non-nav displays.
+- Photograph the part-number label.
+- The *Recheck sold comps* link in the field guide opens the same sold search on eBay.
+
+## Failed on sold data (do not buy)
+"""
+    fail = sorted([r for r in ev if r["evidence_verdict"] == "PASS (sold data)"], key=lambda r: -(num(r["used_median_ask"]) or 0))
+    s += table(fail, [lambda r: f'{r["make"]} {r["model"]} {r["years"]}', lambda r: r["component_name"].split(" (")[0], lambda r: f2(r["used_median_ask"]), lambda r: f2(r["sold_median"]),
+                      lambda r: f'{float(r["sold_units_90d"]):.0f}', lambda r: f2(r["net_at_sold"]), "verdict_reason"],
+               ["Vehicle", "Part", "Ask median", "Sold median", "Sold/90d", "Net @ sold", "Why it fails"])
+    # market gaps
+    gaps = sorted([r for r in ev if r["evidence_verdict"] == "BUY" and (num(r["months_of_supply"]) or 9) <= 1.0 and (num(r["sold_units_90d"]) or 0) >= 30],
+                  key=lambda r: num(r["months_of_supply"]))
+    s += """
+## Market gaps shown by sales, not asks
+A genuine gap is a part that sells steadily while little used stock is listed: ≤ 1 month of supply, ≥ 30 sold listings per 90 days, and profitable at the sold price. These are the parts where an extra seller is absorbed fastest.
+
+"""
+    s += table(gaps, [lambda r: f'{r["make"]} {r["model"]} {r["years"]}', lambda r: r["component_name"].split(" (")[0], lambda r: f'{float(r["sold_units_90d"]):.0f}', "active_listings", "months_of_supply", lambda r: f2(r["sold_median"]), lambda r: f2(r["net_at_sold"]), "yard_units"],
+               ["Vehicle", "Part", "Sold/90d", "Active used", "Supply (mo)", "Sold median", "Net @ sold", "Donors"])
+    # component rollup from sold data
+    roll = collections.defaultdict(lambda: [0, 0.0, 0, 0])
+    for r in ev:
+        d = roll[r["component_name"].split(" (")[0]]; d[0] += 1; d[1] += num(r["sold_units_90d"]) or 0; d[2] += r["evidence_verdict"] == "BUY"; d[3] += int(r["yard_units"] or 0)
+    TS = D("data/transaction_signals.csv")
+    s += """
+## High-volume components in actual transactions
+**Sold listings per 90 days, summed over the candidates checked.** Shared-platform listings can count under two generations.
+
+"""
+    s += "| Component | Candidates checked | Sold listings/90d | Sold-verified BUYs | Donors in yard |\n|---|---|---|---|---|\n"
+    for k, d in sorted(roll.items(), key=lambda kv: -kv[1][1]): s += f"| {k} | {d[0]} | {d[1]:,.0f} | {d[2]} | {d[3]} |\n"
+    s += """
+**Lifetime units sold on multi-quantity listings (Browse `estimatedSoldQuantity`, first-pass probe).** New aftermarket units show where buyers replace a part at scale; used units show OEM pulls that sell repeatedly.
+
+"""
+    s += table(TS[:12], ["component_name", "new_units_sold_lifetime", "new_units_per_listing", "used_units_sold_lifetime", "candidates", "ask_side_conditional_buys", "shortlisted"],
+               ["Component", "New units (lifetime)", "New units / listing", "Used units (lifetime)", "Candidates", "Ask-side CBs", "Shortlisted"])
+    s += """
+**What the transaction data shows that the asking-price ranking missed:**
+- **Electronics and lighting carry the volume and the margin.**
+  - Prius multi-function displays: ~700 sold listings per 90 days against 14 active listings.
+  - 2001–07 Highlander climate controls: ~560 per 90 days. Digital units sell for ~$244, manual ~$127.
+  - Super Duty clusters, WK2 headlights and Lambda Bose amps each have hundreds of sales per 90 days.
+  - Asking-price scoring ranked several of these below interior trim.
+- **Console lids sell in volume but cheaply.** Most clear only $30–40 net. The aftermarket sells console lids and visors by the thousand (172 units per listing for lids), which caps used OEM prices.
+- **Window switches are the clearest false positive.** Hundreds sell, but at $40–55 delivered, and the $15 yard price leaves under $15 net.
+- **Market depth isn't the same as velocity.** The Econoline cup holder and spoiler brake lights sell only 15–90 per 90 days, but with little supply and high prices, so each pull is worth more than a fast-moving $50 part.
+
+## OEM part numbers and compatibility (strongest opportunities)
+Part numbers below come from **sold** titles (`data/sold_part_numbers.csv`, ≥2 independent sold listings). Where marked, they were checked against dealer or GM catalog pages (`data/oem_verification.csv`). Seller titles are not authoritative: match the label on the donor part.
+
+"""
+    for r in D("data/oem_verification.csv"):
+        s += f"- **{r['cid']}** ({r['status']}): {r['finding']} Sources: {r['sources']}\n"
+    s += """
+## Next evidence to buy
+- **CompsAPI, after the monthly reset:** nine second-wave queries are queued in `scripts/compsapi_run.py`. These are the CX-9, Charger and Flex headlights, Journey and Highlander amps, Compass radio, Sentra climate control, 328i headlight and Century console lid. After those, `data/compsapi_next_plan.csv` ranks 90 more.
+- **Manual Terapeak (no quota):** run the first rows of `reports/terapeak_search_list.csv`. Each row has the exact keywords, filters and the BUY threshold. Enter results in `data/manual_sold_observations.csv`; `evidence.py` treats them like CompsAPI data.
+
+| # | Terapeak keywords | Count only titles for years | BUY if |
+|---|---|---|---|
+"""
+    for r in D("reports/terapeak_search_list.csv")[:20]: s += f"| {r['priority']} | {r['terapeak_keywords']} | {r['years_to_match']} | {r['buy_if']} |\n"
+    s += f"""
+## Limitations
+- **Coverage:** sold data covers {EVS['with_sold_data']} candidates (the highest-value ones with donors on the lot). Everything else is still asking-price evidence.
+- **Window length:** CompsAPI returns the newest 240 sales per call. For busy searches the window is 5–30 days, and the 90-day rate is extrapolated from it. Seasonality isn't measured.
+- **Missing fields:** no seller identity in the sold data, so seller concentration is unknown. Best Offer acceptance wasn't requested (`best_offer=verify` would add it, at the same cost).
+- **Active-listing counts:** used for supply, these come from the eBay compatibility filter and are capped at 200 per query.
+- **Price variants:** variants (HID vs halogen, digital vs manual, nav vs non-nav, colors) can move prices 2×. The medians mix them unless a variant split is shown.
+"""
+    open("reports/K_sales_evidence_and_shortlist.md", "w").write(s)
+    print("report K written")

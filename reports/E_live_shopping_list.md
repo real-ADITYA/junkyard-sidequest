@@ -2,7 +2,55 @@
 
 Inventory retrieved **2026-12-07T11:41:12** from the public inventory search (2274 vehicles: Richmond 978, Southside 653, Fort Lee 643).
 
-> **Evidence status (read first):** every eBay price here is from **active listings (asking prices)** via the eBay Browse API on 2026-12-07. **Sold history (30/60/90-day units, sold prices) was not retrievable**: your eBay keyset has no Marketplace Insights access, and CompsAPI (sold data) is blocked by a Fortinet firewall on the network this research ran on. Transaction evidence is limited to lifetime `estimatedSoldQuantity` on multi-quantity listings. No item is rated BUY until sold data confirms it — see Report I for the exact searches that will.
+> **Evidence status (read first):** prices in Reports A–E and G are eBay **asking** prices (Browse API, 2026-12-07) unless marked sold. Actual sales (CompsAPI, last 90 days) now cover **49 of 1410 candidates**. Sold medians ran **20% below asking** at the median, and only 25 of 38 asking-price CONDITIONAL BUYs passed on sold data. **Only Report K's sold-verified list is BUY**; every other rating is a hypothesis until sold data confirms it.
+
+## Sold-verified donors (start here)
+Vehicles carrying at least one Report K part (sold-verified BUY). *Net at sold* adds each part's net at its 90-day sold median, before any interior-survival discount. Asking-price targets for the same cars are in the list further down.
+
+| Yard | Row | Vehicle | Color | Set | Sold-verified parts | Net at sold |
+|---|---|---|---|---|---|---|
+| Southside | Asian Import 21 L | 2006 Hyundai Azera | White | 11/25/2026 | Headlight assembly | $118 |
+| Richmond | Import 4 D | 2006 Hyundai Azera | Purple | 11/19/2026 | Headlight assembly | $118 |
+| Fort Lee | Import 1 K | 2007 Hyundai Azera | Tan | 11/17/2026 | Headlight assembly | $118 |
+| Fort Lee | Import 7 D | 2011 Hyundai Azera | White | 12/2/2026 | Headlight assembly | $118 |
+| Fort Lee | Import 12 J | 2007 Mazda CX-9 | Black | 10/15/2026 | Third brake light | $106 |
+| Fort Lee | Import 27 L | 2008 Mazda CX-9 | Blue | 11/17/2026 | Third brake light | $106 |
+| Southside | Asian Import 19 E | 2011 Mazda CX-9 | White | 11/20/2026 | Third brake light | $106 |
+| Richmond | Import 12 A | 2011 Mazda CX-9 | Blue | 12/1/2026 | Third brake light | $106 |
+| Richmond | Ford 11 L | 1993 Ford E-150 | Blue | 11/2/2026 | Cup holder | $98 |
+| Southside | Ford 4 F | 1994 Ford E-150 | Blue | 12/1/2026 | Cup holder | $98 |
+| Fort Lee | Misc 1 | 2002 Ford E-150 | Green | 11/24/2026 | Cup holder | $98 |
+| Fort Lee | Misc 1 | 2002 Ford E-150 | White | 11/24/2026 | Cup holder | $98 |
+| Richmond | Ford 11 F | 2006 Ford E-150 | White | 10/22/2026 | Cup holder | $98 |
+| Richmond | Ford 10 K | 1992 Ford E-250 | White | 11/16/2026 | Cup holder | $98 |
+| Richmond | Ford 11 J | 1995 Ford E-250 | White | 10/28/2026 | Cup holder | $98 |
+| Southside | Ford 6 K | 1996 Ford E-250 | White | 10/2/2026 | Cup holder | $98 |
+| Fort Lee | Misc 1 | 2003 Ford E-250 | White | 11/24/2026 | Cup holder | $98 |
+| Richmond | Ford 11 Q | 2008 Ford E-250 | White/ Blue Wrap | 11/4/2026 | Cup holder | $98 |
+| Fort Lee | Misc 1 | 2012 Ford E-250 | White | 11/6/2026 | Cup holder | $98 |
+| Southside | Ford 12 C | 2013 Ford E-250 | White | 11/4/2026 | Cup holder | $98 |
+| Richmond | BackOfYard | 1993 Ford E-350 | White | 8/21/2026 | Cup holder | $98 |
+| Richmond | BackOfYard | 1994 Ford E-350 | White | 9/28/2026 | Cup holder | $98 |
+| Richmond | BackOfYard | 1998 Ford E-350 | Purple | 8/6/2026 | Cup holder | $98 |
+| Richmond | Ford 11 K | 2000 Ford E-350 | Black | 10/29/2026 | Cup holder | $98 |
+| Richmond | Ford 11 N | 2001 Ford E-350 | White | 11/3/2026 | Cup holder | $98 |
+| Southside | Ford 8 C | 2003 Ford E-350 | White | 10/8/2026 | Cup holder | $98 |
+| Southside | Ford 2 G | 2009 Lincoln MKS | Black | 11/17/2026 | Headlight assembly | $96 |
+| Richmond | Ford 6 B | 2011 Lincoln MKS | White | 12/1/2026 | Headlight assembly | $96 |
+| Southside | Ford 6 H | 2011 Lincoln MKS | Black | 10/1/2026 | Headlight assembly | $96 |
+| Richmond | Ford 3 R | 2013 Lincoln MKS | White | 11/12/2026 | Headlight assembly | $96 |
+| Richmond | Ford 3 | 2014 Lincoln MKS | Black | 11/11/2026 | Headlight assembly | $96 |
+| Southside | Ford 9 K | 2014 Lincoln MKT | Silver | 10/21/2026 | Headlight assembly | $96 |
+| Richmond | Ford 10 C | 1999 Ford F-250 | Green | 11/16/2026 | Overhead console; Instrument cluster | $93 |
+| Fort Lee | Ford 9 J | 1999 Ford F-250 | White | 11/17/2026 | Overhead console; Instrument cluster | $93 |
+| Richmond | Ford 11 H | 2002 Ford F-250 | Grey | 10/28/2026 | Overhead console; Instrument cluster | $93 |
+| Richmond | BackOfYard | 2003 Ford F-250 | White | 11/13/2026 | Overhead console; Instrument cluster | $93 |
+| Fort Lee | Ford 4 C | 2005 Ford F-250 | Grey | 12/3/2026 | Overhead console; Instrument cluster | $93 |
+| Fort Lee | Misc 1 | 1999 Ford F-350 | Blue | 11/6/2026 | Overhead console; Instrument cluster | $93 |
+| Richmond | BackOfYard | 2005 Ford F-350 | White | 8/6/2026 | Overhead console; Instrument cluster | $93 |
+| Southside | Asian Import 7 E | 2013 Toyota Sienna | Grey | 10/21/2026 | Power sliding door motor / actuator | $84 |
+
+## All targets (asking-price based)
 
 **Yard facts:** $1 admission plus a waiver, 16+, closed-toe shoes, bring your own tools, no jacks or torches (cars are already on stands). Entry closes 30 min before close. Hours M–Th 9–5, F–Su 8–5. Fixed menu pricing (same price for any make). 30-day cash-back guarantee with optional 60/90-day. Price match. Richmond 5111 Old Midlothian Tpke · Southside 12910 Genito Rd, Midlothian · Fort Lee 4855 Puddledock Rd, Prince George.
 

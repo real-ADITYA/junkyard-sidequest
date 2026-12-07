@@ -1,6 +1,6 @@
 # Report A — Popular Vehicle Market Intelligence
 
-> **Evidence status (read first):** every eBay price here is from **active listings (asking prices)** via the eBay Browse API on 2026-12-07. **Sold history (30/60/90-day units, sold prices) was not retrievable**: your eBay keyset has no Marketplace Insights access, and CompsAPI (sold data) is blocked by a Fortinet firewall on the network this research ran on. Transaction evidence is limited to lifetime `estimatedSoldQuantity` on multi-quantity listings. No item is rated BUY until sold data confirms it — see Report I for the exact searches that will.
+> **Evidence status (read first):** prices in Reports A–E and G are eBay **asking** prices (Browse API, 2026-12-07) unless marked sold. Actual sales (CompsAPI, last 90 days) now cover **49 of 1410 candidates**. Sold medians ran **20% below asking** at the median, and only 25 of 38 asking-price CONDITIONAL BUYs passed on sold data. **Only Report K's sold-verified list is BUY**; every other rating is a hypothesis until sold data confirms it.
 
 Ranking blends (a) realistic net profit available per donor from CONDITIONAL BUY parts, (b) the best single component score, and (c) how many of that generation sit in Chesterfield's three yards today. Popularity reasoning is qualitative (US sales history / longevity), not a measured registration count.
 

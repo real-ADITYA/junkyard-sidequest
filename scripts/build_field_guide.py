@@ -29,6 +29,20 @@ AVOID = {
  "cargo_table": "Legs and latches intact; bulky shipment.",
  "int_door_handle": "Chrome peeling or broken tabs = skip.",
 }
+EV = {r["cid"]: r for r in csv.DictReader(open("data/evidence_priority.csv"))} if os.path.exists("data/evidence_priority.csv") else {}
+SPN = collections.defaultdict(list)
+if os.path.exists("data/sold_part_numbers.csv"):
+    for r in csv.DictReader(open("data/sold_part_numbers.csv")): SPN[r["cid"]].append(f'{r["part_number"]} (×{r["sold_listings"]} sold, ~${float(r["median_delivered"]):.0f})')
+VER = {r["cid"]: r for r in csv.DictReader(open("data/oem_verification.csv"))} if os.path.exists("data/oem_verification.csv") else {}
+import taxonomy as T
+SHORT = []
+for r in (csv.DictReader(open("data/first_trip_shortlist.csv")) if os.path.exists("data/first_trip_shortlist.csv") else []):
+    gid = r["cid"].split("|")[0]; g = T.BY_ID.get(gid)
+    don = [d for d in r["donors"].split(" | ") if d]
+    SHORT.append(dict(r=r["rank"], v=f'{r["make"]} {r["donor_models"] or r["model"]}', y=r["years"], n=r["component_name"], yp=r["yard_price"], sv=r["sold_listings_90d"], sm=r["sold_median_delivered"],
+                      net=r["net_at_sold"], mos=r["months_of_supply"], ask=r["used_median_ask"], pn="; ".join(SPN.get(r["cid"], [])[:4]), var=r["variant_notes"],
+                      ver=VER.get(r["cid"], {}).get("finding", ""), don=don[:12], nd=len(don), q=r["check_search"],
+                      sold="https://www.ebay.com/sch/i.html?" + urllib.parse.urlencode({"_nkw": r["check_search"], "LH_Sold": "1", "LH_Complete": "1", "LH_ItemCondition": "3000"})))
 GEN_LIST = []
 for gid, g in C.GENERATIONS.items():
     rows = [r for r in sc if r["gen_id"] == gid]
@@ -38,6 +52,8 @@ for gid, g in C.GENERATIONS.items():
         q = f'{g[2]} {g[1].split("/")[0]} {spec["name"].split(" (")[0]}'
         parts.append(dict(n=spec["name"], c=r["classification"], y=r["yard_price"], m=r["max_acq_price"], s=r["exp_sale_real"], net=r["net_real"],
                           nc=r["net_cons"], no=r["net_opt"], a=r["used_n"], sl=r["used_sellers"], ap=r["aftermarket_pressure"], min=spec["mins"],
+                          ev=EV.get(r["cid"], {}).get("evidence_verdict", ""), evr=EV.get(r["cid"], {}).get("verdict_reason", ""),
+                          sm=EV.get(r["cid"], {}).get("sold_median", ""), sv=EV.get(r["cid"], {}).get("sold_units_90d", ""), sn=EV.get(r["cid"], {}).get("net_at_sold", ""),
                           t=spec["tools"], te=spec["test"], av=AVOID.get(r["component"], spec["notes"]), pn=pns.get(r["cid"], ""), conf=r["confidence"].split(" (")[0],
                           sold="https://www.ebay.com/sch/i.html?" + urllib.parse.urlencode({"_nkw": q, "LH_Sold": "1", "LH_Complete": "1", "LH_ItemCondition": "3000"})))
     gg = gens.get(gid, {})
@@ -51,7 +67,10 @@ DON = [dict(p=v["priority"], st=v["store"], row=v["row"], v=f'{v["year"]} {v["ma
             vin=v["vin"], t=v["targets"], net=v["total_net_real"], ex=v["expected_net_after_survival"], g=v["gen_id"]) for v in veh if int(v["n_targets"]) > 0][:60]
 meta = dict(inv=inv[0]["retrieved"][:16].replace("T", " ") if inv else "", nveh=len(inv), cov=dict(pct1=COVS["pct_vehicles_researched"], now=COVS["vehicles_by_status_now"],
             planned=COVS["candidates_planned"], tested=COVS["candidates_tested"], gens=COVS["generations_present"]))
-data = json.dumps(dict(g=GEN_LIST, d=DON, meta=meta, c=COV_LIST), separators=(",", ":")).replace("</", "<\\/")
+EVS = json.load(open("data/evidence_summary.json")) if os.path.exists("data/evidence_summary.json") else {}
+meta["ev"] = dict(n=EVS.get("with_sold_data", 0), buy=EVS.get("buy", 0), ps=EVS.get("pass_sold", 0), ratio=EVS.get("sold_vs_ask_median_ratio"),
+                  t=EVS.get("ask_conditional_buys_tested"), c=EVS.get("ask_conditional_buys_confirmed"))
+data = json.dumps(dict(g=GEN_LIST, d=DON, meta=meta, c=COV_LIST, s=SHORT), separators=(",", ":")).replace("</", "<\\/")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -126,12 +145,12 @@ main{padding:16px max(4vw,16px) 48px;max-width:1240px;margin:0 auto}
 <div class="bar">
  <input id="q" type="search" placeholder="Search: tacoma, 2008 ram, visor, F-150…" aria-label="Search vehicles and parts" autocomplete="off">
  <div class="tabs" role="group" aria-label="View">
-  <button id="t-veh" aria-pressed="true">Vehicles</button><button id="t-don" aria-pressed="false">In yard now</button><button id="t-cov" aria-pressed="false">Coverage</button><button id="t-rul" aria-pressed="false">Rules</button>
+  <button id="t-trip" aria-pressed="false">First trip</button><button id="t-veh" aria-pressed="true">Vehicles</button><button id="t-don" aria-pressed="false">In yard now</button><button id="t-cov" aria-pressed="false">Coverage</button><button id="t-rul" aria-pressed="false">Rules</button>
  </div>
  <button class="chip" id="onlycb" aria-pressed="true">Pull-worthy only</button>
 </div>
 <main>
- <p class="note" id="ev">Prices are eBay <b>asking</b> prices (sold data not yet pulled). Green = conditional buy (buy one, then check sold comps). Amber = check sold comps first. Red = skip. Tap <b>Sold comps</b> on any part to open eBay's sold listings before scaling.</p>
+ <p class="note" id="ev">Green = <b>Buy · sold-verified</b> (real eBay sales in the last 90 days clear the profit bar). Amber = <b>verify first</b>: asking prices only, so check sold comps (sold prices run ~20% under asking). Red = skip, including parts that failed on sold data. Tap <b>Sold comps</b> to open eBay's sold listings.</p>
  <div id="view"></div>
 </main>
 <script>
@@ -139,14 +158,16 @@ main{padding:16px max(4vw,16px) 48px;max-width:1240px;margin:0 auto}
 const D=__DATA__;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=x=>{const v=parseFloat(x);return isNaN(v)?'—':'$'+(v>=100?v.toFixed(0):v.toFixed(v%1?2:0))};
-const CL={'CONDITIONAL BUY':['CB','Pull'],'RESEARCH REQUIRED':['RR','Check comps'],'SKIP':['SK','Skip']};
+const CL={'CONDITIONAL BUY':['RR','Verify first'],'RESEARCH REQUIRED':['RR','Check comps'],'SKIP':['SK','Skip']};
+const evc=p=>p.ev==='BUY'?['CB','Buy · sold-verified']:p.ev==='PASS (sold data)'?['SK','Skip · sold data']:(CL[p.c]||['SK','Skip']);
 const $=id=>document.getElementById(id);
-let view='veh',only=true;
+let view='trip',only=true;
 try{const s=JSON.parse(localStorage.getItem('jpg')||'{}');if(s.view)view=s.view;if(s.only===false)only=false;if(s.q)$('q').value=s.q}catch(e){}
 $('meta').textContent=`Chesterfield Auto Parts · ${D.meta.nveh} vehicles in yard as of ${D.meta.inv} · re-run the scraper to refresh`;
-const part=p=>{const c=CL[p.c]||['SK','Skip'];return `<div class="part"><div class="ph"><h3>${esc(p.n)}</h3><span class="st ${c[0]}">${c[1]}</span></div>
-<div class="nums"><div><span>Yard price</span><b>${money(p.y)}</b></div><div><span>Max pay</span><b>${money(p.m)}</b></div><div><span>Expect to sell</span><b>${money(p.s)}</b></div><div><span>Net (realistic)</span><b>${money(p.net)}</b></div></div>
-<p><em>Range:</em> net ${money(p.nc)} to ${money(p.no)} · ${esc(p.a)} active listings from ${esc(p.sl)} sellers · aftermarket pressure ${esc(p.ap)} · ${esc(p.conf)} confidence</p>
+const part=p=>{const c=evc(p);return `<div class="part"><div class="ph"><h3>${esc(p.n)}</h3><span class="st ${c[0]}">${c[1]}</span></div>
+<div class="nums"><div><span>Yard price</span><b>${money(p.y)}</b></div><div><span>${p.sm?'Sold median':'Ask-based sale'}</span><b>${money(p.sm||p.s)}</b></div><div><span>${p.sm?'Net at sold':'Net (ask-based)'}</span><b>${money(p.sm?p.sn:p.net)}</b></div><div><span>Active listings</span><b>${esc(p.a)}</b></div></div>
+${p.sm?`<p><b>Sold (last 90 days):</b> ${Math.round(+p.sv)} sold listings/90d, median ${money(p.sm)} delivered → net ${money(p.sn)}${p.ev!=='BUY'&&p.evr?' · '+esc(p.evr):''}</p>`:'<p><b>No sold data yet</b> — numbers below are asking prices; check sold comps before buying.</p>'}
+<p><em>Range (asking-based):</em> net ${money(p.nc)} to ${money(p.no)} · ${esc(p.a)} active listings from ${esc(p.sl)} sellers · aftermarket pressure ${esc(p.ap)} · ${esc(p.conf)} confidence</p>
 <p><em>Tools (${esc(p.min)} min):</em> ${esc(p.t)}</p><p><em>Inspect/test:</em> ${esc(p.te)}</p><p><em>Avoid:</em> ${esc(p.av)}</p>
 ${p.pn&&!p.pn.startsWith('(')?`<p><em>Part #s seen in titles (verify):</em> ${esc(p.pn)}</p>`:''}
 <p><a href="${esc(p.sold)}" target="_blank" rel="noopener">Sold comps on eBay →</a></p></div>`};
@@ -155,12 +176,13 @@ function vehicles(q){
  const out=D.g.filter(g=>{const hay=(g.mk+' '+g.md+' '+g.yr+' '+g.p.map(p=>p.n).join(' ')).toLowerCase();
    const yrs=g.yr.split('-').map(Number);
    return words.every(w=>/^(19|20)\d\d$/.test(w)?(+w>=yrs[0]&&+w<=yrs[1]):hay.includes(w))});
- const L=out.filter(g=>!only||g.p.some(p=>p.c!=='SKIP'));
+ const keepP=p=>p.ev==='BUY'||(p.c!=='SKIP'&&p.ev!=='PASS (sold data)');
+ const L=out.filter(g=>!only||g.p.some(keepP));
  if(!L.length)return '<div class="empty">No matching vehicle generation. Try a make or model name, or turn off "Pull-worthy only".</div>';
- return '<div class="grid">'+L.map(g=>{const keep=g.p.filter(p=>!only||p.c!=='SKIP'),sk=g.p.filter(p=>p.c==='SKIP');
-  const cb=g.p.filter(p=>p.c==='CONDITIONAL BUY').length;
+ return '<div class="grid">'+L.map(g=>{const keep=g.p.filter(p=>!only||keepP(p)).sort((a,b)=>(b.ev==='BUY')-(a.ev==='BUY')),sk=g.p.filter(p=>!keepP(p));
+  const cb=g.p.filter(p=>p.ev==='BUY').length;
   return `<details class="tag"${words.length&&L.length<4?' open':''}><summary><h2>${esc(g.mk)} ${esc(g.md)}</h2><span class="yard${g.yard?'':' z'}">${g.yard?g.yard+' in yard':'none in yard'}</span>
-  <div class="sum"><span class="yr">${esc(g.yr)}</span><span><b>${cb}</b> pull-worthy</span><span>net/donor <b>${money(g.net)}</b></span><span>${esc(g.why)}</span></div></summary>
+  <div class="sum"><span class="yr">${esc(g.yr)}</span><span><b>${cb}</b> sold-verified buy${cb===1?'':'s'}</span><span>net/donor <b>${money(g.net)}</b></span><span>${esc(g.why)}</span></div></summary>
   ${keep.map(part).join('')}${only&&sk.length?`<div class="skip">Skip here: ${sk.map(p=>esc(p.n)).join(', ')}</div>`:''}
   ${g.qd&&g.qd.length?`<div class="skip"><b>Not yet researched</b> (${esc(g.st.split(':')[0])}): ${g.qd.map(esc).join(', ')}. Check sold comps before skipping this vehicle.</div>`:''}</details>`}).join('')+'</div>'}
 function coverage(q){
@@ -175,6 +197,16 @@ function donors(q){
  if(!L.length)return '<div class="empty">No donor vehicles match.</div>';
  return `<p class="note">Ranked by expected net × a survival guess (fresh arrivals still have their interior). Days = days since set in the yard.</p><div class="scroll"><table class="don stack"><thead><tr><th>#</th><th>Yard</th><th>Row</th><th>Vehicle</th><th>Color</th><th>Days</th><th>Pull</th><th>Net if present</th><th>VIN</th></tr></thead><tbody>`+
  L.map(d=>`<tr><td data-l="#">${esc(d.p)}</td><td data-l="Yard">${esc(d.st)}</td><td data-l="Row" class="row">${esc(d.row)}</td><td data-l="Vehicle"><b>${esc(d.v)}</b></td><td data-l="Color">${esc(d.col)}</td><td data-l="Days" class="n">${esc(d.d)}</td><td data-l="Pull">${esc(d.t.replace(/\(sell[^)]*\)/g,'').replace(/ ;/g,';'))}</td><td data-l="Net" class="n">${money(d.net)}</td><td data-l="VIN" style="font-size:13px">${esc(d.vin)}</td></tr>`).join('')+'</tbody></table></div>'}
+function trip(q){
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);
+ const L=D.s.filter(s=>w.every(x=>(s.v+' '+s.y+' '+s.n+' '+s.don.join(' ')).toLowerCase().includes(x)));
+ const e=D.meta.ev;
+ return `<p class="note"><b>Buy only what is on this list.</b> Each item has actual eBay sales in the last 90 days (CompsAPI sold data, ${e.n} candidates checked): at least 6 sold listings, net ≥ $25 at the sold median after fees, shipping, returns and the yard price, ROI ≥ 1 and under 6 months of supply. Sold prices ran ${Math.round((1-e.ratio)*100)}% below asking at the median, and ${e.t-e.c} of ${e.t} asking-price "buys" failed on sold data.</p>`+
+ (L.length?'<div class="grid">'+L.map(s=>`<details class="tag"><summary><h2>${esc(s.r)}. ${esc(s.v)} — ${esc(s.n.split(' (')[0])}</h2><span class="yard${s.nd?'':' z'}">${s.nd} in yard</span>
+ <div class="sum"><span class="yr">${esc(s.y)}</span><span>sold median <b>${money(s.sm)}</b></span><span>net <b>${money(s.net)}</b></span><span><b>${Math.round(+s.sv)}</b> sold/90d</span><span>${esc(s.mos)} mo supply</span></div></summary>
+ <div class="part"><div class="nums"><div><span>Yard price</span><b>${money(s.yp)}</b></div><div><span>Sold median</span><b>${money(s.sm)}</b></div><div><span>Net at sold</span><b>${money(s.net)}</b></div><div><span>Asking median</span><b>${money(s.ask)}</b></div></div>
+ ${s.var?`<p><em>By variant:</em> ${esc(s.var)}</p>`:''}${s.pn?`<p><em>Part #s in sold titles:</em> ${esc(s.pn)}</p>`:''}${s.ver?`<p><em>Check:</em> ${esc(s.ver)}</p>`:''}
+ <p><em>Donors:</em> ${s.don.map(esc).join(' · ')||'none right now'}</p><p><a href="${esc(s.sold)}" target="_blank" rel="noopener">Recheck sold comps →</a></p></div></details>`).join('')+'</div>':'<div class="empty">No shortlist item matches.</div>')}
 const RULES=`<div class="rules">
 <section><h2>Before you go</h2><ul><li>Re-run the inventory scrape and match; open "In yard now".</li><li>Set Chesterfield Wishlist texts for Tacoma, 4Runner, Wrangler, GX/Lexus, F-150 2015+, Super Duty, Ram, Pilot, Sienna, Element, MX-5.</li><li>$1 admission + waiver. No jacks or torches. Closed-toe shoes. Entry ends 30 min before close.</li><li>Yard hours M–Th 9–5, F–Su 8–5.</li></ul></section>
 <section><h2>Bring</h2><ul><li>Trim-tool set, Torx T10–T50, 7–19 mm sockets, stubby + long screwdrivers, pick, needle-nose</li><li>Headlamp, gloves, zip bags + marker for part numbers</li><li>9V/CR2032 + small multimeter for quick checks</li><li>Phone for sold comps and photos of the donor's VIN / color tag</li></ul></section>
@@ -184,14 +216,14 @@ const RULES=`<div class="rules">
 <section><h2>Listing rules</h2><ul><li>Title: years + make + model + part + side + color + OEM part #</li><li>Fill compatibility from the part number, not just the donor</li><li>Free shipping, 30-day returns; photos of latch, hinge, connector, labels</li><li>Unsold at 45 days: −10%. At 60 days: −10% + 2–4% promoted. At 120 days: liquidate.</li></ul></section></div>`;
 function render(){
  const q=$('q').value.trim();
- $('view').innerHTML=view==='veh'?vehicles(q):view==='don'?donors(q):view==='cov'?coverage(q):RULES;
+ $('view').innerHTML=view==='trip'?trip(q):view==='veh'?vehicles(q):view==='don'?donors(q):view==='cov'?coverage(q):RULES;
  $('onlycb').style.display=view==='veh'?'':'none';
- for(const [k,id] of [['veh','t-veh'],['don','t-don'],['cov','t-cov'],['rul','t-rul']])$(id).setAttribute('aria-pressed',String(view===k));
+ for(const [k,id] of [['trip','t-trip'],['veh','t-veh'],['don','t-don'],['cov','t-cov'],['rul','t-rul']])$(id).setAttribute('aria-pressed',String(view===k));
  $('onlycb').setAttribute('aria-pressed',String(only));
  try{localStorage.setItem('jpg',JSON.stringify({view,only,q}))}catch(e){}
 }
 $('q').addEventListener('input',render);
-$('t-veh').onclick=()=>{view='veh';render()};$('t-don').onclick=()=>{view='don';render()};$('t-rul').onclick=()=>{view='rul';render()};$('t-cov').onclick=()=>{view='cov';render()};
+$('t-veh').onclick=()=>{view='veh';render()};$('t-trip').onclick=()=>{view='trip';render()};$('t-don').onclick=()=>{view='don';render()};$('t-rul').onclick=()=>{view='rul';render()};$('t-cov').onclick=()=>{view='cov';render()};
 $('onlycb').onclick=()=>{only=!only;render()};
 render();
 }

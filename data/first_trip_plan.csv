@@ -1,0 +1,6 @@
+order,cid,vehicle,part,yard,row,donor,set_date,vin,backups,yard_price_likely,yard_price_worst,max_pay,net_conservative,net_median,removal_min,test_where
+1,HON-PILOT-2|console_lid,Honda Pilot,Center console lid / armrest,Richmond,Import 19 G,2010 Pilot Maroon,10/26/2026,5FNYF4H49AB023926,,8.0,9.0,32.14,39.53,60.22,5,yard
+2,FOR-SD-1|overhead_console,Ford F-250/F-350,Overhead console,Richmond,Ford 10 C,1999 F-250 Green,11/16/2026,1FTNX21S6XEE04334,BackOfYard: 2003 F-250 White; Ford 11 H: 2002 F-250 Grey,10.0,10.0,23.49,29.3,49.07,5,yard
+3,RAM-DR|console_lid,Dodge Ram,Center console lid / armrest,Richmond,Chrysler 12 F,2005 Ram Silver,12/2/2026,3D7KS28D25G820241,Chrysler 8 C: 2003 Ram White; Chrysler 6 A: 2004 Ram Red,8.0,9.0,17.7,24.22,35.28,5,yard
+4,FOR-ESERIES|cupholder,Ford E-150/E-250/E-350,Cup holder,Richmond,Ford 11 N,2001 E-350 White,11/3/2026,1FTSE34L21HB07795,Ford 11 K: 2000 E-350 Black; Ford 11 F: 2006 E-150 White,3.0,19.0,62.21,60.8,90.13,8,yard
+5,TOY-PRIUS-XW20|mfd,Toyota PRIUS,Multi-function display / nav screen,Richmond,Import 6 H,2009 PRIUS Red,11/24/2026,JTDKB20U493469136,Import 1 D: 2008 PRIUS Silver; Import 28 U: 2007 PRIUS Blue,46.0,46.0,76.75,47.59,69.38,10,home

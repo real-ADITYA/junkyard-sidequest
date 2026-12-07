@@ -1,0 +1,24 @@
+{
+ "candidates": 1410,
+ "with_sold_data": 49,
+ "buy": 27,
+ "tx_below_bar": 23,
+ "tx_units_rejected": 449,
+ "pass_sold": 22,
+ "evi_positive": 1036,
+ "next_plan": 90,
+ "shortlist": 26,
+ "excluded_buys": [
+  "HON-CIVIC-9|abs_mod"
+ ],
+ "buy_rule": {
+  "min_units_90d": 6,
+  "min_net": 25.0,
+  "min_roi": 1.0,
+  "max_months_supply": 6.0
+ },
+ "evidenced_evi_share": 0.021,
+ "sold_vs_ask_median_ratio": 0.799,
+ "ask_conditional_buys_tested": 38,
+ "ask_conditional_buys_confirmed": 25
+}

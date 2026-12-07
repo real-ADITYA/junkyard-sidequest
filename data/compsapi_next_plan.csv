@@ -1,0 +1,91 @@
+priority,cid,gen_id,suggested_query,evi,yard_units,min_sold_median_for_buy
+1,GM-K2XX|headlight,GM-K2XX,Silverado headlight,74.71,1,130.0
+2,FOR-TAURUS-6|headlight,FOR-TAURUS-6,Flex headlight,68.17,6,130.0
+3,MAZ-CX9-1|headlight,MAZ-CX9-1,CX-9 headlight,64.58,6,130.0
+4,HON-ACCORD-9|abs_mod,HON-ACCORD-9,Accord ABS,56.48,2,159.0
+5,CHR-LD|headlight,CHR-LD,Charger headlight,54.3,5,130.0
+6,TOY-HIGHLANDER-XU40|amp,TOY-HIGHLANDER-XU40,Highlander amplifier,50.66,3,71.0
+7,TOY-TACOMA-N200|jack_kit,TOY-TACOMA-N200,Tacoma jack,49.43,1,71.0
+8,LEX-ES-XV40|amp,LEX-ES-XV40,ES350 amplifier,48.91,5,71.0
+9,TOY-SIENNA-XL30|amp,TOY-SIENNA-XL30,Sienna amplifier,48.78,2,71.0
+10,TOY-TUNDRA-1|hvac_control,TOY-TUNDRA-1,Sequoia climate control,48.47,4,99.0
+11,DOD-CALIBER-DART|amp,DOD-CALIBER-DART,Journey amplifier,48.27,15,71.0
+12,BMW-E90|headlight,BMW-E90,328i headlight,46.98,16,130.0
+13,HYU-TUCSON-SPORTAGE|hvac_control,HYU-TUCSON-SPORTAGE,Tucson climate control,46.8,7,99.0
+14,JEEP-MK|nav_radio,JEEP-MK,Compass radio,46.73,15,165.0
+15,GM-WBODY-OTHER|console_lid,GM-WBODY-OTHER,Century console lid,46.38,9,61.0
+16,FOR-FOCUS-1|headrest,FOR-FOCUS-1,Focus headrest,46.16,13,68.0
+17,GM-GMT400|hvac_control,GM-GMT400,GMT-400 climate control,45.85,30,99.0
+18,BMW-E46|cluster,BMW-E46,325i cluster,45.09,12,125.0
+19,LEX-RX-XU30|amp,LEX-RX-XU30,RX330 amplifier,44.55,2,71.0
+20,GM-GMT900|amp,GM-GMT900,Silverado amplifier,44.14,5,71.0
+21,JEEP-WK2|console_lid,JEEP-WK2,Grand Cherokee console lid,44.11,7,61.0
+22,FOR-EXPLORER-5|console_lid,FOR-EXPLORER-5,Explorer console lid,43.33,3,61.0
+23,FOR-TAURUS-6|amp,FOR-TAURUS-6,Flex amplifier,42.91,6,71.0
+24,NIS-SENTRA-B15|hvac_control,NIS-SENTRA-B15,Sentra climate control,42.86,13,99.0
+25,GM-DELTA-1|ign_cyl,GM-DELTA-1,Cobalt ignition switch lock cylinder key,42.41,24,71.0
+26,FOR-EXPLORER-5|cupholder,FOR-EXPLORER-5,Explorer cup holder,42.1,3,48.0
+27,VW-TOUAREG-1|hvac_control,VW-TOUAREG-1,Touareg climate control,41.87,2,99.0
+28,GM-GMT400|sun_visor,GM-GMT400,GMT-400 sun visor,41.52,30,57.0
+29,HYU-SONATA-7|cupholder,HYU-SONATA-7,Sonata cup holder,41.16,6,48.0
+30,NIS-PATHFINDER-R52|amp,NIS-PATHFINDER-R52,Pathfinder amplifier,41.12,5,71.0
+31,NIS-PATHFINDER-R52|backup_cam,NIS-PATHFINDER-R52,Pathfinder backup camera,40.79,5,73.0
+32,TOY-TUNDRA-1|sun_visor,TOY-TUNDRA-1,Sequoia sun visor,40.41,4,57.0
+33,HYU-SONATA-7|console_lid,HYU-SONATA-7,Sonata console lid,40.16,6,61.0
+34,HON-ODYSSEY-2|slide_motor,HON-ODYSSEY-2,Odyssey sliding door motor,39.89,9,99.0
+35,VW-PASSAT-NMS|cupholder,VW-PASSAT-NMS,Passat cup holder,39.64,8,48.0
+36,NIS-ALTIMA-5|cupholder,NIS-ALTIMA-5,Altima cup holder,39.52,27,48.0
+37,FOR-SD-1|sun_visor,FOR-SD-1,F-250 sun visor,39.19,7,57.0
+38,FOR-SD-2|nav_radio,FOR-SD-2,F-250 radio,39.12,1,165.0
+39,GM-HBODY|sun_visor,GM-HBODY,LeSabre sun visor,38.92,5,57.0
+40,HYU-ACCENT|sun_visor,HYU-ACCENT,Accent sun visor,38.91,18,57.0
+41,ACU-TL-4|master_switch,ACU-TL-4,TL window switch,38.78,5,67.0
+42,JEEP-MK|amp,JEEP-MK,Compass amplifier,38.25,15,71.0
+43,TOY-AVALON-3|amp,TOY-AVALON-3,Avalon amplifier,38.2,7,71.0
+44,FOR-FIESTA-6|apim,FOR-FIESTA-6,Fiesta sync module apim,38.02,16,93.0
+45,ACU-TL-4|sun_visor,ACU-TL-4,TL sun visor,38.01,5,57.0
+46,GM-HBODY|console_lid,GM-HBODY,LeSabre console lid,37.93,5,61.0
+47,HON-ODYSSEY-3|slide_motor,HON-ODYSSEY-3,Odyssey sliding door motor,37.78,12,99.0
+48,HON-FIT-1|headrest,HON-FIT-1,Fit headrest,37.77,7,68.0
+49,JEEP-WK2|headrest,JEEP-WK2,Grand Cherokee headrest,37.74,7,68.0
+50,JEEP-WK2|cupholder,JEEP-WK2,Grand Cherokee cup holder,37.34,7,48.0
+51,AUD-A4-B8|headlight,AUD-A4-B8,A4 headlight,37.12,6,130.0
+52,TOY-HIGHLANDER-XU40|sun_visor,TOY-HIGHLANDER-XU40,Highlander sun visor,36.67,3,57.0
+53,TOY-SIENNA-XL30|slide_door_handle,TOY-SIENNA-XL30,Sienna sliding door handle,36.64,2,54.0
+54,GM-GMT900|third_brake,GM-GMT900,Silverado third brake light,36.39,5,63.0
+55,TOY-AVALON-3|console_lid,TOY-AVALON-3,Avalon console lid,36.34,7,61.0
+56,HYU-TUCSON-SPORTAGE|master_switch,HYU-TUCSON-SPORTAGE,Tucson window switch,35.95,7,67.0
+57,RAM-DR|cupholder,RAM-DR,Ram cup holder,35.83,12,48.0
+58,TOY-TUNDRA-1|headrest,TOY-TUNDRA-1,Sequoia headrest,35.83,4,68.0
+59,HON-ELEMENT|cluster,HON-ELEMENT,Element cluster,35.71,2,125.0
+60,KIA-OPTIMA-3|amp,KIA-OPTIMA-3,Optima amplifier,35.43,5,71.0
+61,FOR-SD-1|console_lid,FOR-SD-1,F-250 console lid,35.29,7,61.0
+62,GM-GMT800-SUV|amp,GM-GMT800-SUV,Suburban amplifier,35.14,22,71.0
+63,HON-ACCORD-8|fog_light,HON-ACCORD-8,Accord fog light,34.88,19,67.0
+64,FOR-FUSION-2|apim,FOR-FUSION-2,Fusion sync module apim,34.77,21,93.0
+65,TOY-TACOMA-N200|headrest,TOY-TACOMA-N200,Tacoma headrest,34.16,1,68.0
+66,LIN-MKZ-MKS-MKX|abs_mod,LIN-MKZ-MKS-MKX,MKS ABS,34.12,6,159.0
+67,ACU-TL-4|console_lid,ACU-TL-4,TL console lid,33.55,5,61.0
+68,TOY-COROLLA-E140|amp,TOY-COROLLA-E140,Corolla amplifier,33.34,5,71.0
+69,TOY-PRIUS-XW30|abs_mod,TOY-PRIUS-XW30,PRIUS ABS,33.2,4,159.0
+70,FOR-EDGE-1|cupholder,FOR-EDGE-1,Edge cup holder,33.15,16,48.0
+71,HON-CIVIC-8|console_lid,HON-CIVIC-8,Civic console lid,33.12,21,61.0
+72,JEEP-WK2|nav_radio,JEEP-WK2,Grand Cherokee radio,33.12,7,165.0
+73,HYU-SONATA-7|combo_switch,HYU-SONATA-7,Sonata combination switch turn signal wiper,32.92,6,63.0
+74,DOD-RT|slide_motor,DOD-RT,Grand Caravan sliding door motor,32.83,24,99.0
+75,FOR-FUSION-2|backup_cam,FOR-FUSION-2,Fusion backup camera,32.77,21,73.0
+76,HYU-TUCSON-SPORTAGE|amp,HYU-TUCSON-SPORTAGE,Tucson amplifier,32.77,7,71.0
+77,SUB-IMPREZA-4|console_lid,SUB-IMPREZA-4,Impreza console lid,32.64,4,61.0
+78,CAD-CTS-1|amp,CAD-CTS-1,CTS amplifier,32.63,12,71.0
+79,GM-GMT800|sun_visor,GM-GMT800,Silverado sun visor,32.21,12,57.0
+80,TOY-TACOMA-N200|hvac_control,TOY-TACOMA-N200,Tacoma climate control,31.81,1,99.0
+81,JEEP-KL|console_lid,JEEP-KL,Cherokee console lid,31.63,5,61.0
+82,HON-ACCORD-9|amp,HON-ACCORD-9,Accord amplifier,31.56,2,71.0
+83,VOL-XC90-1|amp,VOL-XC90-1,XC90 amplifier,31.53,7,71.0
+84,TOY-AVALON-3|side_mirror,TOY-AVALON-3,Avalon side mirror power,31.45,7,103.0
+85,GM-S10-1|cluster,GM-S10-1,S-10 cluster,31.45,5,125.0
+86,FOR-ESERIES|sun_visor,FOR-ESERIES,E-250 sun visor,31.41,18,57.0
+87,TOY-CAMRY-XV10|sun_visor,TOY-CAMRY-XV10,Camry sun visor,31.41,4,57.0
+88,BUI-PARKAVE|sun_visor,BUI-PARKAVE,Park Avenue sun visor,31.39,4,57.0
+89,LIN-TOWNCAR|master_switch,LIN-TOWNCAR,Town Car window switch,31.3,9,67.0
+90,GM-GMT800|amp,GM-GMT800,Silverado amplifier,31.29,12,71.0
