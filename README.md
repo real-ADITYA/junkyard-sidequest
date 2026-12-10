@@ -4,15 +4,11 @@ Finds used car parts in a local junkyard that are worth reselling on eBay.
 
 A personal project I built while learning **agentic programming** in my first job as a Software Engineer I at CarMax. It's not CarMax work.
 
-## How it works
+## What it looks like
 
-```mermaid
-flowchart LR
-    A[Scrape yard inventory<br/>2,274 cars] --> B[Match each car<br/>to its parts]
-    B --> C[Price parts on eBay<br/>asking + sold prices]
-    C --> D[Estimate profit<br/>after fees and shipping]
-    D --> E[Reports +<br/>phone field guide]
-```
+Search a car to see which parts to pull, what to pay, and the expected profit.
+
+![Field guide: searching "pilot" shows each part's yard price, sold price, profit, tools and what to inspect](docs/field-guide.jpg)
 
 ## Result
 
