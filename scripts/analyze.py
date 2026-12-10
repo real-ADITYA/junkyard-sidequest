@@ -1,6 +1,6 @@
 """Stage-3: profitability, scoring and classification. Pure computation on cached data (0 API calls).
 All assumptions live in ASSUME and are written to data/assumptions.json."""
-import sys, os, csv, json, re, collections, statistics
+import sys, os, csv, json, re, collections, statistics, math
 sys.path.insert(0, os.path.dirname(__file__))
 import candidates as C
 
@@ -24,8 +24,12 @@ def ship_cost(lb, box):
     if max(L, W, H) > 30: c += 15.0
     return round(c, 2), round(w, 1)
 
+def box_vol(box):
+    """'16x12x6' -> cubic inches."""
+    return math.prod(float(x) for x in box.split("x"))
+
 def pack_cost(box):
-    vol = eval(box.replace("x", "*"))
+    vol = box_vol(box)
     return 0.75 if vol <= 300 else 1.50 if vol <= 1200 else 3.50
 
 price_list = {r["part_name"]: r for r in csv.DictReader(open("data/chesterfield_price_list.csv"))}
@@ -49,7 +53,7 @@ def econ(price, spec, yard):
     maxacq = min((A - 20) / (1 + ASSUME["yard_sales_tax"]), A / (2 * (1 + ASSUME["yard_sales_tax"])))
     be = (ship + pk + ASSUME["overhead_per_part"] + ASSUME["per_order_fee"] + cost) / (1 - ASSUME["fvf_rate"] * (1 + ASSUME["buyer_sales_tax"]) - ASSUME["return_reserve"][spec["risk"]])
     hrs = (spec["mins"] + ASSUME["process_minutes"] + ASSUME["walk_minutes"]) / 60
-    cuft = eval(spec["box"].replace("x", "*")) / 1728
+    cuft = box_vol(spec["box"]) / 1728
     return dict(price=round(price, 2), fees=round(fees, 2), ship=ship, dim_wt=dimw, pack=pk, return_reserve=round(rr, 2), yard_cost_taxed=round(cost, 2),
                 net=round(net, 2), roi=round(net / (cost + ASSUME["overhead_per_part"]), 2), margin=round(net / price, 2),
                 profit_per_hr=round(net / hrs, 2), profit_per_lb=round(net / max(spec["lb"], .25), 2), profit_per_cuft=round(net / cuft, 2),
@@ -60,7 +64,6 @@ RISK5 = {"low": 5, "low-med": 4, "med": 3, "med-high": 1, "high": 0}
 def score(row, spec, e):
     n = row["used_n"] or 0; sellers = row["used_sellers"] or 0; fresh = row["fresh30"] or 0
     # velocity PROXY (no sold data): breadth of sellers stocking it + share of listings < 30 days old
-    import math
     dem = (row.get("am_best_sold") or 0) + 5 * (row.get("used_multi_qty_sold") or 0)
     vel = min(1, sellers / 25) * 10 + min(1, fresh / 0.4) * 7 + min(1, math.log10(1 + dem) / 3) * 8
     prof = max(0, min(25, (e["net"] / 40) * 25)) if e else 0
@@ -70,7 +73,7 @@ def score(row, spec, e):
     simp = (15 if spec["mins"] <= 5 else 12 if spec["mins"] <= 8 else 9 if spec["mins"] <= 12 else 6 if spec["mins"] <= 15 else 3)
     if spec["prog"].lower().startswith(("required", "vin")): simp -= 5
     lb = spec["lb"]; shipsc = 10 if lb <= 1 else 8 if lb <= 2 else 6 if lb <= 4 else 3 if lb <= 8 else 1
-    if eval(spec["box"].replace("x", "*")) > 1728: shipsc = min(shipsc, 2)
+    if box_vol(spec["box"]) > 1728: shipsc = min(shipsc, 2)
     ret = RISK5[spec["risk"]]
     parts = dict(s_velocity_proxy=round(vel, 1), s_profit=round(prof, 1), s_imbalance_proxy=round(imb, 1), s_simplicity=max(0, simp), s_shipping=shipsc, s_return=ret)
     parts["score"] = round(sum(parts.values()), 1)

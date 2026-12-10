@@ -89,3 +89,8 @@ priority,cid,gen_id,suggested_query,evi,yard_units,min_sold_median_for_buy
 88,BUI-PARKAVE|sun_visor,BUI-PARKAVE,Park Avenue sun visor,31.39,4,57.0
 89,LIN-TOWNCAR|master_switch,LIN-TOWNCAR,Town Car window switch,31.3,9,67.0
 90,GM-GMT800|amp,GM-GMT800,Silverado amplifier,31.29,12,71.0
+91,DOD-RT|tipm,DOD-RT,Grand Caravan tipm,31.12,24,88.0
+92,TOY-RAV4-XA30|spare_cover,TOY-RAV4-XA30,RAV4 spare tire cover,31.08,3,138.0
+93,JEEP-WK2|hvac_control,JEEP-WK2,Grand Cherokee climate control,30.99,7,99.0
+94,RAM-BR|hvac_control,RAM-BR,Ram climate control,30.98,7,99.0
+95,DOD-DAKOTA-2|sun_visor,DOD-DAKOTA-2,Dakota sun visor,30.87,20,57.0

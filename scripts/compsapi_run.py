@@ -159,12 +159,26 @@ def parse():
         w = csv.DictWriter(f, fieldnames=list(items[0].keys())); w.writeheader(); w.writerows(items)
     print(f"parsed {len(obs)} candidate observations from {sum(1 for q,_ in QUERIES if cached(q) is not None)} cached queries; {sum(i['kept'] for i in items)} sales kept of {len(items)} item-candidate pairs")
 
+def used_estimate(remote_used):
+    """/v1/usage lags by minutes, so a second --run right after the first would see a stale count and spend the reserve.
+    For each earlier usage reading this month, add the paid calls logged after it; trust the highest of those and the live number."""
+    month = datetime.date.today().strftime("%Y-%m"); best = remote_used; readings = []
+    rows = []
+    if os.path.exists(api.LOG):
+        with open(api.LOG) as fh: rows = list(csv.DictReader(fh))
+    for r in rows:
+        if r["api"] != "compsapi" or not r["timestamp"].startswith(month): continue
+        if r["endpoint"] == "v1/usage" and "used=" in r["note"] and r["note"].split("used=")[1].isdigit(): readings.append(int(r["note"].split("used=")[1]))
+        elif r["endpoint"] == "v1/sold" and r["from_cache"] == "False": readings = [x + 1 for x in readings]
+        best = max([best] + readings)
+    return best
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--plan", action="store_true"); ap.add_argument("--run", type=int, default=0); ap.add_argument("--parse", action="store_true")
     a = ap.parse_args()
     if a.plan or a.run:
         st, u = api.comps_usage()
-        left = (u.get("monthly_quota", 0) - u.get("monthly_used", 0)) if st == 200 else 0
+        left = (u.get("monthly_quota", 0) - used_estimate(u.get("monthly_used", 0))) if st == 200 else 0
         todo = [(q, c) for q, c in QUERIES if cached(q) is None]
         print(f"plan: {len(QUERIES)} queries ({len(todo)} uncached) covering {sum(len(c) for _, c in QUERIES)} candidates; quota left {left}, reserve {RESERVE}")
         if a.run:

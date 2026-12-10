@@ -6,7 +6,7 @@ Outputs: data/operational_audit.csv, data/first_trip_plan.csv, reports/first_tri
 import sys, os, csv, json, re, statistics, collections, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import relevance as REL
-from analyze import econ, ship_cost
+from analyze import econ, ship_cost, box_vol
 
 BUDGET = 100.0; TAX = 0.06; ADMISSION = 1.0; MIN_NET_CONS = 15.0
 # yard menu (data/chesterfield_price_list.csv): likely charge and worst case if the counter classifies it differently
@@ -148,7 +148,9 @@ def span(t):
 
 rows = []
 for s in SL:
-    cid = s["cid"]; o = OPS[cid]
+    cid = s["cid"]
+    if cid not in OPS: print(f"skipped {cid}: no packaging/removal entry in OPS yet"); continue
+    o = OPS[cid]
     donors = []
     for d in [x for x in s["donors"].split(" | ") if x]:
         loc, rest = d.split(": "); store = "Fort Lee" if loc.startswith("Fort Lee") else loc.split(" ")[0]
@@ -167,7 +169,6 @@ for s in SL:
     spec = dict(box=o["box"], lb=o["lb"], mins=o["mins"], risk=o["risk"] if o["risk"] in ("low", "low-med", "med", "med-high", "high") else "med")
     ec = econ(q(0.25), spec, worst); er = econ(statistics.median(ps), spec, likely)
     ship, dimw = ship_cost(o["lb"], o["box"])
-    vol = eval(o["box"].replace("x", "*"))
     maxpay = round(worst + (ec["net"] - MIN_NET_CONS) / (1 + TAX), 2)
     oem = sum(bool(OEMW.search(t["title"])) for t in comp) / n; dmg = sum(bool(DMG.search(t["title"])) for t in comp) / n
     tst = sum(bool(TESTED.search(t["title"])) for t in comp) / n
@@ -190,7 +191,7 @@ for s in SL:
 def nz(x, lo, hi): return max(0, min(1, (x - lo) / (hi - lo)))
 for r in rows:
     r["s_remove"] = round(1 - nz(r["difficulty"] * 10 + r["removal_min"], 15, 95), 2)
-    r["s_ship"] = round(1 - nz(r["ship_label"] + eval(r["box"].replace("x", "*")) / 400, 8, 60), 2)
+    r["s_ship"] = round(1 - nz(r["ship_label"] + box_vol(r["box"]) / 400, 8, 60), 2)
     r["s_test"] = TESTW[r["test_where"]] / 3; r["s_return"] = RISKW[r["return_risk"]] / 3
     r["s_consistency"] = round(nz(r["obs_sold_listings"], 10, 120) * 0.5 + nz(r["obs_per_30d"], 5, 100) * 0.5, 2)
     r["beginner"] = round(100 * (0.25 * r["s_remove"] + 0.2 * r["s_test"] + 0.2 * r["s_return"] + 0.2 * r["s_ship"] + 0.15 * r["s_consistency"]) * (1 if r["net_conservative"] >= MIN_NET_CONS else 0.5))
@@ -199,16 +200,18 @@ RANK = {
  "fastest": sorted(rows, key=lambda r: -r["obs_per_30d"]),
  "profit": sorted(rows, key=lambda r: -r["net_conservative"]),
  "removal": sorted(rows, key=lambda r: (r["difficulty"], r["removal_min"])),
- "shipping": sorted(rows, key=lambda r: (r["ship_label"], eval(r["box"].replace("x", "*")))),
+ "shipping": sorted(rows, key=lambda r: (r["ship_label"], box_vol(r["box"]))),
  "gaps": sorted([r for r in rows if r["months_supply"] is not None], key=lambda r: (r["months_supply"], -r["obs_per_30d"])),
 }
 
 # ---- trip plan: one yard (one admission), diversified, worst-case prices within budget ----
+def fits(r):   # small, easy, low-risk, still pays when it sells low
+    return (r["net_conservative"] >= MIN_NET_CONS and r["difficulty"] < 4 and r["return_risk"] != "med-high"
+            and max(float(x) for x in r["box"].split("x")) <= 30 and r["ship_label"] <= 25)
 def plan_for(stores):
     spend = ADMISSION * len(stores); picks = []; per_part = collections.Counter()
     for r in RANK["beginner"]:
-        if (r["net_conservative"] < MIN_NET_CONS or r["difficulty"] >= 4 or r["return_risk"] == "med-high"
-                or max(float(x) for x in r["box"].split("x")) > 30 or r["ship_label"] > 25): continue   # small, easy, low-risk only
+        if not fits(r): continue
         ds = sorted([d for d in r["donor_list"] if d["store"] in stores],
                     key=lambda d: -datetime.datetime.strptime(INV.get((d["store"], d["row"], str(d["year"]), d["model"]), {}).get("set_date", "1/1/2000"), "%m/%d/%Y").timestamp())
         if not ds or per_part[r["part"]] >= 2: continue
@@ -245,8 +248,7 @@ chosen = {r["cid"] for r, _ in picks}; per_part = collections.Counter(r["part"] 
 likely_spend = ADMISSION * len(stores) + sum(r["yard_likely"] * (1 + TAX) for r, _ in picks)
 addons = []
 for r in RANK["beginner"]:
-    if r["cid"] in chosen or r["net_conservative"] < MIN_NET_CONS or r["difficulty"] >= 4 or r["return_risk"] == "med-high" \
-       or max(float(x) for x in r["box"].split("x")) > 30 or r["ship_label"] > 25 or per_part[r["part"]] >= 2: continue
+    if r["cid"] in chosen or not fits(r) or per_part[r["part"]] >= 2: continue
     ds = [d for d in r["donor_list"] if d["store"] in stores]
     if ds: addons.append((r, ds)); per_part[r["part"]] += 1
     if len(addons) == 3: break
@@ -264,19 +266,21 @@ LCOLS = ["trip_id", "status", "cid", "part", "yard", "row", "donor", "donor_vin"
          "tax_paid", "admission_share", "tested_result", "condition_notes", "packed_lb_actual", "box_actual", "list_date", "list_price", "sold_date",
          "sale_price", "shipping_charged", "label_cost", "ebay_fees", "promoted_fee", "supplies_cost", "returned", "return_reason", "refund_amount", "notes"]
 trip_id = "T1"
+PREFILLED = {"trip_id", "status", "cid", "part", "yard", "row", "donor", "donor_vin"}
+def touched(r):   # you bought it, or typed anything into a column the plan doesn't fill (including columns you added)
+    return r["status"] not in ("planned", "add-on") or any((v or "").strip() for k, v in r.items() if k not in PREFILLED)
 existing = list(csv.DictReader(open(LEDGER))) if os.path.exists(LEDGER) else []
-if existing and all(r["status"] in ("planned", "add-on") for r in existing if r["trip_id"] == trip_id):   # nothing bought yet: refresh the plan rows
-    existing = [r for r in existing if r["trip_id"] != trip_id]
-    with open(LEDGER, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=LCOLS); w.writeheader(); w.writerows(existing)
-if not any(r["trip_id"] == trip_id for r in existing):
-    with open(LEDGER, "a" if existing else "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=LCOLS)
-        if not existing: w.writeheader()
-        for r, ds in picks + addons:
-            d = ds[0]; v = INV.get((d["store"], d["row"], str(d["year"]), d["model"]), {})
-            w.writerow({k: "" for k in LCOLS} | dict(trip_id=trip_id, status="planned" if (r, ds) in picks else "add-on", cid=r["cid"], part=r["part"], yard=d["store"],
+mine = [r for r in existing if r["trip_id"] == trip_id]
+if not any(touched(r) for r in mine):   # trip not started: (re)write its plan rows from today's plan; other trips' rows stay as they are
+    out = [r for r in existing if r["trip_id"] != trip_id]
+    for r, ds in picks + addons:
+        d = ds[0]; v = INV.get((d["store"], d["row"], str(d["year"]), d["model"]), {})
+        out.append(dict(trip_id=trip_id, status="planned" if (r, ds) in picks else "add-on", cid=r["cid"], part=r["part"], yard=d["store"],
                         row=d["row"], donor=f'{d["year"]} {d["model"]} {d["color"]}', donor_vin=v.get("vin", "")))
+    cols = LCOLS + [k for k in (existing[0] if existing else {}) if k not in LCOLS]
+    with open(LEDGER + ".tmp", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, restval=""); w.writeheader(); w.writerows(out)
+    os.replace(LEDGER + ".tmp", LEDGER)   # all or nothing: a failed write never leaves a half-empty ledger
 
 # ---- printable plan ----
 m = lambda x: f"${x:,.2f}" if isinstance(x, (int, float)) else x

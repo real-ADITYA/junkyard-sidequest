@@ -1,6 +1,6 @@
 # First Trip Plan — Richmond yard
 
-Built 2026-12-07 from cached sold data (CompsAPI, last 90 days), the Chesterfield inventory of 2026-12-07 and the yard menu. No new API calls.
+Built 2026-12-10 from cached sold data (CompsAPI, last 90 days), the Chesterfield inventory of 2026-12-07 and the yard menu. No new API calls.
 **Re-run `sh scripts/refresh.sh` the morning of the trip**: cars get crushed and parts get pulled.
 
 ## The plan

@@ -1,1 +1,1 @@
-cid,part,bought,sold,realized_net_total,own_verdict
+cid,part,bought,sold,realized_net_total,realized_net_median,days_to_sell_median,own_verdict

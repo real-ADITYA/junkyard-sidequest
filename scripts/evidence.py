@@ -10,11 +10,10 @@ Outputs: data/evidence_priority.csv, data/compsapi_plan.csv, reports/terapeak_se
 import sys, os, csv, json, math, re, collections, statistics
 sys.path.insert(0, os.path.dirname(__file__))
 import candidates as C, taxonomy as T
+from compsapi_run import RESERVE
 from analyze import econ, ASSUME
 
-COMPS_BUDGET = 100          # CompsAPI calls per month on this plan
-COMPS_RESERVE = 10          # held back: shape check, retries, follow-ups on surprises
-COST_PER_SEARCH = 1         # assumed: 1 call per sold search; docs unreadable from this network (see report K)
+COMPS_BUDGET = 100          # CompsAPI calls per month on this plan (1 call per sold search); RESERVE lives in compsapi_run.py
 BUY_RULE = dict(min_units_90d=6, min_net=25.0, min_roi=1.0, max_months_supply=6.0)
 SHORTLIST_N = 25
 
@@ -180,6 +179,8 @@ for r in rows:
     r.update(own_sold=o["sold"], own_net_median=o["realized_net_median"], own_days_to_sell=o["days_to_sell_median"], own_verdict=o["own_verdict"])
     if o["own_verdict"] == "PASS (own sales)":
         r.update(evidence_verdict="PASS (own sales)", verdict_reason=f"your {o['sold']} sales netted a median ${o['realized_net_median']}")
+    elif o["own_verdict"] == "PASS (unsold)":
+        r.update(evidence_verdict="PASS (own sales)", verdict_reason="your copy sat listed over 60 days without selling")
     elif o["sold"] not in ("", "0"):
         r["verdict_reason"] += f" · your sales: {o['sold']} sold, median net ${o['realized_net_median']}, {o['days_to_sell_median']} days"
 rows.sort(key=lambda r: -r["evi"])
@@ -192,7 +193,7 @@ with open("data/evidence_priority.csv", "w", newline="") as fh:
 
 # ---- next CompsAPI targets (after the monthly reset): highest EVI still without sold data ----
 todo = [r for r in rows if r["evi"] > 0 and r["evidence_verdict"] in ("NO SOLD DATA", "TRANSACTIONS BELOW BUY BAR") and r["component"] not in NEVER]
-plan = todo[:(COMPS_BUDGET - COMPS_RESERVE) // COST_PER_SEARCH]
+plan = todo[:COMPS_BUDGET - RESERVE]
 with open("data/compsapi_next_plan.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["priority", "cid", "gen_id", "suggested_query", "evi", "yard_units", "min_sold_median_for_buy"])
     for i, r in enumerate(plan, 1): w.writerow([i, r["cid"], r["gen_id"], r["keywords"], r["evi"], r["yard_units"], r["min_sold_median_for_buy"]])

@@ -11,7 +11,7 @@ MAKES=sys.argv[1].split(",") if len(sys.argv)>1 else None
 home=get(BASE)
 makes=re.findall(r'<option value="(\d+)">([^<]+)</option>',re.search(r'id="selected-make".*?</select>',home,re.S).group(0))
 WANT={"ACURA","AUDI","BMW","BUICK","CADILLAC","CHEVROLET","CHRYSLER","DODGE","FORD","GMC","HONDA","HYUNDAI","INFINITI","JEEP","KIA","LEXUS","LINCOLN","MAZDA","MERCEDES-BENZ","MERCURY","MINI","MITSUBISHI","NISSAN","RAM","SUBARU","TOYOTA","VOLKSWAGEN","VOLVO","SCION","SATURN","PONTIAC","GENESIS","LAND ROVER","PORSCHE","TESLA"}
-rows=[]; now=datetime.datetime.now().isoformat(timespec="seconds")
+rows=[]; seen=set(); now=datetime.datetime.now().isoformat(timespec="seconds")
 for mid,mname in makes:
     if mname.upper() not in WANT or (MAKES and mname.upper() not in MAKES): continue
     p=get(f"{BASE}?SelectedMake.Id={mid}")
@@ -26,6 +26,8 @@ for mid,mname in makes:
             tgt=re.search(r'data-target="#([^"]+)"',tr)
             if len(tds)<10: continue
             key=tgt.group(1) if tgt else ""
+            if key in seen: continue   # the site can list one car under two model entries
+            if key: seen.add(key)
             vin=key[len(tds[2].replace(" ","").replace("-","")):] if key else ""
             # find photo urls in modal for this key
             pics=[]
@@ -34,6 +36,7 @@ for mid,mname in makes:
                 if mm: pics=re.findall(r'src="(https://api\.yardsmartapp\.com[^"]+)"',mm.group(0))[:3]
             rows.append(dict(store=tds[1],make=tds[2],model=tds[3],year=tds[4],color=tds[5],body=tds[6],engine=tds[7],row=tds[8],set_date=tds[9],stock_key=key,vin=vin,photo_count=len(pics),photo1=pics[0] if pics else "",retrieved=now,source="chesterfieldauto.com/search-our-inventory-by-location"))
         print(mname,modname,len(rows),flush=True)
+if not rows: sys.exit("no vehicles scraped: the site layout may have changed; old inventory kept")
 os.makedirs("data",exist_ok=True)
 with open("data/junkyard_inventory.csv","w",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

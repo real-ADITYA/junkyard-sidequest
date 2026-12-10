@@ -28,7 +28,8 @@ def _cached(api, key, fetch, refresh=False):
     if os.path.exists(p) and not refresh:
         return json.load(open(p)), True, p
     data = fetch()
-    json.dump({"_key": key, "_retrieved": datetime.datetime.now().isoformat(timespec="seconds"), "data": data}, open(p, "w"))
+    with open(p + ".tmp", "w") as fh: json.dump({"_key": key, "_retrieved": datetime.datetime.now().isoformat(timespec="seconds"), "data": data}, fh)
+    os.replace(p + ".tmp", p)   # all or nothing: an interrupted save never leaves a broken cache file
     return {"_key": key, "data": data}, False, p
 
 def _http(url, headers=None, data=None, method=None):
@@ -158,7 +159,7 @@ COMPS = "https://api.compsapi.com"
 def _comps_h(): return {"X-API-Key": ENV["COMPSAPI_KEY"], "Accept": "application/json", "User-Agent": "parts-research/1.0"}
 def comps_usage():
     st, d = _http(COMPS + "/v1/usage", _comps_h())
-    _log("compsapi", "v1/usage", {}, st, False, "free: does not count")
+    _log("compsapi", "v1/usage", {}, st, False, f"free: does not count; used={d.get('monthly_used')}" if st == 200 else "free: does not count")
     return st, d
 def comps_search(q, refresh=False, **kw):
     """GET /v1/sold. One request = one call against the plan. Cached forever by full URL (key never in the URL)."""

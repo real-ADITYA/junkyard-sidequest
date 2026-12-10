@@ -1,6 +1,6 @@
 # Report K — Sales Evidence and First-Trip Shortlist
 
-Generated 2026-12-07 from cached data (0 API calls to rebuild). Sources: CompsAPI sold listings (`data/compsapi_sold_items.csv`), eBay Browse active listings, Chesterfield inventory.
+Generated 2026-12-10 from cached data (0 API calls to rebuild). Sources: CompsAPI sold listings (`data/compsapi_sold_items.csv`), eBay Browse active listings, Chesterfield inventory.
 
 ## What changed
 - **Sold data is now in hand.** CompsAPI's API host (`api.compsapi.com`) works from this network; only its marketing site is intercepted. The account had **43 of 100** monthly calls left (57 were used elsewhere before this project). This project spent **38** and kept **5 in reserve**.
