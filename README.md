@@ -1,27 +1,112 @@
-# Junkyard → eBay Small OEM Parts Intelligence (Chesterfield Auto Parts)
+# Junkyard → eBay Parts Intelligence
 
-Research date **2026-12-07**.
+A data pipeline that tries to answer one question: **which used car parts in a local self-service junkyard are actually worth pulling and reselling on eBay?**
 
-> **Evidence status:** sold data (CompsAPI, last 90 days) now covers 49 of 1,410 candidates. **26 parts are sold-verified BUYs with donors in the yard** ([Report K](reports/K_sales_evidence_and_shortlist.md), field guide *First trip* tab). Sold medians ran 20% under asking, and 13 of 38 asking-price CONDITIONAL BUYs failed on sold data. Everything else is still a hypothesis. Everything here is reproducible from `scripts/` and the local cache, with no extra API calls.
+It scrapes the yard's live inventory (2,274 vehicles), maps every car to a vehicle generation, prices 1,410 candidate parts against eBay asking prices (165,863 listings) and real sold prices (10,397 sold listings), and turns the results into reports and a phone-friendly field guide for walking the yard.
 
-> **Coverage status:** the first pass covered 99 hand-picked generations (36% of yard vehicles) with a fixed list of 28 component types. The expansion maps every yard vehicle to a generation and tests 1396 candidates across 255 generations (market-discovered, failure-pattern and shared-platform parts), which covers 2136 of 2274 yard vehicles; the other 138 are long-tail one-offs. **Segment finding:** per vehicle, trucks/SUVs still carry about 2.2× the buy-grade net of a car. Like-for-like, though, the gap is small (28% vs 24% conditional-buy rate), and cars hold the larger total pool (Report J §4). All prices are active asks; sold data is still the main gap (Report I).
+I built it as a personal project while learning **agentic programming** in my first role as a Software Engineer I at CarMax. It is not CarMax work and uses no CarMax data or systems. This README is also a showcase of what I learned in my University of Maryland coursework.
 
-## Reports
-| Report | File |
-|---|---|
-| A. Vehicle market intelligence | [reports/A_vehicle_market_intelligence.md](reports/A_vehicle_market_intelligence.md) |
-| B. Top 100 components + separate rankings | [reports/B_top100_components.md](reports/B_top100_components.md) |
-| C. Undersupplied opportunities | [reports/C_undersupplied_opportunities.md](reports/C_undersupplied_opportunities.md) |
-| D. Competitor intelligence | [reports/D_competitor_intelligence.md](reports/D_competitor_intelligence.md) |
-| E. Live shopping list (by yard and donor) | [reports/E_live_shopping_list.md](reports/E_live_shopping_list.md) |
-| F. Mobile field guide | [reports/F_field_guide.html](reports/F_field_guide.html) (also published as a private claude.ai page) |
-| G. Business economics and 30-day launch | [reports/G_business_economics.md](reports/G_business_economics.md) |
-| H. Reusable database | this file + `data/` |
-| I. API usage, limitations, how to get more sold data | [reports/I_api_usage_and_limitations.md](reports/I_api_usage_and_limitations.md) · [reports/terapeak_search_list.csv](reports/terapeak_search_list.csv) |
-| J. Research coverage audit (every yard generation, status, request plan) | [reports/J_coverage_audit.md](reports/J_coverage_audit.md) |
-| K. Sales evidence, market gaps, OEM checks, first-trip shortlist | [reports/K_sales_evidence_and_shortlist.md](reports/K_sales_evidence_and_shortlist.md) |
+## Outcome
 
-## Report H: datasets (`data/`)
+The pipeline worked. It produced a sold-data-backed shortlist of 26 parts and a $100 first-trip plan. The side business didn't: it never turned into reliable profit, so I've stopped. I'm keeping the repo public because the engineering, and the way it was built, are the parts worth showing.
+
+Some of the most useful findings were negative ones. Real sold prices ran about **20% below asking prices**, and **13 of 38** parts that looked profitable on asking prices failed once checked against actual sales. Headlights, the obvious "big ticket" item, mostly lost money or barely broke even once oversize shipping was priced in.
+
+## How it was built: agentic programming
+
+Most of the code was written by AI agents that I directed, reviewed and corrected. These are the practices I took away.
+
+- **Plan first, then build.** I used an orchestrator workflow that switches between a *plan* mode (read the code, propose the approach, list the steps) and a *build* mode (make the change, run it, verify it). Larger changes such as the sold-data phase, the trip plan and the repo audit started as plans I approved before any code changed.
+- **The right model for each job.** I used OpenAI models to draft and refine prompts and requirements. I used Claude (Claude Code) to generate, run and debug the code programmatically.
+- **Stay in scope.** The agent's rules live in [`CLAUDE.md`](CLAUDE.md), so every session starts with the same constraints:
+  - Nothing is labeled BUY without real sales evidence passing a fixed rule.
+  - Paid API calls keep a 5-call reserve, and the agent checks the free quota endpoint before spending any.
+  - Secrets stay in `.env` and are never written to logs, cache keys or reports.
+  - My real purchase ledger is never overwritten.
+
+  When I said "do not spend the remaining API calls yet", that became a hard limit, not a suggestion.
+- **Version control as the safety net.** Work landed in reviewable commits, one per phase. I could diff what the agent changed, roll back, and use cleanup commits to strip things down ("massive simplification / cleanup").
+- **Verify, don't trust.** The agent had to run what it wrote:
+  - rebuild the pipeline from cache
+  - syntax-check the generated JavaScript
+  - open the field guide in a browser and screenshot it
+  - simulate a sale to check the ledger math
+
+  A full repo audit found 9 issues, including two that could lose data or overspend the API quota. They were fixed with [unit tests](tests/test_money.py) that would fail if the money math broke.
+- **Persistent memory, kept short.** Decisions that had to outlive one session were saved as short notes, such as "no BUY without sales evidence" and how the API quota really works. Details the code already records stayed out.
+- **The human decides.** The agent proposed and I chose: which data to buy, when to stop expanding and focus on evidence quality, when to simplify the UI, and when to stop the project.
+
+## Engineering practices in this repo
+
+- **Cache everything, log everything.** Every API response is cached on disk and reused, and every call is logged without secrets. The whole pipeline rebuilds from cache with **zero** API calls.
+- **Polite scraping.** The scraper only reads public, robots.txt-allowed pages, at about 1 request per 1.2 seconds. It also never tried to bypass a corporate TLS-inspecting firewall; it found the API host that worked through it.
+- **Conservative economics.** Profit is modeled from the 25th-percentile sold price and the worst-case yard price. It counts eBay fees, dimensional-weight shipping, packaging, a returns reserve and overhead. All assumptions are in one place ([`data/assumptions.json`](data/assumptions.json)).
+- **Safe writes.** Cache files and the ledger are written to a temp file and swapped in atomically, so a crash can't leave them half-written. A failed scrape stops the refresh instead of silently reusing old inventory.
+- **Feedback loop.** [`scripts/ledger.py`](scripts/ledger.py) turns my own purchases and sales into realized profit, days to sell and return rate. It also demotes parts that lose money or don't sell.
+- **Safe output.** The field guide escapes every scraped or eBay-supplied string before rendering it.
+
+## Coursework → this project
+
+My University of Maryland coursework, with what each course taught and where it shows up here.
+
+| Course | What I learned | Where it shows up here |
+|---|---|---|
+| CMSC 131 / 132: Object-Oriented Programming I & II | Java, program design, testing, data structures, APIs | Modular pipeline stages with clear inputs and outputs; unit tests |
+| CMSC 216: Introduction to Computer Systems | C, assembly, memory, UNIX | Shell pipeline (`refresh.sh`), exit codes, atomic file replacement |
+| CMSC 250: Discrete Structures | Logic, sets, counting, proofs | Exact rule logic for BUY/PASS verdicts and title filters |
+| CMSC 330: Organization of Programming Languages | Paradigms, regular expressions, parsing (OCaml) | Regex-based title relevance filters, year parsing and HTML parsing |
+| CMSC 351: Algorithms | Algorithm design and complexity | Greedy value-of-evidence ranking to spend a 100-call API budget where it matters most |
+| CMSC 320: Introduction to Data Science | End-to-end data pipeline: acquire, clean, analyze, communicate | The whole project: scrape → clean → model → reports and field guide |
+| STAT 400: Applied Probability and Statistics I | Distributions, sampling, estimation | Medians and percentiles, sold-vs-ask bias, window scaling when a sample page is full |
+| INST 123: Databases for All | Relational modeling, keys, queries | CSV tables joined on one key (`cid` = generation + part) |
+| CMSC 335: Web Application Development with JavaScript | Front-end JavaScript, data-driven interfaces | Single-file field guide with search, tabs, filters and saved state |
+| CMSC 434: Introduction to Human-Computer Interaction | User-centered design, iteration, usability | Phone-first field guide, simplified after real use (fewer tabs, a static search bar) |
+| CMSC 414: Computer and Network Security | Threats, authentication, web security | Secrets kept out of code, logs and git history; output escaping |
+| INST 388K / 388M / 388N: Pen Testing, Ethical Hacking, Blue Teaming | Recon, web testing, defensive analysis | Respecting robots.txt, rate limits and the firewall instead of bypassing them |
+| CMSC 421: Introduction to Artificial Intelligence | Search, planning, agents | Working with AI coding agents: planning, tool use, verification |
+| CMSC 416: Introduction to Parallel Computing | OpenMP, MPI, CUDA, performance measurement | — |
+| CMSC 430: Introduction to Compilers | Interpreters and compilers (OCaml → x86) | — |
+| CMSC 389E: Digital Logic Design Through Minecraft | Gates, ALU, CPU datapath | — |
+| MATH 141, MATH 240 / 461 | Calculus II; linear algebra (MATLAB) | — |
+
+## Repository guide
+
+**Quick start** (Python 3, standard library only):
+
+```bash
+sh scripts/refresh.sh                  # scrape the yard, then rebuild everything from cache
+python3 -m unittest discover tests     # money-math and safety tests
+```
+
+API keys, needed only for new network calls, go in a git-ignored `.env` file. Cached data is enough to rebuild every output.
+
+**Pipeline** (each step reads the previous step's files in `data/`):
+
+1. `scrape_chesterfield.py`: yard inventory.
+2. `coverage_audit.py`, `discover.py`, `validate.py`: map every vehicle to a generation, then discover and price candidate parts (eBay Browse API).
+3. `analyze.py`: economics, scores and classification.
+4. `compsapi_run.py`, `sold_part_numbers.py`, `evidence.py`: sold-price evidence, part numbers, and the BUY rule.
+5. `ledger.py`, `trip_plan.py`: your own results, and a budgeted trip plan.
+6. `build_datasets.py`, `build_reports.py`, `build_field_guide.py`: CSV datasets, Markdown reports and the HTML field guide.
+
+**Reports** (in [`reports/`](reports/)):
+
+- A, vehicle market intelligence
+- B, top components
+- C, undersupplied parts
+- D, competitors
+- E, live shopping list
+- F, field guide
+- G, business economics
+- I, API usage and limitations
+- J, coverage audit
+- K, sales evidence
+- the [first-trip plan](reports/first_trip_plan.md)
+
+<details>
+<summary><b>Datasets in <code>data/</code></b></summary>
+
+
 | File | Rows | Contents |
 |---|---|---|
 | `active_listings_items.csv` | 165863 | Item-level evidence behind every observation (deduped by itemId). |
@@ -64,20 +149,4 @@ Research date **2026-12-07**.
 
 Join key: `cid` = `GEN_ID|component` (for example `TOY-TACOMA-N200|jack_kit`). First-pass generations live in `scripts/candidates.py`; the full yard taxonomy (yard aliases, segment, platform, installed-base tier, failure-pattern hypotheses, shared-part groups) lives in `scripts/generations_all.py`, and new component specs in `scripts/components_ext.py`. `scripts/taxonomy.py` assigns each yard vehicle to one generation.
 
-## First trip and your own sales
-- `reports/first_trip_plan.md`: the $100 Richmond plan (5 parts + 2 add-ons), with pull cards, max-pay prices, six rankings of the 26 sold-verified parts and audit flags. Built by `scripts/trip_plan.py`; per-part details are in `data/operational_audit.csv`.
-- `data/my_ledger.csv`: log every purchase, listing, sale and return. `scripts/ledger.py` computes realized profit, days to sell and returns (`data/my_results_by_part.csv`, `data/my_calibration.json`). `evidence.py` then demotes parts you've lost money on and annotates the rest.
-
-## Pipeline
-1. `scripts/scrape_chesterfield.py`: yard inventory (polite, robots.txt-allowed public search pages).
-2. `scripts/coverage_audit.py`: every yard vehicle → generation → research status and priority (0 calls).
-3. `scripts/discover.py --plan` (0 calls) → `--run --max-calls N`: market-led discovery per generation (no keyword, fitment-filtered category scan) + shared-platform parts; `--mine` turns cached discovery into `discovered_components.json`.
-4. `scripts/validate.py`: eBay Browse USED + NEW search per candidate with fitment filter, in priority order (cached; offline it uses only the cache and leaves the rest queued). `scripts/relevance.py` drops listings whose title names a different model or only out-of-range years (sellers' fitment tables are often too broad).
-5. `scripts/sold_probe.py`: getItem lifetime sold quantities (cached).
-6. `scripts/analyze.py`: economics, scores, classification. All assumptions are in `data/assumptions.json`.
-7. `scripts/compsapi_run.py`: `--plan` (free quota check), `--run N` (sold searches, keeps a 5-call reserve), `--parse` (cache → observations). `sold_part_numbers.py` mines part numbers from sold titles. `evidence.py` ranks the value of evidence, applies the BUY rule and writes the shortlist and Terapeak list.
-8. Rebuild order (CLAUDE.md): `analyze.py` → `coverage_audit.py` → `discover.py --plan` → `match_yard.py` → `compsapi_run.py --parse` → `sold_part_numbers.py` → `ledger.py` → `evidence.py` → `trip_plan.py` → `build_datasets.py` → `build_reports.py` → `build_field_guide.py`.
-9. **Before every visit:** `sh scripts/refresh.sh` (only the yard scrape uses the network).
-10. **To add sold data:** run the searches in `reports/terapeak_search_list.csv` and add rows to `data/manual_sold_observations.csv`, or use CompsAPI after the monthly reset.
-
-Secrets are in `.env` (chmod 600, git-ignored) and never written to logs, cache keys or reports.
+</details>
