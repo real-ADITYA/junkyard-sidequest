@@ -1,7 +1,7 @@
 # Junkyard Pull Guide
 
 Finds used car parts in a local junkyard that are worth reselling on eBay.
-A personal project I built while learning **agentic programming** in my first job as a Software Engineer I at CarMax. It's not CarMax work.
+A personal project I built while learning **agentic programming** in my first job as a Software Engineer I at CarMax.
 
 ## What it looks like
 
@@ -11,14 +11,14 @@ Search a car to see which parts to pull, what to pay, and the expected profit.
 
 ## Result
 
-It worked as software: 26 parts were backed by real sales data, but didn't work as a business, so I stopped.
+It worked as software (26 parts were backed by real sales data), but it didn't work as a business, so I stopped.
 
 **Why?**
 
-13 of 38 "profitable" parts actually **lost money** with fees when checking with real sales data.
-**eBay** takes about 14%, and labels cost $11–52. Bulky parts like headlights barely broke even.
-Only 26 of 1,410 candidates passed.
-These popular parts are often damaged or taken within a day of arrival.
+- 13 of 38 "profitable" parts actually **lost money** once checked against real sales and fees.
+- **eBay** takes about 14%, and labels cost $11–52. Bulky parts like headlights barely broke even.
+- Only 26 of 1,410 candidates passed.
+- Popular parts are often damaged or taken within a day of arrival.
 
 ## How I built it with AI agents
 
@@ -31,12 +31,12 @@ flowchart LR
     Commit --> Plan
 ```
 
-rules in [`CLAUDE.md`](CLAUDE.md) keep the agent on track (no paid API overspend, no secrets in logs).
-openAI models construct my implementation plan
-the agent runs its code and [tests](tests/test_money.py); I review the diff.
-frequent commits to maintain version control
+- Rules in [`CLAUDE.md`](CLAUDE.md) keep the agent on track (no paid API overspend, no secrets in logs).
+- OpenAI models write my implementation plan.
+- The agent runs its code and [tests](tests/test_money.py); I review the diff.
+- Frequent commits keep every change in version control.
 
-## What my coursework (University of Maryland) added
+## What my University of Maryland coursework added
 
 | Course | Used here for |
 |---|---|
