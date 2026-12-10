@@ -18,7 +18,14 @@ flowchart LR
 
 - It worked as software: 26 parts were backed by real sales data.
 - It didn't work as a business, so I stopped.
-- Biggest lesson: sold prices were about **20% below** asking prices.
+
+**Why it didn't work as a business:**
+
+- **Real prices were lower.** Sold prices ran about 20% below asking prices, and 13 of 38 "profitable" parts lost money on real sales data.
+- **Fees and shipping eat the margin.** eBay takes about 14%, and labels cost $11–52. Bulky parts like headlights barely broke even.
+- **Too few good parts.** Only 26 of 1,410 candidates passed.
+- **Small profit for the time.** About $40 per part, before hours of pulling, cleaning, listing and shipping.
+- **Unreliable supply.** Cars get crushed and parts get pulled before you arrive.
 
 ## How I built it with AI agents
 
