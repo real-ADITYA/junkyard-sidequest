@@ -64,6 +64,10 @@ Research date **2026-12-07**.
 
 Join key: `cid` = `GEN_ID|component` (for example `TOY-TACOMA-N200|jack_kit`). First-pass generations live in `scripts/candidates.py`; the full yard taxonomy (yard aliases, segment, platform, installed-base tier, failure-pattern hypotheses, shared-part groups) lives in `scripts/generations_all.py`, and new component specs in `scripts/components_ext.py`. `scripts/taxonomy.py` assigns each yard vehicle to one generation.
 
+## First trip and your own sales
+- `reports/first_trip_plan.md`: the $100 Richmond plan (5 parts + 2 add-ons), with pull cards, max-pay prices, six rankings of the 26 sold-verified parts and audit flags. Built by `scripts/trip_plan.py`; per-part details are in `data/operational_audit.csv`.
+- `data/my_ledger.csv`: log every purchase, listing, sale and return. `scripts/ledger.py` computes realized profit, days to sell and returns (`data/my_results_by_part.csv`, `data/my_calibration.json`). `evidence.py` then demotes parts you've lost money on and annotates the rest.
+
 ## Pipeline
 1. `scripts/scrape_chesterfield.py`: yard inventory (polite, robots.txt-allowed public search pages).
 2. `scripts/coverage_audit.py`: every yard vehicle → generation → research status and priority (0 calls).
@@ -72,7 +76,7 @@ Join key: `cid` = `GEN_ID|component` (for example `TOY-TACOMA-N200|jack_kit`). F
 5. `scripts/sold_probe.py`: getItem lifetime sold quantities (cached).
 6. `scripts/analyze.py`: economics, scores, classification. All assumptions are in `data/assumptions.json`.
 7. `scripts/compsapi_run.py`: `--plan` (free quota check), `--run N` (sold searches, keeps a 5-call reserve), `--parse` (cache → observations). `sold_part_numbers.py` mines part numbers from sold titles. `evidence.py` ranks the value of evidence, applies the BUY rule and writes the shortlist and Terapeak list.
-8. Rebuild order (CLAUDE.md): `analyze.py` → `coverage_audit.py` → `discover.py --plan` → `match_yard.py` → `compsapi_run.py --parse` → `sold_part_numbers.py` → `evidence.py` → `build_datasets.py` → `build_reports.py` → `build_field_guide.py`.
+8. Rebuild order (CLAUDE.md): `analyze.py` → `coverage_audit.py` → `discover.py --plan` → `match_yard.py` → `compsapi_run.py --parse` → `sold_part_numbers.py` → `ledger.py` → `evidence.py` → `trip_plan.py` → `build_datasets.py` → `build_reports.py` → `build_field_guide.py`.
 9. **Before every visit:** `sh scripts/refresh.sh` (only the yard scrape uses the network).
 10. **To add sold data:** run the searches in `reports/terapeak_search_list.csv` and add rows to `data/manual_sold_observations.csv`, or use CompsAPI after the monthly reset.
 

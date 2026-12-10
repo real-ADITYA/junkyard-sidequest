@@ -1,0 +1,15 @@
+{
+ "updated": "2026-12-07",
+ "parts_bought": 0,
+ "parts_sold": 0,
+ "returns": 0,
+ "invested": 0,
+ "realized_net": 0,
+ "cash_tied_up_unsold": 0,
+ "sell_through": null,
+ "median_days_to_sell": null,
+ "fee_rate_actual_median": null,
+ "fee_rate_model": 0.1442,
+ "label_minus_model_median": null,
+ "note": "When fee_rate_actual or label_minus_model drift from the model across 5+ sales, update ASSUME in scripts/analyze.py."
+}

@@ -43,6 +43,16 @@ for r in (csv.DictReader(open("data/first_trip_shortlist.csv")) if os.path.exist
                       net=r["net_at_sold"], mos=r["months_of_supply"], ask=r["used_median_ask"], pn="; ".join(SPN.get(r["cid"], [])[:4]), var=r["variant_notes"],
                       ver=VER.get(r["cid"], {}).get("finding", ""), don=don[:12], nd=len(don), q=r["check_search"],
                       sold="https://www.ebay.com/sch/i.html?" + urllib.parse.urlencode({"_nkw": r["check_search"], "LH_Sold": "1", "LH_Complete": "1", "LH_ItemCondition": "3000"})))
+OPS = {r["cid"]: r for r in csv.DictReader(open("data/operational_audit.csv"))} if os.path.exists("data/operational_audit.csv") else {}
+PLAN = []
+for r in (csv.DictReader(open("data/first_trip_plan.csv")) if os.path.exists("data/first_trip_plan.csv") else []):
+    o = OPS.get(r["cid"], {})
+    PLAN.append(dict(o=r["order"], v=r["vehicle"], p=r["part"], st=r["yard"], row=r["row"], don=r["donor"], sd=r["set_date"], vin=r["vin"], bk=r["backups"],
+                     yl=r["yard_price_likely"], yw=r["yard_price_worst"], mx=r["max_pay"], nc=r["net_conservative"], nm=r["net_median"], mn=r["removal_min"], te=r["test_where"],
+                     tools=o.get("tools", ""), ident=o.get("ident", ""), steps=o.get("steps", ""), insp=o.get("inspect", ""), dfx=o.get("defects", ""),
+                     pn=o.get("part_numbers", ""), box=o.get("box", ""), lb=o.get("packed_lb", ""), lab=o.get("ship_label", ""),
+                     ref=[u for u in o.get("ref_listings", "").split(" | ") if u][:2]))
+TS = json.load(open("data/first_trip_summary.json")) if os.path.exists("data/first_trip_summary.json") else {}
 GEN_LIST = []
 for gid, g in C.GENERATIONS.items():
     rows = [r for r in sc if r["gen_id"] == gid]
@@ -70,7 +80,7 @@ meta = dict(inv=inv[0]["retrieved"][:16].replace("T", " ") if inv else "", nveh=
 EVS = json.load(open("data/evidence_summary.json")) if os.path.exists("data/evidence_summary.json") else {}
 meta["ev"] = dict(n=EVS.get("with_sold_data", 0), buy=EVS.get("buy", 0), ps=EVS.get("pass_sold", 0), ratio=EVS.get("sold_vs_ask_median_ratio"),
                   t=EVS.get("ask_conditional_buys_tested"), c=EVS.get("ask_conditional_buys_confirmed"))
-data = json.dumps(dict(g=GEN_LIST, d=DON, meta=meta, c=COV_LIST, s=SHORT), separators=(",", ":")).replace("</", "<\\/")
+data = json.dumps(dict(g=GEN_LIST, d=DON, meta=meta, c=COV_LIST, s=SHORT, pl=PLAN, ts=TS), separators=(",", ":")).replace("</", "<\\/")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -197,11 +207,24 @@ function donors(q){
  if(!L.length)return '<div class="empty">No donor vehicles match.</div>';
  return `<p class="note">Ranked by expected net × a survival guess (fresh arrivals still have their interior). Days = days since set in the yard.</p><div class="scroll"><table class="don stack"><thead><tr><th>#</th><th>Yard</th><th>Row</th><th>Vehicle</th><th>Color</th><th>Days</th><th>Pull</th><th>Net if present</th><th>VIN</th></tr></thead><tbody>`+
  L.map(d=>`<tr><td data-l="#">${esc(d.p)}</td><td data-l="Yard">${esc(d.st)}</td><td data-l="Row" class="row">${esc(d.row)}</td><td data-l="Vehicle"><b>${esc(d.v)}</b></td><td data-l="Color">${esc(d.col)}</td><td data-l="Days" class="n">${esc(d.d)}</td><td data-l="Pull">${esc(d.t.replace(/\(sell[^)]*\)/g,'').replace(/ ;/g,';'))}</td><td data-l="Net" class="n">${money(d.net)}</td><td data-l="VIN" style="font-size:13px">${esc(d.vin)}</td></tr>`).join('')+'</tbody></table></div>'}
+function plan(){
+ if(!D.pl||!D.pl.length)return '';
+ const t=D.ts;
+ return `<section class="plan"><h2>Trip 1 plan · ${esc((t.stores||[]).join(' + '))} · max ${money(t.spend_worst_case)} at the counter</h2>
+ <p class="note">Walk these in order. <b>Max pay</b> = the highest price that still nets $15 at a low (25th-percentile) sale. Above it, leave the part. Expected net ${money(t.net_conservative_total)} conservative, ${money(t.net_median_total)} at median prices. Add-ons (A1, A2) only if the planned parts rang up cheap. Log every purchase in the ledger (data/my_ledger.csv).</p>`+
+ D.pl.map(p=>`<details class="tag"><summary><h2>${esc(p.o)}. ${esc(p.p)} — ${esc(p.v)}</h2><span class="yard">${esc(p.row)}</span>
+ <div class="sum"><span class="yr">${esc(p.don)}</span><span>max pay <b>${money(p.mx)}</b></span><span>net <b>${money(p.nc)}</b>–${money(p.nm)}</span><span>${esc(p.mn)} min · test ${esc(p.te)}</span></div></summary>
+ <div class="part"><div class="nums"><div><span>Menu</span><b>${money(p.yl)}${p.yw!==p.yl?' / '+money(p.yw):''}</b></div><div><span>Max pay</span><b>${money(p.mx)}</b></div><div><span>Net (cons.)</span><b>${money(p.nc)}</b></div><div><span>Ship</span><b>${esc(p.box)} · ${esc(p.lb)} lb</b></div></div>
+ <p><em>Donor:</em> ${esc(p.st)} row <b>${esc(p.row)}</b> · ${esc(p.don)} · set ${esc(p.sd)} · VIN ${esc(p.vin)}${p.bk?` · backups: ${esc(p.bk)}`:''}</p>
+ <p><em>Identify:</em> ${esc(p.ident)}</p><p><em>Tools:</em> ${esc(p.tools)}</p><p><em>Remove:</em> ${esc(p.steps)}</p>
+ <p><em>Inspect before paying:</em> ${esc(p.insp)}</p><p><em>Common defects:</em> ${esc(p.dfx)}</p>${p.pn?`<p><em>Part #:</em> ${esc(p.pn)}</p>`:''}
+ <p><em>Photograph:</em> part in car, part-number label, donor VIN, color/trim tag.</p>
+ <p>${p.ref.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">Sold example ${i+1} →</a>`).join(' · ')}</p></div></details>`).join('')+'</section><h2 style="margin:18px 0 6px">All 26 sold-verified parts</h2>'}
 function trip(q){
  const w=q.toLowerCase().split(/\s+/).filter(Boolean);
  const L=D.s.filter(s=>w.every(x=>(s.v+' '+s.y+' '+s.n+' '+s.don.join(' ')).toLowerCase().includes(x)));
  const e=D.meta.ev;
- return `<p class="note"><b>Buy only what is on this list.</b> Each item has actual eBay sales in the last 90 days (CompsAPI sold data, ${e.n} candidates checked): at least 6 sold listings, net ≥ $25 at the sold median after fees, shipping, returns and the yard price, ROI ≥ 1 and under 6 months of supply. Sold prices ran ${Math.round((1-e.ratio)*100)}% below asking at the median, and ${e.t-e.c} of ${e.t} asking-price "buys" failed on sold data.</p>`+
+ return (w.length?'':plan())+`<p class="note"><b>Buy only what is on this list.</b> Each item has actual eBay sales in the last 90 days (CompsAPI sold data, ${e.n} candidates checked): at least 6 sold listings, net ≥ $25 at the sold median after fees, shipping, returns and the yard price, ROI ≥ 1 and under 6 months of supply. Sold prices ran ${Math.round((1-e.ratio)*100)}% below asking at the median, and ${e.t-e.c} of ${e.t} asking-price "buys" failed on sold data.</p>`+
  (L.length?'<div class="grid">'+L.map(s=>`<details class="tag"><summary><h2>${esc(s.r)}. ${esc(s.v)} — ${esc(s.n.split(' (')[0])}</h2><span class="yard${s.nd?'':' z'}">${s.nd} in yard</span>
  <div class="sum"><span class="yr">${esc(s.y)}</span><span>sold median <b>${money(s.sm)}</b></span><span>net <b>${money(s.net)}</b></span><span><b>${Math.round(+s.sv)}</b> sold/90d</span><span>${esc(s.mos)} mo supply</span></div></summary>
  <div class="part"><div class="nums"><div><span>Yard price</span><b>${money(s.yp)}</b></div><div><span>Sold median</span><b>${money(s.sm)}</b></div><div><span>Net at sold</span><b>${money(s.net)}</b></div><div><span>Asking median</span><b>${money(s.ask)}</b></div></div>

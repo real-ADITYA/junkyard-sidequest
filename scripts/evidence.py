@@ -172,6 +172,16 @@ for s in S:
     else:
         r.update(evidence_verdict="NO SOLD DATA", verdict_reason="asking prices only")
     rows.append(r)
+# your own sales override the market model (scripts/ledger.py -> data/my_results_by_part.csv)
+OWN = {r["cid"]: r for r in csv.DictReader(open("data/my_results_by_part.csv"))} if os.path.exists("data/my_results_by_part.csv") else {}
+for r in rows:
+    o = OWN.get(r["cid"])
+    if not o: continue
+    r.update(own_sold=o["sold"], own_net_median=o["realized_net_median"], own_days_to_sell=o["days_to_sell_median"], own_verdict=o["own_verdict"])
+    if o["own_verdict"] == "PASS (own sales)":
+        r.update(evidence_verdict="PASS (own sales)", verdict_reason=f"your {o['sold']} sales netted a median ${o['realized_net_median']}")
+    elif o["sold"] not in ("", "0"):
+        r["verdict_reason"] += f" · your sales: {o['sold']} sold, median net ${o['realized_net_median']}, {o['days_to_sell_median']} days"
 rows.sort(key=lambda r: -r["evi"])
 for i, r in enumerate(rows, 1): r["evi_rank"] = i
 cols = ["evi_rank"] + list(dict.fromkeys(k for r in rows for k in r if k != "evi_rank"))

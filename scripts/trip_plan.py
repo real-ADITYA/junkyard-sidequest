@@ -251,6 +251,13 @@ for r in RANK["beginner"]:
     if ds: addons.append((r, ds)); per_part[r["part"]] += 1
     if len(addons) == 3: break
 
+with open("data/first_trip_plan.csv", "a", newline="") as f:
+    w = csv.writer(f)
+    for i, (r, ds) in enumerate(addons, 1):
+        d = ds[0]; v = INV.get((d["store"], d["row"], str(d["year"]), d["model"]), {})
+        w.writerow([f"A{i}", r["cid"], r["vehicle"], r["part"], d["store"], d["row"], f'{d["year"]} {d["model"]} {d["color"]}', v.get("set_date", ""), v.get("vin", ""),
+                    "; ".join(f'{b["row"]}: {b["year"]} {b["model"]} {b["color"]}' for b in ds[1:3]), r["yard_likely"], r["yard_worst"], r["max_pay"], r["net_conservative"], r["net_median"], r["removal_min"], r["test_where"]])
+
 # ---- ledger: pre-fill planned purchases (never overwrite real rows) ----
 LEDGER = "data/my_ledger.csv"
 LCOLS = ["trip_id", "status", "cid", "part", "yard", "row", "donor", "donor_vin", "oem_part_number", "variant_side_color", "purchase_date", "yard_price_paid",
@@ -258,6 +265,10 @@ LCOLS = ["trip_id", "status", "cid", "part", "yard", "row", "donor", "donor_vin"
          "sale_price", "shipping_charged", "label_cost", "ebay_fees", "promoted_fee", "supplies_cost", "returned", "return_reason", "refund_amount", "notes"]
 trip_id = "T1"
 existing = list(csv.DictReader(open(LEDGER))) if os.path.exists(LEDGER) else []
+if existing and all(r["status"] in ("planned", "add-on") for r in existing if r["trip_id"] == trip_id):   # nothing bought yet: refresh the plan rows
+    existing = [r for r in existing if r["trip_id"] != trip_id]
+    with open(LEDGER, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=LCOLS); w.writeheader(); w.writerows(existing)
 if not any(r["trip_id"] == trip_id for r in existing):
     with open(LEDGER, "a" if existing else "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=LCOLS)

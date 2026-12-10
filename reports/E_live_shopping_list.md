@@ -1,6 +1,6 @@
 # Report E — Live Junkyard Shopping List (Chesterfield Auto Parts)
 
-Inventory retrieved **2026-12-07T11:41:12** from the public inventory search (2274 vehicles: Richmond 978, Southside 653, Fort Lee 643).
+Inventory retrieved **2026-12-07T13:57:09** from the public inventory search (2274 vehicles: Richmond 978, Southside 653, Fort Lee 643).
 
 > **Evidence status (read first):** prices in Reports A–E and G are eBay **asking** prices (Browse API, 2026-12-07) unless marked sold. Actual sales (CompsAPI, last 90 days) now cover **49 of 1410 candidates**. Sold medians ran **20% below asking** at the median, and only 25 of 38 asking-price CONDITIONAL BUYs passed on sold data. **Only Report K's sold-verified list is BUY**; every other rating is a hypothesis until sold data confirms it.
 
